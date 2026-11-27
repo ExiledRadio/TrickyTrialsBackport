@@ -134,7 +134,10 @@ public final class ItemMace extends Item {
         }
         SoundEvent sound = target.onGround ? Content.sound(fall > 5.0F ? "item.mace.smash_ground_heavy" : "item.mace.smash_ground")
                 : Content.sound("item.mace.smash_air");
-        world.playSound(null, attacker.posX, attacker.posY, attacker.posZ, sound, attacker.getSoundCategory(), 1.0F, 1.0F);
+        // 26.4 Pre-Release 1: a silent attacker smashes silently.
+        if (!attacker.isSilent()) {
+            world.playSound(null, attacker.posX, attacker.posY, attacker.posZ, sound, attacker.getSoundCategory(), 1.0F, 1.0F);
+        }
         if (target.onGround) {
             // Vanilla's block-dust burst (event 2001 needs a block: the one the target stands on).
             BlockPos under = new BlockPos(target.posX, target.posY - 0.2, target.posZ);

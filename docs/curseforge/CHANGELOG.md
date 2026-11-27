@@ -1,6 +1,7 @@
 # 1.0.4
 
 *   **Creaking hearts in Dynamic Trees**: with Dynamic Trees - Backport, a pale garden's heart tree is its dynamic pale oak, with the heart in the trunk. Its creaking spawns and links as from any heart.
+*   A silent mob's mace smash makes no sound, as in 26.4.
 
 # 1.0.3
 
