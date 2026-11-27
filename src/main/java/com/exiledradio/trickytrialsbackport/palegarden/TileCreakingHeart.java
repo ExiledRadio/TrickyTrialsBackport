@@ -98,11 +98,12 @@ public class TileCreakingHeart extends TileEntity implements ITickable {
             return;
         }
         IBlockState state = world.getBlockState(this.pos);
-        if (!(state.getBlock() instanceof BlockCreakingHeart)) {
+        if (!(state.getBlock() instanceof CreakingHeartHost)) {
             return;
         }
+        CreakingHeartHost host = (CreakingHeartHost) state.getBlock();
         // Vanilla's ticker exists only while the heart is not uprooted.
-        if (state.getValue(BlockCreakingHeart.STATE) == BlockCreakingHeart.State.UPROOTED) {
+        if (host.heartState(state) == BlockCreakingHeart.State.UPROOTED) {
             return;
         }
         findHook();
@@ -116,7 +117,7 @@ public class TileCreakingHeart extends TileEntity implements ITickable {
             IBlockState now = updateCreakingState(state, world, this.pos, this.linked);
             if (now != state) {
                 world.setBlockState(this.pos, now, 3);
-                if (now.getValue(BlockCreakingHeart.STATE) == BlockCreakingHeart.State.UPROOTED) {
+                if (host.heartState(now) == BlockCreakingHeart.State.UPROOTED) {
                     return;
                 }
             }
@@ -129,11 +130,11 @@ public class TileCreakingHeart extends TileEntity implements ITickable {
 
     /** {@code CreakingHeartBlockEntity.updateCreakingState}. */
     static IBlockState updateCreakingState(IBlockState state, World world, BlockPos pos, boolean linked) {
-        if (!BlockCreakingHeart.hasRequiredLogs(state, world, pos) && !linked) {
-            return state.withProperty(BlockCreakingHeart.STATE, BlockCreakingHeart.State.UPROOTED);
+        CreakingHeartHost host = (CreakingHeartHost) state.getBlock();
+        if (!host.hasRequiredLogs(state, world, pos) && !linked) {
+            return host.withHeartState(state, BlockCreakingHeart.State.UPROOTED);
         }
-        return state.withProperty(BlockCreakingHeart.STATE,
-                BlockCreakingHeart.active(world) ? BlockCreakingHeart.State.AWAKE : BlockCreakingHeart.State.DORMANT);
+        return host.withHeartState(state, BlockCreakingHeart.active(world) ? BlockCreakingHeart.State.AWAKE : BlockCreakingHeart.State.DORMANT);
     }
 
     @SuppressWarnings("unchecked")
@@ -151,7 +152,8 @@ public class TileCreakingHeart extends TileEntity implements ITickable {
     }
 
     /** The heart is being broken or blown up. */
-    void removed(@Nullable Entity by) {
+    /** The heart was broken or blown up (another mod's heart calls this from its block). */
+    public void removed(@Nullable Entity by) {
         findHook();
         if (hookRemoved != null && this.world != null && !this.world.isRemote) {
             try {
@@ -164,7 +166,9 @@ public class TileCreakingHeart extends TileEntity implements ITickable {
 
     @Override
     public boolean shouldRefresh(World world, BlockPos pos, IBlockState oldState, IBlockState newState) {
-        return oldState.getBlock() != newState.getBlock();
+        // Another mod's heart may change blocks as it changes (awake by night): it stays the same heart.
+        return oldState.getBlock() != newState.getBlock()
+                && !(oldState.getBlock() instanceof CreakingHeartHost && newState.getBlock() instanceof CreakingHeartHost);
     }
 
     @Override

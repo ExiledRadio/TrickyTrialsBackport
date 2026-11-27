@@ -1,3 +1,7 @@
+# 1.0.4
+
+*   **Creaking hearts in Dynamic Trees**: with Dynamic Trees - Backport, a pale garden's heart tree is its dynamic pale oak, with the heart in the trunk. Its creaking spawns and links as from any heart.
+
 # 1.0.3
 
 *   **Dynamic pale oaks** with Dynamic Trees - Backport installed: pale gardens grow its dynamic pale oaks, and pale oak saplings grow into them.
