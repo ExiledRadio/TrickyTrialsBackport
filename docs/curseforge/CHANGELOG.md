@@ -1,5 +1,6 @@
 # 1.1.0
 
+*   Zombie horse armor no longer flashes red when the horse is hit, as horse armor does from 1.14.
 *   **Flow and Bolt armor trims work**: with Trails & Tales Backport's smithing table, the Flow and Bolt templates now trim armor in any material, and the trim shows on the armor, worn and in its tooltip, and counts for Crafting a New Look.
 *   **1.21.6's leads**: past 6 blocks a lead now pulls like a spring and turns the mob, as in 1.21.6, and snaps at 12 with its own sound. The rope is drawn thicker. Shears cut the leads on a fence knot, and shears in a dispenser cut the leads of the mob in front; clicking a knot takes its mobs onto you; a rocket boost while gliding lets go of every lead. Setting: Leads Between Mobs.
 *   **Advancements**: Lighten Up (scrape a lit copper bulb with an axe); the bogged, breeze, creaking, parched, zombie nautilus and (with their spawning on) zombie horses count for Monster Hunter and Monsters Hunted; this mod's effects count for How Did We Get Here? and A Furious Cocktail, as in 1.21.

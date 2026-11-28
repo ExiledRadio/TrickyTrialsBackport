@@ -118,7 +118,7 @@ public final class MountsClient {
 
         @Override
         public boolean shouldCombineTextures() {
-            return true;
+            return false; // armor does not flash when hit, as 1.14+ horse armor
         }
     }
 }
