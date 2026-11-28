@@ -51,7 +51,22 @@ import java.util.Random;
  *   <li>Its comparator output comes from the tile: 0 without a creaking.</li>
  * </ul>
  */
-public class BlockCreakingHeart extends Block {
+public class BlockCreakingHeart extends Block implements CreakingHeartHost {
+
+    @Override
+    public State heartState(IBlockState state) {
+        return state.getValue(STATE);
+    }
+
+    @Override
+    public IBlockState withHeartState(IBlockState state, State heart) {
+        return state.withProperty(STATE, heart);
+    }
+
+    @Override
+    public boolean hasRequiredLogs(IBlockState state, IBlockAccess world, BlockPos pos) {
+        return requiredLogs(state, world, pos);
+    }
 
     public enum State implements IStringSerializable {
         UPROOTED("uprooted"), DORMANT("dormant"), AWAKE("awake");
@@ -128,7 +143,7 @@ public class BlockCreakingHeart extends Block {
     }
 
     /** {@code hasRequiredLogs}: a pale oak log of the same axis on both ends. */
-    public static boolean hasRequiredLogs(IBlockState state, IBlockAccess world, BlockPos pos) {
+    public static boolean requiredLogs(IBlockState state, IBlockAccess world, BlockPos pos) {
         EnumFacing.Axis axis = state.getValue(AXIS);
         for (EnumFacing.AxisDirection dir : EnumFacing.AxisDirection.values()) {
             IBlockState s = world.getBlockState(pos.offset(EnumFacing.getFacingFromAxis(dir, axis)));
@@ -150,7 +165,7 @@ public class BlockCreakingHeart extends Block {
 
     /** {@code CreakingHeartBlock.updateState}: an uprooted heart with its logs wakes or sleeps by the time. */
     static IBlockState updateState(IBlockState state, World world, BlockPos pos) {
-        if (hasRequiredLogs(state, world, pos) && state.getValue(STATE) == State.UPROOTED) {
+        if (requiredLogs(state, world, pos) && state.getValue(STATE) == State.UPROOTED) {
             return state.withProperty(STATE, active(world) ? State.AWAKE : State.DORMANT);
         }
         return state;

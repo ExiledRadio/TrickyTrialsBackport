@@ -75,9 +75,17 @@ public final class PaleGardenFeatures {
         if (PaleGardenContent.set == null) {
             return false;
         }
-        // With Dynamic Trees - Backport, a dynamic pale oak grows in a generated pale oak's place. A creaking heart's
-        // tree stays static (the heart lives in its trunk); saplings become dynamic through Forge's sapling event.
+        // Where Dynamic Trees grows the pale garden's trees itself (Dynamic Trees - Backport registers the biome, spaced as
+        // Dynamic Trees' dark oak forests, a creaking pale oak among ten), the biome's own trees step aside.
+        if (kind != TreeKind.BONEMEAL && com.exiledradio.backportcore.compat.DynamicTrees.replacesTrees(world, origin)) {
+            return true;
+        }
+        // With Dynamic Trees - Backport, a dynamic pale oak grows in a generated pale oak's place, and a creaking heart's
+        // tree is its creaking pale oak, the heart in its dynamic trunk (a CreakingHeartHost).
         if (kind == TreeKind.PALE_OAK && com.exiledradio.backportcore.compat.DynamicTrees.grow(world, origin, rand, "dtbackport:paleoak")) {
+            return true;
+        }
+        if (kind == TreeKind.CREAKING && com.exiledradio.backportcore.compat.DynamicTrees.grow(world, origin, rand, "dtbackport:creakingpaleoak")) {
             return true;
         }
         // DarkOakTrunkPlacer(6, 2, 1): 6 + [0, 2] + [0, 1].

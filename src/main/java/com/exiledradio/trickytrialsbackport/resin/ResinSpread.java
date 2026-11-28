@@ -48,7 +48,9 @@ public final class ResinSpread {
         }
         World world = heart.getWorld();
         IBlockState state = world.getBlockState(heart.getPos());
-        if (!(state.getBlock() instanceof BlockCreakingHeart) || state.getValue(BlockCreakingHeart.STATE) != BlockCreakingHeart.State.AWAKE) {
+        if (!(state.getBlock() instanceof com.exiledradio.trickytrialsbackport.palegarden.CreakingHeartHost)
+                || ((com.exiledradio.trickytrialsbackport.palegarden.CreakingHeartHost) state.getBlock()).heartState(state)
+                != BlockCreakingHeart.State.AWAKE) {
             return 0;
         }
         int n = 2 + world.rand.nextInt(2);

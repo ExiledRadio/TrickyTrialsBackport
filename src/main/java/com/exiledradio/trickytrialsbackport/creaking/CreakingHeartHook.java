@@ -131,11 +131,12 @@ public final class CreakingHeartHook {
         if (s.ticker-- < 0) {
             s.ticker = server.rand.nextInt(5) + 20;
             IBlockState state = server.getBlockState(pos);
-            if (!(state.getBlock() instanceof BlockCreakingHeart)) {
+            if (!(state.getBlock() instanceof com.exiledradio.trickytrialsbackport.palegarden.CreakingHeartHost)) {
                 return linked(s);
             }
             if (!linked(s)) {
-                if (state.getValue(BlockCreakingHeart.STATE) == BlockCreakingHeart.State.AWAKE && spawningMonsters(server)
+                if (((com.exiledradio.trickytrialsbackport.palegarden.CreakingHeartHost) state.getBlock()).heartState(state)
+                        == BlockCreakingHeart.State.AWAKE && spawningMonsters(server)
                         && server.getClosestPlayer(pos.getX(), pos.getY(), pos.getZ(), PLAYER_DETECTION_RANGE, false) != null) {
                     EntityCreaking c = spawnProtector(server, pos);
                     if (c != null) {
