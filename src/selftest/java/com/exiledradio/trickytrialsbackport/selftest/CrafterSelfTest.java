@@ -42,6 +42,7 @@ public final class CrafterSelfTest implements SelfTest {
         redstone(c, area);
         containers(c, area);
         hoppers(c, area);
+        handDrop(c, area);
         screen(c, area);
         advancement(c, area);
     }
@@ -66,6 +67,27 @@ public final class CrafterSelfTest implements SelfTest {
         c.eq(CrafterOrientation.DOWN_NORTH, CrafterOrientation.forPlacement(EnumFacing.DOWN, EnumFacing.SOUTH), "looking up: top toward them");
         c.eq(1.5F, CrafterContent.crafter.getDefaultState().getBlockHardness(c.world, BlockPos.ORIGIN), "hardness 1.5");
         c.ok(Math.abs(CrafterContent.crafter.getExplosionResistance(null) - 3.5F) < 0.01F, "blast resistance 3.5");
+        c.ok(CrafterContent.crafter.getDefaultState().getMaterial().isToolNotRequired(), "no tool required (1.21)");
+        c.eq("pickaxe", CrafterContent.crafter.getHarvestTool(CrafterContent.crafter.getDefaultState()), "a pickaxe is its tool");
+    }
+
+    /** Mined by an empty hand it drops itself, at hand speed (1.21.11: no requiresCorrectToolForDrops). */
+    private void handDrop(Check c, BlockPos area) {
+        BlockPos pos = area.add(26, 1, 14);
+        place(c, pos, CrafterOrientation.NORTH_UP);
+        FakePlayer player = c.player("crafter_hand", pos.south());
+        player.setHeldItem(net.minecraft.util.EnumHand.MAIN_HAND, ItemStack.EMPTY);
+        IBlockState state = c.world.getBlockState(pos);
+        c.ok(state.getBlock().canHarvestBlock(c.world, pos, player), "a bare hand harvests it");
+        float hand = state.getPlayerRelativeBlockHardness(player, c.world, pos);
+        float want = player.getDigSpeed(state, pos) / 1.5F / 30.0F;
+        c.ok(Math.abs(hand - want) < 1e-6F, "hand speed, not the no-tool penalty: " + hand + " vs " + want);
+        player.setHeldItem(net.minecraft.util.EnumHand.MAIN_HAND, new ItemStack(Items.WOODEN_PICKAXE));
+        c.ok(state.getPlayerRelativeBlockHardness(player, c.world, pos) > hand, "a pickaxe is quicker");
+        player.setHeldItem(net.minecraft.util.EnumHand.MAIN_HAND, ItemStack.EMPTY);
+        player.interactionManager.tryHarvestBlock(pos);
+        c.ok(c.world.isAirBlock(pos), "broken by hand");
+        c.eq(1, items(c, pos, Item.getItemFromBlock(CrafterContent.crafter)), "and it drops the crafter");
     }
 
     private static int items(Check c, BlockPos near, Item item) {

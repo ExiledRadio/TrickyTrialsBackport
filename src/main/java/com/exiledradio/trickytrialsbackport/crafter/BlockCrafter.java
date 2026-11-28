@@ -3,6 +3,7 @@ package com.exiledradio.trickytrialsbackport.crafter;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockContainer;
 import net.minecraft.block.SoundType;
+import net.minecraft.block.material.MapColor;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.properties.PropertyBool;
 import net.minecraft.block.properties.PropertyEnum;
@@ -29,7 +30,8 @@ import java.util.Random;
  *
  * <p>Stored: {@link #ORIENTATION} (metadata 0-11). Shown: {@link #TRIGGERED} and {@link #CRAFTING}, read from
  * the tile entity, which tells clients when they change. 1.21.11's numbers: hardness 1.5, blast resistance
- * 3.5, pickaxe, a craft 4 ticks after the pulse.
+ * 3.5, pickaxe, a craft 4 ticks after the pulse. No tool is required (1.21.11 sets no
+ * {@code requiresCorrectToolForDrops}): it drops by hand, at hand speed, and a pickaxe is only quicker.
  */
 public final class BlockCrafter extends BlockContainer {
 
@@ -39,8 +41,11 @@ public final class BlockCrafter extends BlockContainer {
 
     static final int DELAY = 4;
 
+    /** Stone, but mined by anything: 1.12's {@code ROCK} needs a pickaxe to drop and slows bare hands to a third. */
+    static final Material MATERIAL = new Material(MapColor.STONE);
+
     public BlockCrafter() {
-        super(Material.ROCK);
+        super(MATERIAL);
         setHardness(1.5F);
         setResistance(3.5F * 5.0F / 3.0F);
         setSoundType(SoundType.STONE);
