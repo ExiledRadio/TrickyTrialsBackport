@@ -79,6 +79,7 @@ public final class SelfTestRunner {
             new SpearsSelfTest(),
             new MountsSelfTest(),
             new NautilusSelfTest(),
+            new SourcesSelfTest(),
     };
 
     private final List<String> wanted;

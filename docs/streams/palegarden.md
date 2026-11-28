@@ -98,6 +98,10 @@ packet ids 60-64 unused. Branch `tr-palegarden`, dev-server port 25914.
     `mossPatch`), with no dependence on how the biome was placed or on the world's height. Caves & Cliffs'
     1.18 terrain (`cc118-all`) can place `trickytrialsbackport:pale_garden` where 1.21.4 does and call
     `PaleGardenFeatures.vegetation(world, rand, chunkCorner, biome)` for its vegetal step.
+*   **Bone meal** (`BiomePaleGarden.plantFlower`): the pale garden's one flower feature, `flower_pale_garden`, is a
+    closed eyeblossom with a scheduled tick, so bone meal on its grass grows those instead of 1.12.2's flowers.
+*   **Suspicious stew** (`PaleGardenContent.suspiciousStew`): with Village & Pillage, `StewEffects.add` by reflection,
+    open Blindness 11 s and closed Nausea 7 s (1.21.4's `EyeblossomBlock.Type`).
 
 ## Tested headlessly
 

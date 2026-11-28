@@ -100,6 +100,7 @@ public final class TrickyTrialsBackport {
         com.exiledradio.trickytrialsbackport.animals.AnimalsContent.init();
         com.exiledradio.trickytrialsbackport.lookfeel.LookAndFeel.init();
         com.exiledradio.trickytrialsbackport.tweaks.EnderPearlChunks.init();
+        com.exiledradio.trickytrialsbackport.ghast.DriedGhastSources.init();
         com.exiledradio.trickytrialsbackport.locator.LocatorBar.init();
         com.exiledradio.trickytrialsbackport.coppergolem.CopperGolemEvents.init();
         com.exiledradio.trickytrialsbackport.nautilus.NautilusContent.init();

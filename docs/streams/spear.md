@@ -112,6 +112,15 @@ Reference: the 1.21.11 jar (`Items`, `Item.Properties.spear`, `ToolMaterial`, `K
 *   **Public for other code** (stream 24's mounted mobs): `SpearContent.spear(SpearTier)`, `SpearAttacks.jab`,
     `chargeTick`, `startCharge`, `stab`, `hitsAlong`, `motion`/`movement`/`setMotion`, `lunge`, `setChargeSpeed`
     (1.21.11's `Mob.chargeSpeedModifier`, by vehicle class) and `EntityAISpearUse`, which any `EntityCreature` can take.
+*   **Chest loot** (`SpearLoot`, 1.21.11's tables, each in the table that owns the chest here): village weaponsmith
+    iron 5 and copper 7 (1.12.2's `chests/village_blacksmith` and Village & Pillage's `village/village_weaponsmith`,
+    beside the iron sword); end city diamond 3, `enchant_with_levels` 20-39 with treasure as 1.12.2's diamond sword
+    there; Nether Update's bastion treasure two diamond 6s, one 80-100% worn and randomly enchanted; Update Aquatic's
+    buried treasure iron 1 and ocean ruins stone 2, which fill the empty entries it leaves named `minecraft:<spear>`.
+    The bastion's random enchanting takes every enchantment `ItemSpear.canApplyAtEnchantingTable` allows, since
+    1.12.2's `enchant_randomly` asks each enchantment's type and the melee ones fit swords only.
+*   **Lightning** (`SpearEvents.onLightning`): 1.21.11's `Pig.thunderHit` gives the zombified piglin its spawn
+    equipment, a golden spear 1 time in 20. 1.12.2's conversion is redone in the event, then `spawnWeapon`.
 
 ## Tested headlessly
 

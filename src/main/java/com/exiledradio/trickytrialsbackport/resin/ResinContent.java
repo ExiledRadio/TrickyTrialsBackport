@@ -16,6 +16,14 @@ import net.minecraft.item.crafting.IRecipe;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.IBlockAccess;
+import net.minecraft.world.storage.loot.LootEntryItem;
+import net.minecraft.world.storage.loot.LootPool;
+import net.minecraft.world.storage.loot.LootTableList;
+import net.minecraft.world.storage.loot.RandomValueRange;
+import net.minecraft.world.storage.loot.conditions.LootCondition;
+import net.minecraft.world.storage.loot.functions.LootFunction;
+import net.minecraft.world.storage.loot.functions.SetCount;
+import net.minecraftforge.event.LootTableLoadEvent;
 import net.minecraftforge.event.RegistryEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
@@ -100,6 +108,26 @@ public final class ResinContent {
         brickShapes.registerItems(registry);
         Content.registerBlockItem(registry, chiseledResinBricks);
         resinBrick = Content.item(registry, "resin_brick", new Item());
+    }
+
+    /**
+     * 1.21.4's {@code chests/woodland_mansion}: 2-4 resin clumps at weight 50, in the pool with the iron ingots and the
+     * bucket.
+     */
+    @SubscribeEvent
+    public static void onLootLoad(LootTableLoadEvent event) {
+        if (!enabled() || !LootTableList.CHESTS_WOODLAND_MANSION.equals(event.getName())) {
+            return;
+        }
+        for (String name : new String[] {"main", "pool0", "pool1", "pool2"}) {
+            LootPool pool = event.getTable().getPool(name);
+            if (pool != null && pool.getEntry("minecraft:bucket") != null) {
+                LootCondition[] none = new LootCondition[0];
+                pool.addEntry(new LootEntryItem(Item.getItemFromBlock(clumps[0]), 50, 0,
+                        new LootFunction[] {new SetCount(none, new RandomValueRange(2.0F, 4.0F))}, none, Content.id("resin_clump").toString()));
+                return;
+            }
+        }
     }
 
     @SubscribeEvent

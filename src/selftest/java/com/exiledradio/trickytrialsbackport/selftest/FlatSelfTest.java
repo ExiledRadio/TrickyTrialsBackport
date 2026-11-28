@@ -139,7 +139,9 @@ public final class FlatSelfTest implements SelfTest {
         Set<IWorldGenerator> all = ReflectionHelper.getPrivateValue(GameRegistry.class, null, "worldGenerators");
         List<IWorldGenerator> ours = new ArrayList<IWorldGenerator>();
         for (IWorldGenerator g : all) {
-            if (g.getClass().getName().startsWith("com.exiledradio.trickytrialsbackport.")) {
+            // The dried ghasts' fossil generator places only in the Nether, after Nether Update's fossils: no superflat.
+            if (g.getClass().getName().startsWith("com.exiledradio.trickytrialsbackport.")
+                    && !(g instanceof com.exiledradio.trickytrialsbackport.ghast.DriedGhastSources)) {
                 ours.add(g);
             }
         }

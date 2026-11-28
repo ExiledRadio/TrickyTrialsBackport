@@ -9,12 +9,15 @@ import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.monster.EntityPigZombie;
 import net.minecraft.entity.monster.EntityZombie;
+import net.minecraft.entity.passive.EntityPig;
 import net.minecraft.init.Items;
 import net.minecraft.inventory.EntityEquipmentSlot;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraftforge.event.AnvilUpdateEvent;
 import net.minecraftforge.event.entity.EntityJoinWorldEvent;
+import net.minecraftforge.event.entity.EntityStruckByLightningEvent;
 import net.minecraftforge.event.entity.living.LivingEntityUseItemEvent;
 import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
@@ -96,6 +99,34 @@ public final class SpearEvents {
         } else if (held.getItem() == Items.IRON_SWORD && mob.getRNG().nextBoolean()) {
             mob.setItemStackToSlot(EntityEquipmentSlot.MAINHAND, new ItemStack(SpearContent.spear(SpearTier.IRON)));
         }
+    }
+
+    /**
+     * 1.21.11's {@code Pig.thunderHit} gives the zombified piglin its spawn equipment, so one in 20 holds a golden
+     * spear. 1.12.2's {@code EntityPig.onStruckByLightning} hands it a golden sword: the same conversion here, then
+     * {@link #spawnWeapon}.
+     */
+    @SubscribeEvent
+    public static void onLightning(EntityStruckByLightningEvent event) {
+        if (!(event.getEntity() instanceof EntityPig) || !SpearContent.enabled() || !ModConfig.spears.mobSpears) {
+            return;
+        }
+        EntityPig pig = (EntityPig) event.getEntity();
+        if (pig.world.isRemote || pig.isDead) {
+            return;
+        }
+        event.setCanceled(true);
+        EntityPigZombie zombie = new EntityPigZombie(pig.world);
+        zombie.setItemStackToSlot(EntityEquipmentSlot.MAINHAND, new ItemStack(Items.GOLDEN_SWORD));
+        zombie.setLocationAndAngles(pig.posX, pig.posY, pig.posZ, pig.rotationYaw, pig.rotationPitch);
+        zombie.setNoAI(pig.isAIDisabled());
+        if (pig.hasCustomName()) {
+            zombie.setCustomNameTag(pig.getCustomNameTag());
+            zombie.setAlwaysRenderNameTag(pig.getAlwaysRenderNameTag());
+        }
+        spawnWeapon(zombie, pig.world.getDifficultyForLocation(new BlockPos(pig)));
+        pig.world.spawnEntity(zombie);
+        pig.setDead();
     }
 
     // ------------------------------------------------------------------------------------------

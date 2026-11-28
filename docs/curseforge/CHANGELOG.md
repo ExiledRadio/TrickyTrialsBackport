@@ -1,6 +1,11 @@
 # 1.0.4
 
 *   **Flow and Bolt armor trims work**: with Trails & Tales Backport's smithing table, the Flow and Bolt templates now trim armor in any material, and the trim shows on the armor, worn and in its tooltip, and counts for Crafting a New Look.
+*   **Spears in chests**, as in 1.21.11: iron and copper spears in village blacksmith chests (and Village & Pillage's weaponsmith), enchanted diamond spears in end cities, and with Nether Update and Update Aquatic, diamond spears in bastion treasure, an iron spear in buried treasure and stone spears in ocean ruins.
+*   A pig struck by lightning sometimes becomes a zombie pigman with a golden spear, as in 1.21.11.
+*   **Dried ghasts in the Nether** with Nether Update Backport, as in 1.21.6: half of all soul sand valley fossils hold one, and piglins sometimes barter one.
+*   Woodland mansion chests can hold resin clumps, as in 1.21.4.
+*   Bone meal on grass in a pale garden grows closed eyeblossoms, and with Village & Pillage, eyeblossoms go in suspicious stew (open: Blindness, closed: Nausea), as in 1.21.4.
 *   **Hoppers take items out of the crafter**, top-left slot first, as in 1.21. Pipes and other mods' item transport can too.
 *   **The crafter drops when mined by hand**, as in 1.21. A pickaxe is still quicker.
 *   **Copper bulbs no longer conduct redstone**, as in 1.21: a powered bulb passes no power on, and redstone dust climbs past a bulb as past glass. Dust and torches still go on it, and a comparator still reads it.

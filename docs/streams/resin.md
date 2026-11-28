@@ -44,6 +44,8 @@ port 25916. Reference: 1.21.11's decompiled `MultifaceBlock`, `CreakingHeartBloc
     they exist.
 *   **Assets**: `python -I tools/resin/generate.py` (textures, models, the four multipart blockstates from 1.21.11's,
     sounds, 12 English names).
+*   **Woodland mansions** (`ResinContent.onLootLoad`): 1.21.4's `chests/woodland_mansion` puts 2-4 resin clumps at
+    weight 50 in the pool with the iron ingots and the bucket.
 
 ## Not done
 

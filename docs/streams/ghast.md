@@ -121,6 +121,12 @@ Behavior is 1.21.11's (`HappyGhast`, `HappyGhastAi`, `DriedGhastBlock`, `Ghast.G
     place event when the placed block holds water): 1.12.2's `placed_block` cannot see Fluidlogged API's water.
 *   Spawn egg: 1.21.6's egg is a texture; its two commonest colors, white `#F0F0F0` and gray `#736D6D`.
 *   Sounds: the 20 events of the happy ghast, ghastling and dried ghast, files and subtitles from 1.21.11.
+*   **Where dried ghasts come from** (`DriedGhastSources`, needs Nether Update Backport, no compile dependency):
+    weight 10 in its `gameplay/piglin_bartering` (1.21.6: 10 of 469); and 1.21.6's `NetherFossilPiece.placeDriedGhast`,
+    half of all fossils one on the box's lowest layer at a random column, random facing, where air. The fossils are
+    Nether Update's, through Core's `ScatteredStructure.of(world, "nether_fossil")`; a world generator at weight 1000
+    runs after Core's driver (0) and reads its laid-out starts. The draw is seeded from the world seed and the box
+    center, not Mojang's positional random, so which fossils get one differs from 1.21.6 on the same seed.
 
 ## Tested headlessly
 

@@ -54,6 +54,20 @@ public class BiomePaleGarden extends Biome {
         BiomeDictionary.addTypes(biome, BiomeDictionary.Type.FOREST, BiomeDictionary.Type.DENSE, BiomeDictionary.Type.SPOOKY);
     }
 
+    /**
+     * Bone meal's flower (1.21.4): the pale garden's one flower feature, {@code flower_pale_garden}, is a closed
+     * eyeblossom with a scheduled tick, so one grown at night opens.
+     */
+    @Override
+    public void plantFlower(World world, Random rand, BlockPos pos) {
+        BlockEyeblossom closed = PaleGardenContent.closedEyeblossom;
+        if (closed == null || !world.isAirBlock(pos) || !closed.canBlockStay(world, pos, closed.getDefaultState())) {
+            return;
+        }
+        world.setBlockState(pos, closed.getDefaultState(), 3);
+        world.scheduleUpdate(pos, closed, 1);
+    }
+
     @Override
     public BiomeDecorator createBiomeDecorator() {
         return getModdedBiomeDecorator(new Decorator());

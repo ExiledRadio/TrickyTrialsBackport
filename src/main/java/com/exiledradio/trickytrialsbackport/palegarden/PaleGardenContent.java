@@ -94,6 +94,7 @@ public final class PaleGardenContent {
     public static void init() {
         if (enabled()) {
             Compost.init();
+            suspiciousStew();
             // 26.3's pale_oak_checked, which Game Drops Backport's camps grow in their jigsaw pools: the worldgen pale oak
             // (with pale moss), where a pale oak sapling would survive. Registered at init, after the camps' preInit
             // fallback (which grows a sapling), so this one is used.
@@ -102,6 +103,31 @@ public final class PaleGardenContent {
                     PaleGardenFeatures.tree(world, random, pos, PaleGardenFeatures.TreeKind.PALE_OAK);
                 }
             });
+        }
+    }
+
+    /** True once Village &amp; Pillage took the eyeblossoms into its suspicious stew, for the self-test. */
+    public static boolean eyeblossomStew;
+
+    /**
+     * 1.21.4's eyeblossoms in suspicious stew ({@code EyeblossomBlock.Type}): open, Blindness for 11 seconds; closed,
+     * Nausea for 7. Suspicious stew is Village &amp; Pillage's, through its {@code StewEffects.add} (no compile
+     * dependency); without it there is none.
+     */
+    private static void suspiciousStew() {
+        if (!Owners.present(Owners.VILLAGE_AND_PILLAGE) || openEyeblossom == null || closedEyeblossom == null) {
+            return;
+        }
+        try {
+            java.lang.reflect.Method add = Class.forName("com.exiledradio.villagerbackport.flora.StewEffects")
+                    .getMethod("add", ItemStack.class, net.minecraft.potion.Potion.class, int.class);
+            add.invoke(null, new ItemStack(openEyeblossom), net.minecraft.init.MobEffects.BLINDNESS, 220);
+            add.invoke(null, new ItemStack(closedEyeblossom), net.minecraft.init.MobEffects.NAUSEA, 140);
+            eyeblossomStew = true;
+        } catch (NoSuchMethodException | ClassNotFoundException e) {
+            TrickyTrialsBackport.LOGGER.info("Village & Pillage has no StewEffects.add: eyeblossoms are not in its suspicious stew.");
+        } catch (ReflectiveOperationException | RuntimeException e) {
+            TrickyTrialsBackport.LOGGER.warn("Could not add the eyeblossoms to suspicious stew.", e);
         }
     }
 
