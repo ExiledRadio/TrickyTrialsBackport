@@ -5,6 +5,8 @@ import com.exiledradio.trickytrialsbackport.TrickyTrialsBackport;
 import com.exiledradio.trickytrialsbackport.common.Content;
 import com.exiledradio.trickytrialsbackport.common.Owners;
 
+import com.exiledradio.backportcore.smithing.ArmorTrims;
+
 import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
@@ -121,10 +123,12 @@ public final class DecorContent {
             OreDictionary.registerOre(SHERD_ORE, item);
             SHERD_ITEMS.put(sherd, item);
         }
-        for (String trim : TRIMS) {
+        for (final String trim : TRIMS) {
             ItemTrimTemplate item = Content.item(event.getRegistry(), trim + "_armor_trim_smithing_template", new ItemTrimTemplate(trim));
             OreDictionary.registerOre(TRIM_TEMPLATE_ORE, item);
             TRIM_ITEMS.put(trim, item);
+            // Core's trims: the smithing table's trim recipe, the worn and item overlays and the armor tooltip.
+            ArmorTrims.registerPattern(Content.id(trim), () -> TRIM_ITEMS.get(trim), Content.id(trim), false);
         }
         flowBannerPattern = Content.item(event.getRegistry(), "flow_banner_pattern",
                 LoomPatterns.item(flow, "Flow", EnumRarity.RARE));

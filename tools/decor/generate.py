@@ -47,8 +47,9 @@ for s in ["flow", "guster", "scrape"]:
 for t in ["flow", "bolt"]:
     item = "%s_armor_trim_smithing_template" % t
     assets.item_generated(item, assets.texture("item/" + item))
-    assets.texture("trims/entity/humanoid/" + t)
-    assets.texture("trims/entity/humanoid_leggings/" + t)
+    # Core's ArmorTrims reads 1.20's layout, trims/models/armor/<pattern>[_leggings].
+    assets.texture("trims/entity/humanoid/" + t, "trims/models/armor/" + t)
+    assets.texture("trims/entity/humanoid_leggings/" + t, "trims/models/armor/%s_leggings" % t)
     names["item.%s.%s.name" % (M, item)] = assets.name("item.minecraft." + item)
     names["trim_pattern.%s.%s" % (M, t)] = assets.name("trim_pattern.minecraft." + t)
 for k in ["applies_to", "ingredients", "armor_trim.applies_to", "armor_trim.ingredients"]:

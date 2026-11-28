@@ -65,8 +65,10 @@ Branch `tr-decor`, dev-server port 25913.
 *   **Sherds**: plain uncommon items in the `potterySherd` ore name; Trails & Tales' decorated pot takes any item in
     it and draws `<ns>:textures/entity/decorated_pot/<x>_pottery_pattern.png`, which we ship.
 *   **Templates** (`ItemTrimTemplate`): uncommon, vanilla's tooltip lines, `armorTrimTemplate` ore name, 1.21.11's
-    grayscale trim textures shipped under `textures/trims/entity/humanoid[_leggings]/`. The trim itself is Trails &
-    Tales' smithing stream (not built yet); `CORE_REQUESTS.md` Decor-2 states what it should read. Duplication
+    grayscale trim textures shipped as `textures/trims/models/armor/<pattern>[_leggings].png`. Each pattern is
+    registered with Core's `ArmorTrims.registerPattern` (`trickytrialsbackport:flow`, `:bolt`), which gives it the
+    smithing table's trim recipe, the worn and item overlays and the armor tooltip; the table itself is Trails &
+    Tales'. Duplication
     recipes: diamonds around the template over a breeze rod (the breeze stream's, by name) or a copper / waxed
     copper block (`Owners.block`, Caves & Cliffs' or our copy).
 *   **Assets**: `python -I tools/decor/generate.py` (textures, models, sounds, 60 lang lines; English from 1.21.11).

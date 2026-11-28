@@ -145,6 +145,9 @@ public final class CopperBlocks {
     /**
      * The copper bulb (1.21): each rising redstone edge switches it on or off, in the same tick (1.20.4
      * dropped the delay). Light 15, 12, 8 or 4 by stage while lit; a comparator reads 15 while lit.
+     *
+     * <p>Not a redstone conductor (1.21's {@code isRedstoneConductor(never)}): power does not pass through it and
+     * dust climbs past it as past glass. Its faces stay solid, so dust and torches still sit on it.
      */
     public static class Bulb extends Block {
         public static final PropertyBool LIT = PropertyBool.create("lit");
@@ -216,6 +219,23 @@ public final class CopperBlocks {
         @Override
         public void randomTick(World world, BlockPos pos, IBlockState state, Random rand) {
             Weathering.randomTick(world, pos, state, rand);
+        }
+
+        /** 1.12's conductor test: redstone dust and {@code World.getRedstonePower} ask this. */
+        @Override
+        @SuppressWarnings("deprecation")
+        public boolean isNormalCube(IBlockState state) {
+            return false;
+        }
+
+        @Override
+        public boolean shouldCheckWeakPower(IBlockState state, IBlockAccess world, BlockPos pos, EnumFacing side) {
+            return false;
+        }
+
+        @Override
+        public boolean isSideSolid(IBlockState state, IBlockAccess world, BlockPos pos, EnumFacing side) {
+            return true;
         }
 
         @Override

@@ -34,9 +34,10 @@ import javax.annotation.Nullable;
  * crafting for 6 ticks after a craft).
  *
  * <h2>Hoppers</h2>
- * Items go in only (1.21's crafter cannot be emptied by a hopper) and spread out as 1.21 spreads them: a
- * stack goes into a slot only if no later enabled slot is empty or holds less of the same item, so a
- * hopper fills the grid evenly instead of piling one slot.
+ * Items spread out as 1.21 spreads them: a stack goes into a slot only if no later enabled slot is empty or
+ * holds less of the same item, so a hopper fills the grid evenly instead of piling one slot. They come out as
+ * from any container (1.21's crafter overrides only {@code canPlaceItem}): a hopper below takes from the first
+ * filled slot, top-left first.
  */
 public final class TileEntityCrafter extends TileEntity implements ITickable {
 
@@ -282,7 +283,7 @@ public final class TileEntityCrafter extends TileEntity implements ITickable {
         return super.getCapability(capability, facing);
     }
 
-    /** Hoppers, droppers and pipes: insert by 1.21's even-spreading rule, never extract. */
+    /** Hoppers, droppers and pipes: insert by 1.21's even-spreading rule, extract from any slot. */
     private final class Handler implements IItemHandler {
         @Override
         public int getSlots() {
@@ -319,7 +320,22 @@ public final class TileEntityCrafter extends TileEntity implements ITickable {
 
         @Override
         public ItemStack extractItem(int slot, int amount, boolean simulate) {
-            return ItemStack.EMPTY;
+            ItemStack here = TileEntityCrafter.this.items.get(slot);
+            if (amount <= 0 || here.isEmpty()) {
+                return ItemStack.EMPTY;
+            }
+            int n = Math.min(amount, here.getCount());
+            ItemStack out = here.copy();
+            out.setCount(n);
+            if (!simulate) {
+                here.shrink(n);
+                if (here.isEmpty()) {
+                    TileEntityCrafter.this.items.set(slot, ItemStack.EMPTY);
+                }
+                markDirty();
+                TileEntityCrafter.this.world.updateComparatorOutputLevel(TileEntityCrafter.this.pos, getBlockType());
+            }
+            return out;
         }
 
         @Override

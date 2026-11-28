@@ -139,6 +139,10 @@ Creator (Music Box) 11, Precipice 13, Tears 10, Lava Chicken 9); nothing reads i
 
 ## Decor-2. Trails & Tales' smithing finds our trim templates (stream 9)
 
+**Done (1.0.4):** Core's `smithing/ArmorTrims` answered this instead. `DecorContent` calls `ArmorTrims.registerPattern`
+for `trickytrialsbackport:flow` and `:bolt`, and the textures moved to Core's `textures/trims/models/armor/<pattern>[_leggings].png`.
+What follows is the original request.
+
 Flow and Bolt (1.21) are our items; the trim is Trails & Tales' (its stream Sm, not built yet). **Want**, in its
 smithing stream: a template is any item in the `armorTrimTemplate` ore name named
 `<ns>:<pattern>_armor_trim_smithing_template`; the pattern's name is `<pattern>`, its English name the lang key

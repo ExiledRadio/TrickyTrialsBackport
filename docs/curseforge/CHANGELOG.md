@@ -1,3 +1,9 @@
+# 1.0.4
+
+*   **Flow and Bolt armor trims work**: with Trails & Tales Backport's smithing table, the Flow and Bolt templates now trim armor in any material, and the trim shows on the armor, worn and in its tooltip, and counts for Crafting a New Look.
+*   **Hoppers take items out of the crafter**, top-left slot first, as in 1.21. Pipes and other mods' item transport can too.
+*   **Copper bulbs no longer conduct redstone**, as in 1.21: a powered bulb passes no power on, and redstone dust climbs past a bulb as past glass. Dust and torches still go on it, and a comparator still reads it.
+
 # 1.0.3
 
 *   **Dynamic pale oaks** with Dynamic Trees - Backport installed: pale gardens grow its dynamic pale oaks, and pale oak saplings grow into them.

@@ -1,5 +1,7 @@
 package com.exiledradio.trickytrialsbackport.selftest;
 
+import com.exiledradio.backportcore.smithing.ArmorTrims;
+import com.exiledradio.backportcore.smithing.SmithingTemplates;
 import com.exiledradio.trickytrialsbackport.common.Content;
 import com.exiledradio.trickytrialsbackport.common.Owners;
 import com.exiledradio.trickytrialsbackport.decor.DecorContent;
@@ -127,6 +129,7 @@ public final class DecorSelfTest implements SelfTest {
                 c.eq(t, ((ItemTrimTemplate) template).pattern(), t + " template pattern");
                 c.eq(EnumRarity.UNCOMMON, new ItemStack(template).getRarity(), t + " template uncommon");
                 c.ok(hasOre(template, "armorTrimTemplate"), t + " template in armorTrimTemplate");
+                trim(c, t, template);
             }
         }
         String[] patterns = {"flow", "guster", "field_masoned", "bordure_indented"};
@@ -140,6 +143,30 @@ public final class DecorSelfTest implements SelfTest {
                 }
             }
         }
+    }
+
+    /** Flow and Bolt are Core trim patterns: the smithing table trims with them, and they draw and name themselves. */
+    private static void trim(Check c, String t, Item template) {
+        ArmorTrims.Pattern pattern = ArmorTrims.pattern(Content.id(t));
+        if (!c.ok(pattern != null, t + " is a Core trim pattern")) {
+            return;
+        }
+        c.ok(pattern == ArmorTrims.patternForTemplate(new ItemStack(template)), t + " template applies the " + t + " pattern");
+        c.ok(SmithingTemplates.isTrimTemplate(new ItemStack(template)), t + " template is a trim template at the table");
+        c.eq("trim_pattern.trickytrialsbackport." + t, pattern.translationKey(), t + " tooltip name key");
+        for (String layer : new String[] {t, t + "_leggings"}) {
+            String path = "/assets/" + pattern.assetId.getNamespace() + "/textures/trims/models/armor/" + layer + ".png";
+            c.ok(DecorSelfTest.class.getResource(path) != null, t + " texture " + layer);
+        }
+        // The materials are Trails & Tales'; without it, a stand-in iron one shows the recipe works.
+        if (ArmorTrims.materials().isEmpty()) {
+            ArmorTrims.registerMaterial(Content.id("selftest_iron"), s -> s.getItem() == Items.IRON_INGOT,
+                    () -> java.util.Collections.singletonList(new ItemStack(Items.IRON_INGOT)), Content.id("selftest_iron"), 0xECECEC);
+        }
+        ItemStack addition = ArmorTrims.materials().iterator().next().examples().get(0);
+        SmithingTemplates.Result made = SmithingTemplates.find(new ItemStack(template), new ItemStack(Items.IRON_CHESTPLATE), addition);
+        ArmorTrims.Trim trim = made == null ? null : ArmorTrims.get(made.result());
+        c.ok(trim != null && trim.pattern == pattern, t + " trims an iron chestplate at the smithing table");
     }
 
     private static boolean hasOre(Item item, String ore) {

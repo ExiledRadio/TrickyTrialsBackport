@@ -233,6 +233,56 @@ public final class CopperSelfTest implements SelfTest {
         c.eq(8, ours("waxed_weathered_copper_bulb").getDefaultState().withProperty(CopperBlocks.Bulb.LIT, true).getLightValue(),
                 "weathered lit: 8");
         c.world.setBlockToAir(pos.east());
+        c.world.setBlockToAir(pos);
+        bulbConducts(c, area);
+    }
+
+    /** 1.21's bulb is not a redstone conductor; its faces stay solid for dust and torches. */
+    private void bulbConducts(Check c, BlockPos area) {
+        BlockPos pos = area.add(24, 2, 20);
+        Block bulb = ours("copper_bulb");
+        // A torch under a block strongly powers it: stone passes that on, the bulb does not.
+        c.world.setBlockState(pos.down(2), Blocks.STONE.getDefaultState());
+        c.world.setBlockState(pos.down(), Blocks.REDSTONE_TORCH.getDefaultState());
+        c.world.setBlockState(pos, Blocks.STONE.getDefaultState());
+        c.ok(c.world.getRedstonePowerFromNeighbors(pos.east()) > 0, "control: torch-powered stone powers its neighbor");
+        c.world.setBlockState(pos, bulb.getDefaultState());
+        IBlockState s = c.world.getBlockState(pos);
+        c.ok(s.getValue(CopperBlocks.Bulb.POWERED) && s.getValue(CopperBlocks.Bulb.LIT), "the torch toggles the bulb on");
+        c.eq(0, c.world.getRedstonePowerFromNeighbors(pos.east()), "a powered bulb passes no power to its neighbor");
+        c.ok(!s.isNormalCube(), "the bulb is not a redstone conductor");
+        c.ok(s.isSideSolid(c.world, pos, EnumFacing.UP) && s.isSideSolid(c.world, pos, EnumFacing.NORTH), "its faces are solid");
+        c.ok(Blocks.REDSTONE_WIRE.canPlaceBlockAt(c.world, pos.up()), "dust sits on it");
+        c.ok(Blocks.TORCH.canPlaceBlockAt(c.world, pos.north()), "a torch hangs on it");
+        c.eq(15, s.getComparatorInputOverride(c.world, pos), "and a comparator still reads it");
+        for (BlockPos p : new BlockPos[] {pos.down(2), pos.down(), pos}) {
+            c.world.setBlockToAir(p);
+        }
+
+        // Dust climbs a step with a bulb over it, as with glass; under stone it cannot.
+        BlockPos wire = area.add(24, 0, 24);
+        c.world.setBlockState(wire.down(), Blocks.STONE.getDefaultState());
+        c.world.setBlockState(wire.east(), Blocks.STONE.getDefaultState());
+        c.world.setBlockState(wire, Blocks.REDSTONE_WIRE.getDefaultState());
+        c.world.setBlockState(wire.east().up(), Blocks.REDSTONE_WIRE.getDefaultState());
+        c.world.setBlockState(wire.up(), Blocks.STONE.getDefaultState());
+        c.eq("none", attach(c, wire), "control: stone over the dust cuts the climb");
+        c.world.setBlockState(wire.up(), bulb.getDefaultState());
+        c.eq("up", attach(c, wire), "a bulb over the dust lets it climb");
+        for (BlockPos p : new BlockPos[] {wire.up(), wire.east().up(), wire, wire.east()}) {
+            c.world.setBlockToAir(p);
+        }
+    }
+
+    /** The dust's east attachment, "none", "side" or "up" (1.12's EnumAttachPosition is package-private). */
+    private static String attach(Check c, BlockPos wire) {
+        IBlockState s = c.world.getBlockState(wire).getActualState(c.world, wire);
+        for (net.minecraft.block.properties.IProperty<?> p : s.getPropertyKeys()) {
+            if (p.getName().equals("east")) {
+                return String.valueOf(s.getValue(p));
+            }
+        }
+        return "missing";
     }
 
     private void doors(Check c, BlockPos area) {

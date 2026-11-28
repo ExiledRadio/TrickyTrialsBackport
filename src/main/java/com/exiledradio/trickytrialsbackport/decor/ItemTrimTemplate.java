@@ -16,10 +16,9 @@ import java.util.List;
 /**
  * An armor trim smithing template (Flow, Bolt): "Smithing Template" with 1.21's four lines below it.
  *
- * <p>The trim itself is Trails &amp; Tales' (its smithing stream applies trims and draws them); it finds this item by
- * the {@code armorTrimTemplate} ore name and its {@code <pattern>_armor_trim_smithing_template} registry name, and
- * the pattern's grayscale textures at {@code trickytrialsbackport:textures/trims/entity/humanoid[_leggings]/<pattern>.png}
- * ({@code docs/CORE_REQUESTS.md} Decor-2). Without Trails &amp; Tales the template does nothing, but duplicates.
+ * <p>{@code DecorContent} registers each pattern with Core's {@code ArmorTrims}, which applies the trim at the smithing
+ * table and draws it from {@code trickytrialsbackport:textures/trims/models/armor/<pattern>[_leggings].png}. The
+ * smithing table is Trails &amp; Tales'; without it the template does nothing, but duplicates.
  */
 public class ItemTrimTemplate extends Item {
 

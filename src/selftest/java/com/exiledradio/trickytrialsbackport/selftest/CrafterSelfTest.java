@@ -18,6 +18,7 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntityChest;
+import net.minecraft.tileentity.TileEntityHopper;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
@@ -170,11 +171,33 @@ public final class CrafterSelfTest implements SelfTest {
             even &= t.get(i).getCount() == want;
         }
         c.ok(even, "16 sticks spread two to each of the 8 enabled slots, none in the switched-off one");
-        c.ok(handler.extractItem(0, 1, false).isEmpty() && t.get(0).getCount() == 2, "hoppers cannot take from it");
+        ItemStack peek = handler.extractItem(0, 1, true);
+        c.ok(peek.getItem() == Items.STICK && peek.getCount() == 1 && t.get(0).getCount() == 2, "simulated extraction leaves the slot");
+        ItemStack took = handler.extractItem(0, 5, false);
+        c.ok(took.getItem() == Items.STICK && took.getCount() == 2 && t.get(0).isEmpty(), "extraction takes from a slot (1.21)");
+        c.ok(handler.extractItem(4, 1, false).isEmpty(), "nothing from the switched-off slot");
+        c.eq(8, t.signal(), "comparator follows: 7 filled + 1 switched off");
+        for (int i = 0; i < 2; i++) {
+            ItemHandlerHelper.insertItem(handler, new ItemStack(Items.STICK), false);
+        }
+        c.eq(2, t.get(0).getCount(), "slot 0 refills");
         c.eq(9, t.signal(), "comparator: 8 filled + 1 switched off");
         ItemStack odd = ItemHandlerHelper.insertItem(handler, new ItemStack(Items.FLINT), false);
         c.ok(!odd.isEmpty(), "a different item finds no room once every enabled slot has sticks");
         c.eq(9, CrafterContent.crafter.getComparatorInputOverride(c.world.getBlockState(pos), c.world, pos), "the block reports it");
+
+        // A hopper below pulls one item at a time, top-left first, as from any container.
+        c.world.setBlockState(pos.down(), Blocks.HOPPER.getDefaultState());
+        TileEntityHopper hopper = (TileEntityHopper) c.world.getTileEntity(pos.down());
+        c.ok(TileEntityHopper.pullItems(hopper), "a hopper below pulls from the crafter");
+        c.ok(hopper.getStackInSlot(0).getItem() == Items.STICK && hopper.getStackInSlot(0).getCount() == 1
+                && t.get(0).getCount() == 1 && t.get(1).getCount() == 2, "one stick, from the top-left slot");
+        TileEntityHopper.pullItems(hopper);
+        c.ok(t.get(0).isEmpty() && t.get(1).getCount() == 2, "the top-left slot empties first");
+        TileEntityHopper.pullItems(hopper);
+        c.eq(1, t.get(1).getCount(), "then the next slot");
+        hopper.clear();
+        c.world.setBlockToAir(pos.down());
         c.world.setBlockToAir(pos);
     }
 
