@@ -96,7 +96,8 @@ public final class ZombieHorses {
         return MountsHooks.zombieHorses();
     }
 
-    static boolean spawnOn() {
+    /** @return true when this mod's zombie horses spawn on their own (1.21.11), so they count for Monsters Hunted */
+    public static boolean spawnOn() {
         return MountsContent.enabled() && ModConfig.mounts.zombieHorseSpawn;
     }
 

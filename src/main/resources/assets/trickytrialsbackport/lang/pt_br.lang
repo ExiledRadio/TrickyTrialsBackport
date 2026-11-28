@@ -212,6 +212,8 @@ subtitles.trickytrialsbackport.block.crafter.craft=Bancada Automática fabrica
 subtitles.trickytrialsbackport.block.crafter.fail=Bancada Automática falhou
 
 # --- copper ---
+advancements.adventure.lighten_up.description=Raspe uma Lâmpada de Cobre com um Machado para clareá-la
+advancements.adventure.lighten_up.title=O iluminado
 item.trickytrialsbackport.copper_door.name=Porta de Cobre
 item.trickytrialsbackport.copper_ingot.name=Lingote de Cobre
 item.trickytrialsbackport.exposed_copper_door.name=Porta de Cobre Exposto
@@ -759,6 +761,7 @@ config.trickytrialsbackport.tweaks.toolFreeDrops=Drops sem ferramenta
 config.trickytrialsbackport.tweaks.waterBreathingRefillsAir=Respiração Aquática recarrega o ar
 config.trickytrialsbackport.tweaks.witchRedstone=Redstone das bruxas
 subtitles.trickytrialsbackport.item.horse_armor.unequip=Armadura de Cavalo retirada
+subtitles.trickytrialsbackport.item.lead.break=Laço rompido
 subtitles.trickytrialsbackport.item.lead.tied=Laço atado
 subtitles.trickytrialsbackport.item.llama_carpet.unequip=Tapete retirado
 subtitles.trickytrialsbackport.item.saddle.unequip=Sela retirada

@@ -9,6 +9,7 @@ import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.effect.EntityLightningBolt;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.ItemAxe;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.EnumActionResult;
@@ -96,6 +97,11 @@ public final class CopperEvents {
         event.setCancellationResult(EnumActionResult.SUCCESS);
         if (world.isRemote) {
             return;
+        }
+        // 1.21's Lighten Up (item_used_on_block, before the change): an axe on a lit bulb past unaffected.
+        if (!wax && block instanceof CopperBlocks.Bulb && state.getValue(CopperBlocks.Bulb.LIT) && state.getLightValue() < 15
+                && player instanceof EntityPlayerMP) {
+            CopperContent.LIGHTEN_UP.trigger((EntityPlayerMP) player, held);
         }
         Weathering.change(world, pos, state, to);
         world.playSound(null, pos, sound, SoundCategory.BLOCKS, 1.0F, 1.0F);

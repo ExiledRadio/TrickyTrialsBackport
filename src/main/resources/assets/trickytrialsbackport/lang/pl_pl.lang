@@ -212,6 +212,8 @@ subtitles.trickytrialsbackport.block.crafter.craft=Wytwarzacz wytworzył
 subtitles.trickytrialsbackport.block.crafter.fail=Wytwarzacz nie zadziałał
 
 # --- copper ---
+advancements.adventure.lighten_up.description=Oskrob siekierą miedzianą lampę, żeby mocniej świeciła
+advancements.adventure.lighten_up.title=Niech się stanie światłość
 item.trickytrialsbackport.copper_door.name=Miedziane drzwi
 item.trickytrialsbackport.copper_ingot.name=Sztabka miedzi
 item.trickytrialsbackport.exposed_copper_door.name=Zwietrzałe miedziane drzwi
@@ -759,6 +761,7 @@ config.trickytrialsbackport.tweaks.toolFreeDrops=Łupy bez narzędzia
 config.trickytrialsbackport.tweaks.waterBreathingRefillsAir=Oddychanie pod wodą uzupełnia powietrze
 config.trickytrialsbackport.tweaks.witchRedstone=Redstone od wiedźm
 subtitles.trickytrialsbackport.item.horse_armor.unequip=Zbroja końska ześlizguje się
+subtitles.trickytrialsbackport.item.lead.break=Lina pęka
 subtitles.trickytrialsbackport.item.lead.tied=Zawiązanie liny
 subtitles.trickytrialsbackport.item.llama_carpet.unequip=Dywan ześlizguje się
 subtitles.trickytrialsbackport.item.saddle.unequip=Siodło ześlizguje się

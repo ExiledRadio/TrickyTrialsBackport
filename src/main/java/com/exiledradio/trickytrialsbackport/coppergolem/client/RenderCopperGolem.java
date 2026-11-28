@@ -64,6 +64,10 @@ public final class RenderCopperGolem extends RenderLiving<EntityCopperGolem> {
         @Override
         public void doRenderLayer(EntityCopperGolem golem, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks,
                                   float netHeadYaw, float headPitch, float scale) {
+            // 1.21.9: an invisible golem's eyes do not show.
+            if (golem.isInvisible()) {
+                return;
+            }
             this.renderer.bindTexture(EYES[golem.getWeatherState()]);
             GlStateManager.enableBlend();
             GlStateManager.disableAlpha();

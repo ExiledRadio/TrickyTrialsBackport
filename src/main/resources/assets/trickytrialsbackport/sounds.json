@@ -2432,6 +2432,12 @@
     ],
     "subtitle": "subtitles.trickytrialsbackport.item.lead.tied"
   },
+  "item.lead.break": {
+    "sounds": [
+      "trickytrialsbackport:entity/leashknot/break"
+    ],
+    "subtitle": "subtitles.trickytrialsbackport.item.lead.break"
+  },
   "item.shears.snip": {
     "sounds": [
       "trickytrialsbackport:mob/sheep/shear"

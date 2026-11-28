@@ -211,6 +211,8 @@ subtitles.trickytrialsbackport.block.crafter.craft=Crafter crafts
 subtitles.trickytrialsbackport.block.crafter.fail=Crafter fails crafting
 
 # --- copper ---
+advancements.adventure.lighten_up.description=Scrape a Copper Bulb with an Axe to make it brighter
+advancements.adventure.lighten_up.title=Lighten Up
 item.trickytrialsbackport.copper_door.name=Copper Door
 item.trickytrialsbackport.copper_ingot.name=Copper Ingot
 item.trickytrialsbackport.exposed_copper_door.name=Exposed Copper Door
@@ -758,6 +760,7 @@ config.trickytrialsbackport.tweaks.toolFreeDrops=Drops Without a Tool
 config.trickytrialsbackport.tweaks.waterBreathingRefillsAir=Water Breathing Refills Air
 config.trickytrialsbackport.tweaks.witchRedstone=Witch Redstone
 subtitles.trickytrialsbackport.item.horse_armor.unequip=Horse Armor snips away
+subtitles.trickytrialsbackport.item.lead.break=Lead snaps
 subtitles.trickytrialsbackport.item.lead.tied=Lead tied
 subtitles.trickytrialsbackport.item.llama_carpet.unequip=Carpet snips away
 subtitles.trickytrialsbackport.item.saddle.unequip=Saddle snips away

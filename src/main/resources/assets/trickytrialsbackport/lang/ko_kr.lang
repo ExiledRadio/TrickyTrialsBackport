@@ -212,6 +212,8 @@ subtitles.trickytrialsbackport.block.crafter.craft=제작기가 제작함
 subtitles.trickytrialsbackport.block.crafter.fail=제작기가 제작에 실패함
 
 # --- copper ---
+advancements.adventure.lighten_up.description=구리 전구를 도끼로 긁어내 더 밝아지게 하세요
+advancements.adventure.lighten_up.title=불 좀 켜 줄래?
 item.trickytrialsbackport.copper_door.name=구리 문
 item.trickytrialsbackport.copper_ingot.name=구리 주괴
 item.trickytrialsbackport.exposed_copper_door.name=약간 녹슨 구리 문
@@ -759,6 +761,7 @@ config.trickytrialsbackport.tweaks.toolFreeDrops=도구 없이 떨어뜨림
 config.trickytrialsbackport.tweaks.waterBreathingRefillsAir=수중 호흡으로 공기 회복
 config.trickytrialsbackport.tweaks.witchRedstone=마녀 레드스톤
 subtitles.trickytrialsbackport.item.horse_armor.unequip=말 갑옷을 벗김
+subtitles.trickytrialsbackport.item.lead.break=끈이 끊어짐
 subtitles.trickytrialsbackport.item.lead.tied=끈을 묶음
 subtitles.trickytrialsbackport.item.llama_carpet.unequip=양탄자를 벗김
 subtitles.trickytrialsbackport.item.saddle.unequip=안장을 벗김

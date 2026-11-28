@@ -22,7 +22,7 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Stream 25's patches P5-P15 (docs/PATCHES.md), one method each, dispatched by target class. Each only puts a call to
+ * Stream 25's patches P5-P15 and P28 (docs/PATCHES.md), one method each, dispatched by target class. Each only puts a call to
  * {@code tweaks.MechanicsHooks} (or a sibling) where 1.12.2 has a constant, a call or a test, keeps the stack as it
  * was, and adds no jump except P6's and the head tests, which jump to a label the method already has or to one with
  * the method's first frame. A patch whose site is not as expected is skipped and logged.
@@ -67,6 +67,8 @@ public final class MechanicsTransformer implements IClassTransformer {
                 return trailsAndTales() ? bytes : patch(bytes, "P15", MechanicsTransformer::spawnChunk);
             case "net.minecraft.server.MinecraftServer":
                 return trailsAndTales() ? bytes : patch(bytes, "P15b", MechanicsTransformer::spawnArea);
+            case "net.minecraft.client.renderer.entity.RenderLiving":
+                return patch(bytes, "P28", MechanicsTransformer::ropeWidth);
             default:
                 return bytes;
         }
@@ -188,20 +190,59 @@ public final class MechanicsTransformer implements IClassTransformer {
 
     // P7 ----------------------------------------------------------------------------------------
 
-    /** {@code EntityCreature.updateLeashedState}'s two {@code 10.0F} become {@code Leads.snapDistance()}. */
+    /**
+     * {@code EntityCreature.updateLeashedState}'s two {@code 10.0F} become {@code Leads.snapDistance()}, and right after
+     * its {@code super.updateLeashedState()}: {@code if (Leads.creatureLeash(this)) return;} (1.21.6's lead physics). The
+     * jump's target carries {@code F_SAME}: nothing but {@code this} is on the frame there, as at the head.
+     */
     private static boolean leashSnap(ClassNode node) {
         MethodNode m = Asm.method(node, "updateLeashedState", "func_110159_bB", "()V");
         if (m == null) {
             return false;
         }
         int n = 0;
+        MethodInsnNode superCall = null;
         for (AbstractInsnNode insn : m.instructions.toArray()) {
             if (insn instanceof LdcInsnNode && Float.valueOf(10.0F).equals(((LdcInsnNode) insn).cst)) {
                 m.instructions.set(insn, new MethodInsnNode(Opcodes.INVOKESTATIC, LEADS, "snapDistance", "()F", false));
                 n++;
+            } else if (superCall == null && insn.getOpcode() == Opcodes.INVOKESPECIAL
+                    && "net/minecraft/entity/EntityLiving".equals(((MethodInsnNode) insn).owner)
+                    && ("updateLeashedState".equals(((MethodInsnNode) insn).name) || "func_110159_bB".equals(((MethodInsnNode) insn).name))) {
+                superCall = (MethodInsnNode) insn;
             }
         }
-        return n == 2;
+        if (n != 2 || superCall == null) {
+            return false;
+        }
+        InsnList hook = new InsnList();
+        hook.add(new VarInsnNode(Opcodes.ALOAD, 0));
+        hook.add(new MethodInsnNode(Opcodes.INVOKESTATIC, LEADS, "creatureLeash", "(Lnet/minecraft/entity/EntityCreature;)Z", false));
+        LabelNode go = new LabelNode();
+        hook.add(new JumpInsnNode(Opcodes.IFEQ, go));
+        hook.add(new InsnNode(Opcodes.RETURN));
+        hook.add(go);
+        hook.add(new FrameNode(Opcodes.F_SAME, 0, null, 0, null));
+        m.instructions.insert(superCall, hook);
+        return true;
+    }
+
+    // P28 ---------------------------------------------------------------------------------------
+
+    /** {@code RenderLiving.renderLeash}'s rope width {@code 0.025D} (every one) becomes {@code Leads.ropeWidth()}. */
+    private static boolean ropeWidth(ClassNode node) {
+        MethodNode m = Asm.method(node, "renderLeash", "func_110827_b", "(Lnet/minecraft/entity/EntityLiving;DDDFF)V");
+        if (m == null) {
+            return false;
+        }
+        int n = 0;
+        for (AbstractInsnNode insn : m.instructions.toArray()) {
+            if (insn instanceof LdcInsnNode && Double.valueOf(0.025D).equals(((LdcInsnNode) insn).cst)) {
+                m.instructions.set(insn, new MethodInsnNode(Opcodes.INVOKESTATIC, LEADS, "ropeWidth", "()D", false));
+                n++;
+            }
+        }
+        return n > 0;
     }
 
     // P8 ----------------------------------------------------------------------------------------

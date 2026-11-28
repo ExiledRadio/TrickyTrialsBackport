@@ -18,7 +18,7 @@ change, on by default, under the stream's `enabled`), self-tests `-Pselftest=twe
 | `saddleLoot` | 1.21.6 | Dungeon, desert and jungle temple, stronghold corridor chests: 1-5 leather (same weight) for the saddle. | `LootTableLoadEvent`. Wild Update's ancient city table already has 1.21.11's leather. |
 | `shearsRemoveEquipment` | 1.21.6 | Shears cut a mob's leads (its own and those it holds), else take off horse armor or a llama's carpet, else a saddle (horses, donkeys, mules, pigs); not while ridden or sneaking. 1.21.6's unequip and snip sounds. | `EntityInteract`. |
 | `horsesEatCarrots` | 1.21.6 | Horses, donkeys and mules eat carrots as apples: 3 health, 60 ticks of growth, 3 temper. | `EntityInteract`. |
-| `leads` | 1.21.6 | Sneak-use a mob to tie the mobs you lead to it (within 12 blocks, center to center); leads snap at 12 blocks. | `EntityInteract`; P7. |
+| `leads` | 1.21.6 | Sneak-use a mob to tie the mobs you lead to it (within 12 blocks, center to center); leads snap at 12 blocks with 1.21.6's break sound; past 6 the lead pulls as 1.21.6's damped spring at the mob's attachment point (`Leashable` constants: axis elasticity 0.8/0.2/0.8, torsion 10, stiffness 0.11, the 0.3 when already moving that way, angular friction; four points between a happy ghast and a horse), turning the mob; closer, 1.12.2's walk to the holder. A rocket boost while gliding lets go of every lead. On a fence knot: shears cut its leads, a plain click takes its mobs onto you, sneaking does nothing. Shears in a dispenser cut the leads of the mob in front (wrapping any other mod's shears behavior). The rope is drawn 0.05 wide. | `EntityInteract`, `RightClickItem`, dispenser registry at post-init; P7, P28. |
 | `leadRecipe` | 1.21.6 | 5 string make 2 leads; 1.12.2's slimeball recipe is removed. | Recipe registry event. Restart. |
 | `projectileKnockback` | 1.21 | Projectiles knock back along their flight (potions and fireworks away from themselves), shot by anyone or by a dispenser. | P6. |
 | `axeShield` | 1.21 | Axe in the main hand, shield in the off hand, not sneaking: use raises the shield. | `RightClickBlock` at highest priority, ahead of the family's stripping and scraping events. |
@@ -41,12 +41,15 @@ change, on by default, under the stream's `enabled`), self-tests `-Pselftest=twe
 | `headNames` | 1.21.9 | A mob head keeps its custom name when placed and mined. | Place event and drops event; the name in the skull's Forge tile data. |
 | `gameRules` | 1.21.5, 1.21.9 | `tntExplodes`, `allowFireTicksAwayFromPlayer`, `allowEnteringNetherUsingPortals`, `spawnMonsters`, `pvp`, `commandBlocksEnabled`, `spawnerBlocksEnabled`, with 1.21's names of the time (1.21.11's renames are out of scope). | `GameRuleTweaks`. |
 
+| (tweaks on) | 1.21.2-1.21.11 | `SmallChanges`: Peaceful gives a saturation a second up to 20; redstone lamps show terracotta orange on maps; blindness stops sprinting; natural bat spawns follow 1.21.11's `checkBatSpawnRules` (any depth below the surface, no Halloween boost, on stone, deepslate or tuff). | `PlayerTickEvent`, `CheckSpawn`, reflection on `Block.blockMapColor` and `FoodStats`. |
+
 ## Not the same as vanilla
 
 - `tntExplodes false`: 1.21.5 never primes the TNT block; here it primes and then fizzles (the block is used up).
 - `spawnerBlocksEnabled false` stops 1.12.2's spawners; this mod's trial spawners do not read it yet.
 - Saddle Thorns: Curse of Binding on a saddle and the saddle's enchantment glint on the mob are not done.
-- Shears in a dispenser do not cut leads (1.21.6 lets them).
+- Lead physics: 1.21.6's rope sag (`slack`) and its attachment offsets are not drawn; the rope keeps 1.12.2's curve and ends, only wider.
+- A server player's motion for the lead spring is its last step (1.12.2 keeps no server-side player motion).
 - The End exit portal and the eye-filled end portal (1.21.5's "drop the blocks in their radius") still overwrite blocks;
   only the obsidian platform drops them.
 

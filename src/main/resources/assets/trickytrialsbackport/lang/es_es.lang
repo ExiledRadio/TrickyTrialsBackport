@@ -212,6 +212,8 @@ subtitles.trickytrialsbackport.block.crafter.craft=Fabricador fabrica
 subtitles.trickytrialsbackport.block.crafter.fail=Fabricador falla
 
 # --- copper ---
+advancements.adventure.lighten_up.description=Raspa una lámpara de cobre con un hacha para hacer que brille más.
+advancements.adventure.lighten_up.title=Brillo a la vista
 item.trickytrialsbackport.copper_door.name=Puerta de cobre
 item.trickytrialsbackport.copper_ingot.name=Lingote de cobre
 item.trickytrialsbackport.exposed_copper_door.name=Puerta de cobre expuesto
@@ -759,6 +761,7 @@ config.trickytrialsbackport.tweaks.toolFreeDrops=Se sueltan sin herramienta
 config.trickytrialsbackport.tweaks.waterBreathingRefillsAir=Apnea recarga el aire
 config.trickytrialsbackport.tweaks.witchRedstone=Redstone de brujas
 subtitles.trickytrialsbackport.item.horse_armor.unequip=Armadura para caballo se suelta
+subtitles.trickytrialsbackport.item.lead.break=Rienda se rompe
 subtitles.trickytrialsbackport.item.lead.tied=Rienda atada
 subtitles.trickytrialsbackport.item.llama_carpet.unequip=Alfombra se suelta
 subtitles.trickytrialsbackport.item.saddle.unequip=Montura se suelta

@@ -4,6 +4,7 @@ import com.exiledradio.backportcore.ownership.BlockOwnership;
 import com.exiledradio.trickytrialsbackport.ModConfig;
 import com.exiledradio.trickytrialsbackport.TrickyTrialsBackport;
 import com.exiledradio.trickytrialsbackport.common.Content;
+import com.exiledradio.trickytrialsbackport.common.ItemTrigger;
 import com.exiledradio.trickytrialsbackport.common.Owners;
 import com.exiledradio.trickytrialsbackport.common.WindBurst;
 import com.exiledradio.trickytrialsbackport.common.building.BlockShapedSlab;
@@ -53,6 +54,9 @@ import java.util.Map;
  */
 @Mod.EventBusSubscriber(modid = TrickyTrialsBackport.MOD_ID)
 public final class CopperContent {
+
+    /** {@code trickytrialsbackport:lighten_up}: an axe scraped a lit exposed, weathered or oxidized bulb (1.21's Lighten Up). */
+    public static final ItemTrigger LIGHTEN_UP = new ItemTrigger(Content.id("lighten_up"));
 
     /** Caves &amp; Cliffs' four shapes; the full block's name comes from {@link CopperStage#blockName()}. */
     public static final String[] OWNED_SHAPES = {"block", "cut_copper", "cut_copper_stairs", "cut_copper_slab"};
@@ -204,6 +208,7 @@ public final class CopperContent {
         if (!enabled()) {
             return;
         }
+        LIGHTEN_UP.register();
         IForgeRegistry<Item> r = event.getRegistry();
         for (Map.Entry<String, Block> e : BLOCKS.entrySet()) {
             Block b = e.getValue();

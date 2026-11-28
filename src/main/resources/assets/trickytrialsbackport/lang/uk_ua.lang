@@ -212,6 +212,8 @@ subtitles.trickytrialsbackport.block.crafter.craft=Майструвач змай
 subtitles.trickytrialsbackport.block.crafter.fail=Майструвач не зміг змайструвати
 
 # --- copper ---
+advancements.adventure.lighten_up.description=Зішкребіть сокирою окис із мідної жарівки, щоб зробити її яскравішою
+advancements.adventure.lighten_up.title=Світло кожному з нас
 item.trickytrialsbackport.copper_door.name=Мідні двері
 item.trickytrialsbackport.copper_ingot.name=Мідний злиток
 item.trickytrialsbackport.exposed_copper_door.name=Наражені мідні двері
@@ -759,6 +761,7 @@ config.trickytrialsbackport.tweaks.toolFreeDrops=Випадання без ін�
 config.trickytrialsbackport.tweaks.waterBreathingRefillsAir=Водяне дихання поповнює повітря
 config.trickytrialsbackport.tweaks.witchRedstone=Редстоун від відьом
 subtitles.trickytrialsbackport.item.horse_armor.unequip=Кінські обладунки знімаються
+subtitles.trickytrialsbackport.item.lead.break=Повідець рветься
 subtitles.trickytrialsbackport.item.lead.tied=Повідець прив’язано
 subtitles.trickytrialsbackport.item.llama_carpet.unequip=Килим знімається
 subtitles.trickytrialsbackport.item.saddle.unequip=Сідло знімається

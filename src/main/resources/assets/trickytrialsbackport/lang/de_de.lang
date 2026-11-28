@@ -212,6 +212,8 @@ subtitles.trickytrialsbackport.block.crafter.craft=Werker werkelt
 subtitles.trickytrialsbackport.block.crafter.fail=Werker versagt
 
 # --- copper ---
+advancements.adventure.lighten_up.description=Schabe eine Kupferleuchte mit einer Axt, um ihre Leuchtkraft zu verbessern
+advancements.adventure.lighten_up.title=Aufhellen
 item.trickytrialsbackport.copper_door.name=Kupfertür
 item.trickytrialsbackport.copper_ingot.name=Kupferbarren
 item.trickytrialsbackport.exposed_copper_door.name=Angelaufene Kupfertür
@@ -759,6 +761,7 @@ config.trickytrialsbackport.tweaks.toolFreeDrops=Drops ohne Werkzeug
 config.trickytrialsbackport.tweaks.waterBreathingRefillsAir=Unterwasseratmung füllt Luft auf
 config.trickytrialsbackport.tweaks.witchRedstone=Hexen-Redstone
 subtitles.trickytrialsbackport.item.horse_armor.unequip=Rossharnisch abgestreift
+subtitles.trickytrialsbackport.item.lead.break=Leine reißt
 subtitles.trickytrialsbackport.item.lead.tied=Leine angebunden
 subtitles.trickytrialsbackport.item.llama_carpet.unequip=Teppich abgestreift
 subtitles.trickytrialsbackport.item.saddle.unequip=Sattel abgestreift

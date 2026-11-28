@@ -186,7 +186,8 @@ public final class BreezeAI {
             EntityBreezeWindCharge charge = new EntityBreezeWindCharge(this.breeze.world, this.breeze);
             charge.setPosition(this.breeze.posX, this.breeze.posY + this.breeze.height * 0.5 + 0.3, this.breeze.posZ);
             double dx = target.posX - charge.posX;
-            double dy = target.posY + target.height * 0.5 - charge.posY;
+            // 1.21.11's Shoot: aimed at 0.3 of the target's height, 0.8 when it rides something.
+            double dy = target.posY + target.height * (target.isRiding() ? 0.8 : 0.3) - charge.posY;
             double dz = target.posZ - charge.posZ;
             int difficulty = this.breeze.world.getDifficulty().getId();
             charge.shoot(dx, dy, dz, 0.7F, Math.max(1, 6 - 2 * difficulty));

@@ -14,6 +14,7 @@ import net.minecraft.block.material.Material;
 import net.minecraft.block.properties.PropertyBool;
 import net.minecraft.block.state.BlockStateContainer;
 import net.minecraft.block.state.IBlockState;
+import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -77,6 +78,12 @@ public final class CopperBlocks {
         @Override
         @SuppressWarnings("deprecation")
         public boolean isNormalCube(IBlockState state, IBlockAccess world, BlockPos pos) {
+            return false;
+        }
+
+        /** 1.21's {@code isValidSpawn(Blocks::never)}: no mob spawns on a grate. */
+        @Override
+        public boolean canCreatureSpawn(IBlockState state, IBlockAccess world, BlockPos pos, EntityLiving.SpawnPlacementType type) {
             return false;
         }
 

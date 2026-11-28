@@ -30,7 +30,7 @@ import org.apache.logging.log4j.Logger;
         acceptedMinecraftVersions = "[1.12.2]",
         // Newer releases, read by Forge's update check and Backport Core's settings screen.
         updateJSON = "https://raw.githubusercontent.com/ExiledRadio/BackportCore/main/updates/trickytrialsbackport.json",
-        dependencies = "required-after:backportcore@[1.4.9,);before:quark"
+        dependencies = "required-after:backportcore@[1.5.0,);before:quark"
 )
 public final class TrickyTrialsBackport {
 
@@ -49,6 +49,9 @@ public final class TrickyTrialsBackport {
         // This mod's spawn eggs in Miscellaneous where vanilla lists each mob's (Backport Core's creative
         // placement).
         com.exiledradio.backportcore.creative.CreativePlacement.placeSpawnEggs(MOD_ID);
+        com.exiledradio.trickytrialsbackport.common.VanillaAdvancements.preInit();
+        // The tweaks' sound events, made before the sound registry event (Forge loads event subscribers uninitialized).
+        TrickyTrialsBackport.LOGGER.debug("Tweak sounds: {}", com.exiledradio.trickytrialsbackport.tweaks.Leads.SOUNDS.length);
         NetworkHandler.init();
         com.exiledradio.trickytrialsbackport.common.WindBurst.FALL_AFTER_WIND_CHARGE.register();
         com.exiledradio.trickytrialsbackport.chambers.ChambersContent.preInit();
@@ -93,6 +96,7 @@ public final class TrickyTrialsBackport {
     @Mod.EventHandler
     public void init(FMLInitializationEvent event) {
         com.exiledradio.trickytrialsbackport.common.Guis.init();
+        com.exiledradio.trickytrialsbackport.common.VanillaAdvancements.init();
         com.exiledradio.trickytrialsbackport.copper.CopperContent.init();
         com.exiledradio.trickytrialsbackport.effects.EffectsContent.init();
         com.exiledradio.trickytrialsbackport.chambers.ChambersContent.init();
@@ -101,6 +105,7 @@ public final class TrickyTrialsBackport {
         com.exiledradio.trickytrialsbackport.lookfeel.LookAndFeel.init();
         com.exiledradio.trickytrialsbackport.tweaks.EnderPearlChunks.init();
         com.exiledradio.trickytrialsbackport.ghast.DriedGhastSources.init();
+        com.exiledradio.trickytrialsbackport.tweaks.SmallChanges.init();
         com.exiledradio.trickytrialsbackport.locator.LocatorBar.init();
         com.exiledradio.trickytrialsbackport.coppergolem.CopperGolemEvents.init();
         com.exiledradio.trickytrialsbackport.nautilus.NautilusContent.init();
@@ -114,6 +119,7 @@ public final class TrickyTrialsBackport {
         com.exiledradio.trickytrialsbackport.tweaks.SpawnChunks.postInit();
         com.exiledradio.trickytrialsbackport.mounts.MountsContent.postInit();
         com.exiledradio.trickytrialsbackport.nautilus.NautilusContent.postInit();
+        com.exiledradio.trickytrialsbackport.tweaks.Leads.postInit();
     }
 
     @Mod.EventHandler

@@ -48,7 +48,7 @@ SETTINGS = [
     ("gameRules", "New Game Rules"),
 ]
 
-EVENTS = ["item.saddle.unequip", "item.horse_armor.unequip", "item.llama_carpet.unequip", "item.lead.tied",
+EVENTS = ["item.saddle.unequip", "item.horse_armor.unequip", "item.llama_carpet.unequip", "item.lead.tied", "item.lead.break",
           "item.shears.snip"]
 
 

@@ -16,7 +16,7 @@ Names are matched as MCP (dev) or SRG (a real instance). SortingIndex 1001, afte
 | P4 | tweaks | `EntityMoveHelper.onUpdateMoveHelper` (`func_75641_c`) | the blocked strafe's `f1 = f` becomes `f1 = TweaksHooks.blockedStrafeSpeed(f, f1)` |
 | P5 | tweaks | `Entity.getPortalCooldown` (`func_82147_ab`) | its `300` becomes `PortalTravel.cooldown(this)` |
 | P6 | tweaks | `EntityLivingBase.attackEntityFrom` (`func_70097_a`) | before `if (attacker != null) { ... knockBack(...) }`: `if (MechanicsHooks.projectileKnockback(this, source, attacker)) goto <after the if-else>` |
-| P7 | tweaks | `EntityCreature.updateLeashedState` (`func_110159_bB`) | its two `10.0F` become `Leads.snapDistance()` |
+| P7 | tweaks | `EntityCreature.updateLeashedState` (`func_110159_bB`) | its two `10.0F` become `Leads.snapDistance()`; after its `super.updateLeashedState()`: `if (Leads.creatureLeash(this)) return;` (1.21.6's lead physics) |
 | P8 | tweaks | `ItemDoor.placeDoor` (`func_179235_a`) | after each of the four `getBlock()` compared with `door`: `MechanicsHooks.doorMatch(found, door)` |
 | P9 | tweaks | `BlockFire.updateTick` (`func_180650_b`) | head: `if (MechanicsHooks.fireIdle(this, world, pos, rand)) return;` |
 | P10 | tweaks | `EnchantmentProtection.getFireTimeForEntity` / `getBlastDamageReduction` (`func_92093_a` / `func_92092_a`) | head: `if (MechanicsHooks.protectionStacks()) return MechanicsHooks.fireTime(...)` / `blastKnockback(...)` |
@@ -36,6 +36,7 @@ Names are matched as MCP (dev) or SRG (a real instance). SortingIndex 1001, afte
 | P25 | copper | Fluidlogged API's `ISpecializedFluidNeighborInfo$Vanilla.canDisplaceI` (not a vanilla class) | the door/sign/ladder/sugar cane branch's `return true` becomes `return DoorWater.displaced(state)` (false for our doors) |
 | P26 | decor | `ItemHangingEntity`: new `getSubItems` (`func_150895_a`) | `super.getSubItems(tab, items); PaintingItems.subItems(this, tab, items);` (the variant paintings after the random one) |
 | P27 | decor | `Entity.getPickedResult` (Forge's, same name in SRG) | head: `ItemStack s = PaintingItems.pickedResult(this); if (s != null) return s;` (a vanilla painting gives its variant) |
+| P28 | tweaks | `RenderLiving.renderLeash` (`func_110827_b`, client only) | every `0.025D` (the rope's width) becomes `Leads.ropeWidth()` (1.21.6's 0.05) |
 
 ## P1: cacti grow flowers (1.21.5)
 
@@ -92,7 +93,10 @@ All eleven live in `asm/MechanicsTransformer` (one method per patch, dispatched 
 - **P6** adds the one jump of these patches, to the label after 1.12.2's knockback if-else, which already carries a frame
   (the else branch reaches it too); nothing is pushed across the jump. The hook calls `knockBack` itself, so Forge's
   `LivingKnockBackEvent` and Nether Update's P5 (which replaces `knockBack`'s body) still apply.
-- **P7** and **P12** swap a constant or a call for a static call with the same stack.
+- **P7** and **P12** swap a constant or a call for a static call with the same stack. P7 also inserts, right after the
+  method's first instruction group (`ALOAD 0; INVOKESPECIAL EntityLiving.updateLeashedState`), a head-style
+  `if (hook(this)) return;` whose label carries `F_SAME`: no frame comes before it, so the frame is the method's first.
+- **P28** swaps each `LDC 0.025D` in `renderLeash` for a static call returning a double (the stack is unchanged).
 - **P8** inserts after each `getBlock()` an `ALOAD 3` and a call taking two blocks and returning one.
 - **P9**, **P10**, **P11** use `Asm.headReturnIf`'s shape: the new label at the head carries `F_SAME`.
 - **P13** inserts a void call before each `RETURN`.

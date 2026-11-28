@@ -110,6 +110,21 @@ for waxed in ("", "waxed_"):
         named(door)
         named(door, item=True)
 
+# 1.21's adventure/lighten_up: an axe scrapes a lit exposed, weathered or oxidized bulb (waxed or not). 1.12.2 has no
+# item_used_on_block, so our trigger fires from the scrape itself (copper/CopperEvents).
+ADV = {
+    "parent": "%s:adventure/minecraft_trials_edition" % M,
+    "display": {
+        "icon": {"item": "%s:copper_bulb" % M},
+        "title": {"translate": "advancements.adventure.lighten_up.title"},
+        "description": {"translate": "advancements.adventure.lighten_up.description"},
+    },
+    "criteria": {"lighten_up": {"trigger": "%s:lighten_up" % M}},
+}
+assets.write_json("advancements/adventure/lighten_up.json", ADV)
+for k in ("title", "description"):
+    names["advancements.adventure.lighten_up." + k] = assets.name("advancements.adventure.lighten_up." + k)
+
 events = {}
 for e in ("block.copper.break", "block.copper.step", "block.copper.place", "block.copper.hit", "block.copper.fall",
           "block.copper_bulb.break", "block.copper_bulb.step", "block.copper_bulb.place", "block.copper_bulb.hit",

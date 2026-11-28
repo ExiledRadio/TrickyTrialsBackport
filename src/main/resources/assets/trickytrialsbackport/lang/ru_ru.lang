@@ -212,6 +212,8 @@ subtitles.trickytrialsbackport.block.crafter.craft=Сборщик собрал
 subtitles.trickytrialsbackport.block.crafter.fail=Сборщик не собрал
 
 # --- copper ---
+advancements.adventure.lighten_up.description=Соскребите топором окись с медной лампы, чтобы сделать её ярче
+advancements.adventure.lighten_up.title=Лампа Аладдина
 item.trickytrialsbackport.copper_door.name=Медная дверь
 item.trickytrialsbackport.copper_ingot.name=Медный слиток
 item.trickytrialsbackport.exposed_copper_door.name=Потемневшая медная дверь
@@ -759,6 +761,7 @@ config.trickytrialsbackport.tweaks.toolFreeDrops=Выпадение без ин�
 config.trickytrialsbackport.tweaks.waterBreathingRefillsAir=Водное дыхание восполняет воздух
 config.trickytrialsbackport.tweaks.witchRedstone=Редстоун от ведьм
 subtitles.trickytrialsbackport.item.horse_armor.unequip=Конская броня снята
+subtitles.trickytrialsbackport.item.lead.break=Поводок порвался
 subtitles.trickytrialsbackport.item.lead.tied=Поводок привязан
 subtitles.trickytrialsbackport.item.llama_carpet.unequip=Ковёр снят
 subtitles.trickytrialsbackport.item.saddle.unequip=Седло снято

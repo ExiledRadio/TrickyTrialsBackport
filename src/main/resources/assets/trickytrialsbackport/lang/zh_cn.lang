@@ -212,6 +212,8 @@ subtitles.trickytrialsbackport.block.crafter.craft=合成器：合成
 subtitles.trickytrialsbackport.block.crafter.fail=合成器：合成失败
 
 # --- copper ---
+advancements.adventure.lighten_up.description=用斧刮削铜灯来让它变得更亮
+advancements.adventure.lighten_up.title=铜光焕发
 item.trickytrialsbackport.copper_door.name=铜门
 item.trickytrialsbackport.copper_ingot.name=铜锭
 item.trickytrialsbackport.exposed_copper_door.name=斑驳的铜门
@@ -759,6 +761,7 @@ config.trickytrialsbackport.tweaks.toolFreeDrops=无需工具即可掉落
 config.trickytrialsbackport.tweaks.waterBreathingRefillsAir=水下呼吸恢复氧气
 config.trickytrialsbackport.tweaks.witchRedstone=女巫掉落红石
 subtitles.trickytrialsbackport.item.horse_armor.unequip=马铠：滑落
+subtitles.trickytrialsbackport.item.lead.break=拴绳：断开
 subtitles.trickytrialsbackport.item.lead.tied=拴绳：系上
 subtitles.trickytrialsbackport.item.llama_carpet.unequip=地毯：滑落
 subtitles.trickytrialsbackport.item.saddle.unequip=鞍：滑落

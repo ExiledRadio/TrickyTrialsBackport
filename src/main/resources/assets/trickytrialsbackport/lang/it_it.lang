@@ -212,6 +212,8 @@ subtitles.trickytrialsbackport.block.crafter.craft=Fabbricatore in azione
 subtitles.trickytrialsbackport.block.crafter.fail=Fabbricazione non riuscita
 
 # --- copper ---
+advancements.adventure.lighten_up.description=Strofina una lampada di rame con un'ascia per renderla più luminosa.
+advancements.adventure.lighten_up.title=Schiarirsi le idee
 item.trickytrialsbackport.copper_door.name=Porta di rame
 item.trickytrialsbackport.copper_ingot.name=Lingotto di rame
 item.trickytrialsbackport.exposed_copper_door.name=Porta di rame esposto
@@ -759,6 +761,7 @@ config.trickytrialsbackport.tweaks.toolFreeDrops=Rilasci senza attrezzo
 config.trickytrialsbackport.tweaks.waterBreathingRefillsAir=Apnea ricarica l'aria
 config.trickytrialsbackport.tweaks.witchRedstone=Redstone delle streghe
 subtitles.trickytrialsbackport.item.horse_armor.unequip=Bardatura slacciata
+subtitles.trickytrialsbackport.item.lead.break=Guinzaglio spezzato
 subtitles.trickytrialsbackport.item.lead.tied=Guinzaglio legato
 subtitles.trickytrialsbackport.item.llama_carpet.unequip=Tappeto slacciato
 subtitles.trickytrialsbackport.item.saddle.unequip=Sella slacciata

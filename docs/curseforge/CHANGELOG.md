@@ -1,6 +1,11 @@
 # 1.0.4
 
 *   **Flow and Bolt armor trims work**: with Trails & Tales Backport's smithing table, the Flow and Bolt templates now trim armor in any material, and the trim shows on the armor, worn and in its tooltip, and counts for Crafting a New Look.
+*   **1.21.6's leads**: past 6 blocks a lead now pulls like a spring and turns the mob, as in 1.21.6, and snaps at 12 with its own sound. The rope is drawn thicker. Shears cut the leads on a fence knot, and shears in a dispenser cut the leads of the mob in front; clicking a knot takes its mobs onto you; a rocket boost while gliding lets go of every lead. Setting: Leads Between Mobs.
+*   **Advancements**: Lighten Up (scrape a lit copper bulb with an axe); the bogged, breeze, creaking, parched, zombie nautilus and (with their spawning on) zombie horses count for Monster Hunter and Monsters Hunted; this mod's effects count for How Did We Get Here? and A Furious Cocktail, as in 1.21.
+*   Mobs no longer spawn on copper grates; illagers keep away from creakings; the breeze aims lower, as in 1.21. A copper golem's eyes hide when it is invisible.
+*   Smaller 1.21 changes: Peaceful restores saturation, redstone lamps show on maps, blindness stops sprinting, and bats spawn in any dark cave below the surface with no Halloween boost.
+*   Fixed: the lead tie, shears snip and saddle, horse armor and carpet removal sounds were never registered, so they did not play.
 *   **Spears in chests**, as in 1.21.11: iron and copper spears in village blacksmith chests (and Village & Pillage's weaponsmith), enchanted diamond spears in end cities, and with Nether Update and Update Aquatic, diamond spears in bastion treasure, an iron spear in buried treasure and stone spears in ocean ruins.
 *   A pig struck by lightning sometimes becomes a zombie pigman with a golden spear, as in 1.21.11.
 *   **Dried ghasts in the Nether** with Nether Update Backport, as in 1.21.6: half of all soul sand valley fossils hold one, and piglins sometimes barter one.
@@ -9,6 +14,8 @@
 *   **Hoppers take items out of the crafter**, top-left slot first, as in 1.21. Pipes and other mods' item transport can too.
 *   **The crafter drops when mined by hand**, as in 1.21. A pickaxe is still quicker.
 *   **Copper bulbs no longer conduct redstone**, as in 1.21: a powered bulb passes no power on, and redstone dust climbs past a bulb as past glass. Dust and torches still go on it, and a comparator still reads it.
+
+Needs Backport Core 1.5.0 or newer.
 
 # 1.0.3
 

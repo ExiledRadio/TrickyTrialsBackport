@@ -80,6 +80,8 @@ public final class SelfTestRunner {
             new MountsSelfTest(),
             new NautilusSelfTest(),
             new SourcesSelfTest(),
+            new LeadsSelfTest(),
+            new SmallChangesSelfTest(),
     };
 
     private final List<String> wanted;

@@ -212,6 +212,8 @@ subtitles.trickytrialsbackport.block.crafter.craft=Vervaardigingsmachine vervaar
 subtitles.trickytrialsbackport.block.crafter.fail=Vervaardigingsmachine vervaardigde niets
 
 # --- copper ---
+advancements.adventure.lighten_up.description=Verhelder een koperen lamp door de oxidatie eraf te schrapen met een bijl
+advancements.adventure.lighten_up.title=Een lichter vooruitzicht
 item.trickytrialsbackport.copper_door.name=Koperen deur
 item.trickytrialsbackport.copper_ingot.name=Koperstaaf
 item.trickytrialsbackport.exposed_copper_door.name=Aangelopen koperen deur
@@ -759,6 +761,7 @@ config.trickytrialsbackport.tweaks.toolFreeDrops=Buit zonder gereedschap
 config.trickytrialsbackport.tweaks.waterBreathingRefillsAir=Wateradem vult lucht aan
 config.trickytrialsbackport.tweaks.witchRedstone=Redstone van heksen
 subtitles.trickytrialsbackport.item.horse_armor.unequip=Paardenharnas wordt uitgetrokken
+subtitles.trickytrialsbackport.item.lead.break=Leidtouw knapt
 subtitles.trickytrialsbackport.item.lead.tied=Leidtouw wordt vastgebonden
 subtitles.trickytrialsbackport.item.llama_carpet.unequip=Tapijt wordt afgelegd
 subtitles.trickytrialsbackport.item.saddle.unequip=Zadel wordt afgelegd

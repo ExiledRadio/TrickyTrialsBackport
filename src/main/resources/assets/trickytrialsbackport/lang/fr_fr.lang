@@ -212,6 +212,8 @@ subtitles.trickytrialsbackport.block.crafter.craft=Fabricateur qui fabrique
 subtitles.trickytrialsbackport.block.crafter.fail=Fabricateur qui échoue
 
 # --- copper ---
+advancements.adventure.lighten_up.description=Décapez une ampoule en cuivre avec une hache pour la rendre plus lumineuse.
+advancements.adventure.lighten_up.title=Éclaircir sa lanterne
 item.trickytrialsbackport.copper_door.name=Porte en cuivre
 item.trickytrialsbackport.copper_ingot.name=Lingot de cuivre
 item.trickytrialsbackport.exposed_copper_door.name=Porte en cuivre exposé
@@ -759,6 +761,7 @@ config.trickytrialsbackport.tweaks.toolFreeDrops=Butins sans outil
 config.trickytrialsbackport.tweaks.waterBreathingRefillsAir=Respiration aquatique remplit l'air
 config.trickytrialsbackport.tweaks.witchRedstone=Redstone des sorcières
 subtitles.trickytrialsbackport.item.horse_armor.unequip=Armure pour cheval retirée
+subtitles.trickytrialsbackport.item.lead.break=Laisse rompue
 subtitles.trickytrialsbackport.item.lead.tied=Laisse attachée
 subtitles.trickytrialsbackport.item.llama_carpet.unequip=Tapis retiré
 subtitles.trickytrialsbackport.item.saddle.unequip=Selle retirée

@@ -212,6 +212,8 @@ subtitles.trickytrialsbackport.block.crafter.craft=自動作業台がクラフ�
 subtitles.trickytrialsbackport.block.crafter.fail=自動作業台がクラフトに失敗する
 
 # --- copper ---
+advancements.adventure.lighten_up.description=斧で銅の電球の錆をとる
+advancements.adventure.lighten_up.title=明るくなーれ
 item.trickytrialsbackport.copper_door.name=銅のドア
 item.trickytrialsbackport.copper_ingot.name=銅インゴット
 item.trickytrialsbackport.exposed_copper_door.name=風化した銅のドア
@@ -759,6 +761,7 @@ config.trickytrialsbackport.tweaks.toolFreeDrops=ツールなしでのドロッ�
 config.trickytrialsbackport.tweaks.waterBreathingRefillsAir=水中呼吸で空気回復
 config.trickytrialsbackport.tweaks.witchRedstone=ウィッチのレッドストーン
 subtitles.trickytrialsbackport.item.horse_armor.unequip=馬鎧を外す
+subtitles.trickytrialsbackport.item.lead.break=リードがちぎれる
 subtitles.trickytrialsbackport.item.lead.tied=リードが結ばれる
 subtitles.trickytrialsbackport.item.llama_carpet.unequip=カーペットを外す
 subtitles.trickytrialsbackport.item.saddle.unequip=鞍を外す
