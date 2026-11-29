@@ -241,7 +241,14 @@ public final class MechanicsSelfTest implements SelfTest {
         Crafting.expect(c, Crafting.grid(3, 2, ItemStack.EMPTY, new ItemStack(Items.LEATHER), ItemStack.EMPTY,
                 new ItemStack(Items.LEATHER), new ItemStack(Items.IRON_INGOT), new ItemStack(Items.LEATHER)),
                 new ItemStack(Items.SADDLE), "3 leather and an iron ingot make a saddle (1.21.6)");
-        c.ok(CraftingManager.getRecipe(new ResourceLocation("lead")) == null, "1.12.2's lead recipe (with a slimeball) is gone");
+        net.minecraft.item.crafting.IRecipe lead = CraftingManager.getRecipe(new ResourceLocation("lead"));
+        boolean slime = false;
+        if (lead != null) {
+            for (net.minecraft.item.crafting.Ingredient i : lead.getIngredients()) {
+                slime |= i.apply(new ItemStack(Items.SLIME_BALL));
+            }
+        }
+        c.ok(lead != null && !slime, "minecraft:lead is the string recipe, without 1.12.2's slimeball (vanilla's lead advancement finds it)");
         Crafting.expect(c, Crafting.grid(3, 3, new ItemStack(Items.STRING), new ItemStack(Items.STRING), ItemStack.EMPTY,
                 new ItemStack(Items.STRING), new ItemStack(Items.STRING), ItemStack.EMPTY,
                 ItemStack.EMPTY, ItemStack.EMPTY, new ItemStack(Items.STRING)), new ItemStack(Items.LEAD, 2), "5 string make 2 leads (1.21.6)");

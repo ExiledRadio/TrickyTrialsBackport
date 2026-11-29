@@ -87,8 +87,10 @@ public final class Saddles {
             if (event.getRegistry() instanceof IForgeRegistryModifiable) {
                 ((IForgeRegistryModifiable<IRecipe>) event.getRegistry()).remove(new ResourceLocation("lead"));
             }
+            // Under vanilla's own id, in vanilla's place: its "recipes/tools/lead" advancement unlocks it by that name, and
+            // logs an error on every world load when no recipe has it.
             event.getRegistry().register(new ShapedOreRecipe(null, new ItemStack(Items.LEAD, 2),
-                    "~~ ", "~~ ", "  ~", '~', Items.STRING).setRegistryName(Content.id("lead")));
+                    "~~ ", "~~ ", "  ~", '~', Items.STRING).setRegistryName(new ResourceLocation("minecraft", "lead")));
         }
     }
 
