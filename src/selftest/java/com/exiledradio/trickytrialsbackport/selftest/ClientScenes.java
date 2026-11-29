@@ -34,6 +34,16 @@ import net.minecraft.block.BlockPlanks;
 import net.minecraft.block.BlockTorch;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.network.NetHandlerPlayClient;
+import net.minecraft.client.network.NetworkPlayerInfo;
+import com.exiledradio.trickytrialsbackport.locator.WaypointMessage;
+import com.exiledradio.trickytrialsbackport.locator.Waypoints;
+import com.exiledradio.trickytrialsbackport.locator.client.ClientWaypoints;
+import com.exiledradio.trickytrialsbackport.locator.client.LocatorBarHud;
+import com.mojang.authlib.GameProfile;
+import com.mojang.authlib.minecraft.MinecraftProfileTexture;
+import net.minecraft.util.ResourceLocation;
+import net.minecraftforge.fml.relauncher.ReflectionHelper;
 import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.gui.inventory.GuiInventory;
 import net.minecraft.client.model.ModelBase;
@@ -87,6 +97,8 @@ import java.io.File;
 import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.UUID;
 import java.util.Random;
 import java.util.concurrent.Callable;
 import java.util.concurrent.TimeUnit;
@@ -137,6 +149,7 @@ final class ClientScenes {
         shelf();
         paintings();
         screens();
+        locatorHeads();
     }
 
     /** @return true when done */
@@ -1011,6 +1024,79 @@ final class ClientScenes {
                 shot("settings.png");
             }
             this.mc.displayGuiScreen(null);
+            return 5;
+        });
+    }
+    // ---- the locator bar's player heads (locatorBar.playerHeads, off by default) ---------------------------------
+
+    private static final UUID NEAR_HEAD = UUID.fromString("0f6e1a2b-0000-4000-8000-00000000a001");
+    private static final UUID FAR_HEAD = UUID.fromString("0f6e1a2b-0000-4000-8000-00000000a002");
+    /** No player info, as a player whose skin has not loaded (or a waypoint that is no player): stays a dot. */
+    private static final UUID NO_SKIN = UUID.fromString("0f6e1a2b-0000-4000-8000-00000000a003");
+    private int headFrames;
+
+    /** A tab-list entry for a made-up player, with its skin as if downloaded. */
+    @SuppressWarnings("unchecked")
+    private void fakePlayerInfo(UUID id, String name, String skin) throws Exception {
+        NetHandlerPlayClient connection = this.mc.getConnection();
+        Map<UUID, NetworkPlayerInfo> infos = (Map<UUID, NetworkPlayerInfo>) ReflectionHelper
+                .findField(NetHandlerPlayClient.class, "playerInfoMap", "field_147310_i").get(connection);
+        NetworkPlayerInfo info = new NetworkPlayerInfo(new GameProfile(id, name));
+        ReflectionHelper.findField(NetworkPlayerInfo.class, "playerTexturesLoaded", "field_178864_d").setBoolean(info, true);
+        Map<MinecraftProfileTexture.Type, ResourceLocation> textures = (Map<MinecraftProfileTexture.Type, ResourceLocation>) ReflectionHelper
+                .findField(NetworkPlayerInfo.class, "playerTextures", "field_187107_a").get(info);
+        textures.put(MinecraftProfileTexture.Type.SKIN, new ResourceLocation(skin));
+        infos.put(id, info);
+    }
+
+    @SuppressWarnings("unchecked")
+    private void removePlayerInfo(UUID id) throws Exception {
+        Map<UUID, NetworkPlayerInfo> infos = (Map<UUID, NetworkPlayerInfo>) ReflectionHelper
+                .findField(NetHandlerPlayClient.class, "playerInfoMap", "field_147310_i").get(this.mc.getConnection());
+        infos.remove(id);
+    }
+
+    private void locatorHeads() {
+        this.steps.add(() -> {
+            this.mc.displayGuiScreen(null);
+            this.mc.gameSettings.hideGUI = false;
+            ModConfig.locatorBar.playerHeads = false;
+            fakePlayerInfo(NEAR_HEAD, "NearHead", "textures/entity/steve.png");
+            fakePlayerInfo(FAR_HEAD, "FarHead", "textures/entity/alex.png");
+            int x = this.base.getX();
+            int y = this.base.getY() + 1;
+            int z = this.base.getZ();
+            // Facing +z (yaw 0): one near and to the left, one far and ahead, one with no skin to the right.
+            ClientWaypoints.receive(WaypointMessage.TRACK, NEAR_HEAD, 0xFF5555, Waypoints.BLOCK, x + 10, y, z + 24, 0.0F);
+            ClientWaypoints.receive(WaypointMessage.TRACK, FAR_HEAD, 0x55FFFF, Waypoints.BLOCK, x - 40, y, z + 250, 0.0F);
+            ClientWaypoints.receive(WaypointMessage.TRACK, NO_SKIN, 0xFFFF55, Waypoints.BLOCK, x - 12, y, z + 30, 0.0F);
+            return look(this.base, 0.0F, 10.0F) + 20;
+        });
+        this.steps.add(() -> {
+            this.headFrames = LocatorBarHud.frames;
+            return 10;
+        });
+        this.steps.add(() -> {
+            ok(LocatorBarHud.frames > this.headFrames, "locator bar: drawn with three waypoints (" + (LocatorBarHud.frames - this.headFrames) + " frames)");
+            ok(LocatorBarHud.lastHeads == 0, "locator bar: heads off by default, every waypoint a dot (" + LocatorBarHud.lastHeads + " heads)");
+            shot("locator_dots.png");
+            ModConfig.locatorBar.playerHeads = true;
+            return 10;
+        });
+        this.steps.add(() -> {
+            ok(LocatorBarHud.lastHeads == 2, "locator bar: with playerHeads on, the two players with skins are heads and the third a dot ("
+                    + LocatorBarHud.lastHeads + " heads)");
+            shot("locator_heads.png");
+            ModConfig.locatorBar.playerHeads = false;
+            return 10;
+        });
+        this.steps.add(() -> {
+            ok(LocatorBarHud.lastHeads == 0, "locator bar: dots again with playerHeads off (" + LocatorBarHud.lastHeads + " heads)");
+            for (UUID id : new UUID[] {NEAR_HEAD, FAR_HEAD, NO_SKIN}) {
+                ClientWaypoints.receive(WaypointMessage.UNTRACK, id, -1, Waypoints.EMPTY, 0, 0, 0, 0.0F);
+            }
+            removePlayerInfo(NEAR_HEAD);
+            removePlayerInfo(FAR_HEAD);
             return 5;
         });
     }

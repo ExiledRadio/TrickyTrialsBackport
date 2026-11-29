@@ -475,6 +475,12 @@ public final class ModConfig {
         @Config.LangKey("config.trickytrialsbackport.locatorBar.enabled")
         public boolean enabled = true;
 
+        @Setting.Client
+        @Config.Comment("Show each player as their skin's face, in their dot's color as a border, in place of the dot. Off, as"
+                + " in vanilla. Players whose skin has not loaded yet keep the dot.")
+        @Config.LangKey("config.trickytrialsbackport.locatorBar.playerHeads")
+        public boolean playerHeads = false;
+
         // --- LocatorBar fields ---
         // --- end LocatorBar ---
     }
