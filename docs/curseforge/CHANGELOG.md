@@ -18,6 +18,7 @@
 *   **Copper bulbs no longer conduct redstone**, as in 1.21: a powered bulb passes no power on, and redstone dust climbs past a bulb as past glass. Dust and torches still go on it, and a comparator still reads it.
 *   **Creaking hearts in Dynamic Trees**: with Dynamic Trees - Backport, a pale garden's heart tree is its dynamic pale oak, with the heart in the trunk. Its creaking spawns and links as from any heart.
 *   A silent mob's mace smash makes no sound, as in 26.4.
+*   **Player heads on the locator bar**, an option, off by default: each player shows as their skin's face with a border in their dot's color. Players whose skin has not loaded yet keep the dot. Setting: Locator Bar > Player Heads.
 
 Needs Backport Core 1.5.0 or newer.
 

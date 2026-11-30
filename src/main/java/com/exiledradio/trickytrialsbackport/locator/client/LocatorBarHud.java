@@ -59,6 +59,8 @@ public final class LocatorBarHud {
 
     /** For a look in game: frames the bar was drawn. */
     public static volatile int frames;
+    /** For the client self-test: players drawn as heads on the last frame ({@code locatorBar.playerHeads}). */
+    public static volatile int lastHeads;
 
     private EntityPlayerSP player;
     private int level;
@@ -169,6 +171,7 @@ public final class LocatorBarHud {
         List<ClientWaypoints.Tracked> list = new ArrayList<>(ClientWaypoints.WAYPOINTS.values());
         list.sort((a, b) -> Double.compare(distanceSq(b, camera), distanceSq(a, camera)));
         int arrowFrame = mc.ingameGUI.getUpdateCounter() % 14 < 10 ? 0 : 1;
+        int heads = 0;
         for (ClientWaypoints.Tracked w : list) {
             if (w.id.equals(camera.getUniqueID())) {
                 continue;
@@ -196,9 +199,16 @@ public final class LocatorBarHud {
             int x = BarMath.dotX(width, angle);
             int color = w.color >= 0 ? w.color : Waypoints.idColor(w.id);
             float distance = MathHelper.sqrt(distanceSq(w, camera));
-            GlStateManager.color((color >> 16 & 255) / 255.0F, (color >> 8 & 255) / 255.0F, (color & 255) / 255.0F, 1.0F);
-            mc.getTextureManager().bindTexture(DOTS[BarMath.sprite(distance)]);
-            Gui.drawModalRectWithCustomSizedTexture(x, top - 2, 0.0F, 0.0F, 9, 9, 9.0F, 9.0F);
+            int sprite = BarMath.sprite(distance);
+            ResourceLocation skin = ModConfig.locatorBar.playerHeads ? PlayerHeads.skin(mc, w.id) : null;
+            if (skin != null) {
+                PlayerHeads.draw(mc, skin, w.id, x, top, sprite, color);
+                heads++;
+            } else {
+                GlStateManager.color((color >> 16 & 255) / 255.0F, (color >> 8 & 255) / 255.0F, (color & 255) / 255.0F, 1.0F);
+                mc.getTextureManager().bindTexture(DOTS[sprite]);
+                Gui.drawModalRectWithCustomSizedTexture(x, top - 2, 0.0F, 0.0F, 9, 9, 9.0F, 9.0F);
+            }
             GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
             if (arrow != BarMath.NONE) {
                 mc.getTextureManager().bindTexture(arrow == BarMath.DOWN ? ARROW_DOWN : ARROW_UP);
@@ -206,6 +216,7 @@ public final class LocatorBarHud {
                 Gui.drawModalRectWithCustomSizedTexture(x + 1, top + (arrow == BarMath.DOWN ? 6 : -6), 0.0F, arrowFrame * 5.0F, 7, 5, 7.0F, 10.0F);
             }
         }
+        lastHeads = heads;
     }
 
     /**
