@@ -267,10 +267,59 @@ public final class ModernLoot {
             }
         } else if ("set_components".equals(name)) {
             return withTrim(stack, fn);
+        } else if ("set_data".equals(name)) {
+            // 1.12.2's own: the item's metadata (a modded item's variant, a dye's color).
+            stack.setItemDamage(Math.max(0, intOf(fn.get("data"), random, 0)));
+        } else if ("set_nbt".equals(name) || "set_custom_data".equals(name)) {
+            // 1.12.2's set_nbt and 1.21's set_custom_data: SNBT merged into the stack's tag.
+            return withTag(stack, fn.get("tag"));
+        } else if ("set_name".equals(name)) {
+            return withName(stack, fn.get("name"));
         } else if ("enchant_with_levels".equals(name)) {
             // 1.21's #on_random_loot: every enchantment an enchanting table can give, as 1.12.2 picks them.
             return EnchantmentHelper.addRandomEnchantment(random, stack, intOf(fn.get("levels"), random, 1), false);
         }
+        return stack;
+    }
+
+    /** The functions a pack's table may use; {@link TrialDataCheck} warns about any other. */
+    static final java.util.Set<String> FUNCTIONS = new java.util.HashSet<String>(java.util.Arrays.asList("set_count", "set_damage",
+            "set_potion", "set_ominous_bottle_amplifier", "set_enchantments", "enchant_randomly", "set_components", "enchant_with_levels",
+            "set_data", "set_nbt", "set_custom_data", "set_name"));
+
+    private static ItemStack withTag(ItemStack stack, @Nullable JsonElement tag) {
+        if (tag == null) {
+            return stack;
+        }
+        try {
+            NBTTagCompound add = tag.isJsonObject() ? Json.toNbt(tag.getAsJsonObject())
+                    : net.minecraft.nbt.JsonToNBT.getTagFromJson(tag.getAsString());
+            NBTTagCompound now = stack.hasTagCompound() ? stack.getTagCompound() : new NBTTagCompound();
+            now.merge(add);
+            stack.setTagCompound(now);
+        } catch (Exception e) {
+            TrickyTrialsBackport.LOGGER.warn("Loot function set_nbt: bad tag {} ({})", tag, e.toString());
+        }
+        return stack;
+    }
+
+    /** {@code set_name}: a plain string, or a text component (its {@code text}, or the whole component as JSON). */
+    private static ItemStack withName(ItemStack stack, @Nullable JsonElement name) {
+        if (name == null) {
+            return stack;
+        }
+        String text;
+        if (name.isJsonPrimitive()) {
+            text = name.getAsString();
+        } else {
+            try {
+                net.minecraft.util.text.ITextComponent c = net.minecraft.util.text.ITextComponent.Serializer.fromJsonLenient(name.toString());
+                text = c == null ? name.toString() : c.getFormattedText();
+            } catch (Exception e) {
+                text = name.toString();
+            }
+        }
+        stack.setStackDisplayName(text);
         return stack;
     }
 

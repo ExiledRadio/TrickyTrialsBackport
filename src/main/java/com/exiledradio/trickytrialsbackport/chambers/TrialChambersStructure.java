@@ -290,7 +290,9 @@ public final class TrialChambersStructure extends ScatteredStructure {
                     if (ChamberShell.modern(world) && !ChamberShell.terrainEncapsulates(world)) {
                         ChamberShell.wrap(world, this.components, chunk);
                     }
-                    super.generateStructure(world, random, chunk);
+                    com.exiledradio.trickytrialsbackport.trial.ChamberRules.inChamber(
+                            net.minecraft.util.math.ChunkPos.asLong(getChunkPosX(), getChunkPosZ()),
+                            () -> super.generateStructure(world, random, chunk));
                 });
             } catch (RuntimeException e) {
                 throw e;

@@ -272,6 +272,8 @@ public class TileEntityVault extends TileEntity implements ITickable {
             playInsertFailSound(world, "block.vault.reject_rewarded_player");
         } else {
             List<ItemStack> items = ModernLoot.roll(world, this.config.lootTable, world.rand, player.getLuck());
+            net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(new com.exiledradio.trickytrialsbackport.api.VaultRewardEvent(
+                    world, this.pos, player, this.ominous, this.config.lootTable, items));
             if (!items.isEmpty()) {
                 player.addStat(StatList.getObjectUseStats(held.getItem()));
                 if (!player.capabilities.isCreativeMode) {

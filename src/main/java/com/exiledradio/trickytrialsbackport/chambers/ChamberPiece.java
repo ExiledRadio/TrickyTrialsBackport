@@ -113,6 +113,8 @@ public class ChamberPiece extends JigsawPiece implements TerrainAdaptation.Adapt
         for (TemplateProcessor p : this.element.processors().build(this.pivot)) {
             placement.processor(p);
         }
+        // A pack's or mod's trial spawner and vault rules (trials/chambers.json, TrialChambersApi).
+        placement.processor(com.exiledradio.trickytrialsbackport.trial.ChamberRules::process);
         if (protects()) {
             placement.processor(ChamberPiece::protectedBlocks);
         }

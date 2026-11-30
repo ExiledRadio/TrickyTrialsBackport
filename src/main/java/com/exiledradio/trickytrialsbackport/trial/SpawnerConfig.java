@@ -1,5 +1,6 @@
 package com.exiledradio.trickytrialsbackport.trial;
 
+import com.exiledradio.trickytrialsbackport.TrickyTrialsBackport;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 
@@ -105,7 +106,28 @@ public final class SpawnerConfig {
      */
     @Nullable
     public static SpawnerConfig named(String id) {
-        JsonElement json = TrialData.read("trial_spawner", id);
-        return json == null || !json.isJsonObject() ? null : new SpawnerConfig(json.getAsJsonObject(), id);
+        JsonElement json;
+        try {
+            json = TrialData.read("trial_spawner", id);
+        } catch (RuntimeException e) {
+            // A malformed name: TrialDataCheck reports it.
+            return null;
+        }
+        if (json == null || !json.isJsonObject()) {
+            return null;
+        }
+        try {
+            return new SpawnerConfig(json.getAsJsonObject(), id);
+        } catch (RuntimeException e) {
+            // A file the check reported at server start: never a crash in a spawner's tick or load.
+            TrickyTrialsBackport.LOGGER.error("Trial data: spawner config {} is not valid ({}); the spawner uses the default config", id, e.toString());
+            return null;
+        }
+    }
+
+    /** @return this config's name, or null for one written inline */
+    @Nullable
+    public String id() {
+        return this.id;
     }
 }

@@ -18,6 +18,8 @@ Trial chambers generate underground. Trial spawners wake when a player comes nea
 
 Drink an ominous bottle near a trial spawner and Bad Omen turns into Trial Omen. Spawners go ominous: stronger, armed mobs, items falling from above, and ominous keys for ominous vaults, which hold the heavy core.
 
+Modpacks can set trial spawner mobs, their gear, vault loot and keys per chamber or biome: [guide](https://github.com/ExiledRadio/TrickyTrialsBackport/blob/main/docs/TRIAL_CHAMBERS_MODPACKS.md).
+
 ![A chamber hall: copper, tuff bricks and a trial spawner below](https://media.forgecdn.net/attachments/2250/449/01-tr-chamber-hall-jpg.jpg)
 
 ![A trial spawner lit by copper bulbs](https://media.forgecdn.net/attachments/2250/451/02-tr-trial-spawner-jpg.jpg)

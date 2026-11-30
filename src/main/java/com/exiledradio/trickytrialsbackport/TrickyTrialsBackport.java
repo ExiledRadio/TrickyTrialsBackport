@@ -134,6 +134,14 @@ public final class TrickyTrialsBackport {
     public void serverStarting(FMLServerStartingEvent event) {
     }
 
+    /** Reads a pack's trial files and chamber rules again and reports their problems (docs/TRIAL_CHAMBERS_MODPACKS.md). */
+    @Mod.EventHandler
+    public void serverAboutToStart(net.minecraftforge.fml.common.event.FMLServerAboutToStartEvent event) {
+        if (com.exiledradio.trickytrialsbackport.trial.TrialContent.enabled()) {
+            com.exiledradio.trickytrialsbackport.trial.TrialDataCheck.run();
+        }
+    }
+
     /**
      * Starts the headless self-test when a test build asks for one ({@code -Pselftest=<stream>}).
      *
