@@ -124,6 +124,12 @@ public final class TrickyTrialsBackport {
         com.exiledradio.trickytrialsbackport.tweaks.Leads.postInit();
     }
 
+    /** Other mods' own registries are filled by now (LittleMaidReengaged's mode triggers). */
+    @Mod.EventHandler
+    public void loadComplete(net.minecraftforge.fml.common.event.FMLLoadCompleteEvent event) {
+        com.exiledradio.trickytrialsbackport.mace.LittleMaidMace.install();
+    }
+
     @Mod.EventHandler
     public void serverStarting(FMLServerStartingEvent event) {
     }

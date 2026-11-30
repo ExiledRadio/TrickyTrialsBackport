@@ -48,6 +48,7 @@ public final class SelfTestRunner {
             new CopperSelfTest(),
             new CrafterSelfTest(),
             new MaceSelfTest(),
+            new LittleMaidSelfTest(),
             new BoggedSelfTest(),
             new BreezeSelfTest(),
             new TuffSelfTest(),
