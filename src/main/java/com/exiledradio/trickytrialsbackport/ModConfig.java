@@ -289,6 +289,28 @@ public final class ModConfig {
         public boolean enabled = true;
 
         // --- Mace fields ---
+        @Config.Comment("LittleMaidMob (LittleMaidReengaged) compat. Does nothing without it installed.")
+        @Config.LangKey("config.trickytrialsbackport.mace.littlemaid")
+        public final LittleMaid littleMaid = new LittleMaid();
+
+        public static final class LittleMaid {
+            @Config.RequiresMcRestart
+            @Config.Comment("Fencer maids take the mace as a sword.")
+            @Config.LangKey("config.trickytrialsbackport.mace.littlemaid.enabled")
+            public boolean enabled = true;
+
+            @Config.Comment({"Maids do not jump, so a maid's mace hit smashes this often, in percent.",
+                    "A maid that really falls more than 1.5 blocks always smashes, as a player does."})
+            @Config.LangKey("config.trickytrialsbackport.mace.littlemaid.smashChance")
+            @Config.RangeInt(min = 0, max = 100)
+            public int smashChance = 25;
+
+            @Config.Comment({"The fall a maid's chance smash hits as, in blocks. 3 adds 12 damage, 8 adds 22.",
+                    "Density adds 0.5 per block per level, as for a player."})
+            @Config.LangKey("config.trickytrialsbackport.mace.littlemaid.smashHeight")
+            @Config.RangeDouble(min = 2.0, max = 64.0)
+            public double smashHeight = 3.0;
+        }
         // --- end Mace ---
     }
 
