@@ -133,6 +133,6 @@ public final class DriedGhastSources implements IWorldGenerator {
     @SuppressWarnings("unchecked")
     private static Long2ObjectMap<StructureStart> starts(MapGenStructure structure) {
         return (Long2ObjectMap<StructureStart>) ReflectionHelper.getPrivateValue(MapGenStructure.class, structure,
-                "field_75053_d", "structureMap");
+                "structureMap", "field_75053_d"); // Forge's two-name form: deobfuscated name first, SRG second
     }
 }
