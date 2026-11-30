@@ -2,6 +2,7 @@
 
 *   Fixed: in third person the spear stayed upright while charging. It now lowers to point forward like a lance, sways, and comes back up when the charge runs out, as in 1.21.11. A jab also thrusts the spear itself, and a charge hit jolts it.
 *   A player holding a spear holds it in the spear pose, upright with the arm forward, as in 1.21.11.
+*   Fixed: with Nether Update Backport installed, generating the Nether near a nether fossil crashed the game (so players couldn't enter the Nether) unless the happy ghast was turned off.
 
 # 1.1.1
 
