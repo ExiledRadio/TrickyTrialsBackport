@@ -366,8 +366,11 @@ final class ClientScenes {
                 b.swingProgress = 0.0F;
                 b.setRotationAngles(0.0F, 0.0F, this.mc.player.ticksExisted, 0.0F, 0.0F, 0.0625F, this.mc.player);
                 this.idleArm = b.bipedRightArm.rotateAngleX;
-                float mob = SpearPoseMath.handUse(0.0F, 0.0F, 0.0F, true, SpearTier.IRON, 0.0F, false)[0];
-                ok(Math.abs(this.idleArm - mob) > 0.2F, "spear: an idle player keeps the plain item pose: " + this.idleArm);
+                float want = SpearPoseMath.handUse(b.bipedHead.rotateAngleX, b.bipedHead.rotateAngleY, 0.0F, true, SpearTier.IRON, 0.0F, false)[0];
+                ok(Math.abs(this.idleArm - want) < EPS, "spear: an idle player holds it upright in the spear pose too: " + this.idleArm
+                        + " (1.21.11: " + want + ")");
+                ok(com.exiledradio.trickytrialsbackport.asm.SpearTransformer.heldItem,
+                        "spear: P21 patched LayerHeldItem (the held spear lowers in third person while charging)");
             } else {
                 ok(false, "spear: the player's model is a biped: " + pm);
             }

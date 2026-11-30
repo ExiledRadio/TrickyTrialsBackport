@@ -55,6 +55,36 @@ final class SpearPoses {
         arm.rotateAngleZ = r[2];
     }
 
+    /**
+     * 1.21.11's {@code thirdPersonUseItem}: the held spear while charging, on the item's matrix at the hand. It drops
+     * from upright to point along the look (70 degrees over the raise), slides forward by {@code forwardMovement}, turns
+     * its blade ahead and swings back as the sway starts, and comes back up at the end of the damage window.
+     */
+    static void thirdPersonUseItem(SpearTier tier, float ticks, float attack, int i, float feedbackTicks) {
+        if (ticks == 0.0F) {
+            return;
+        }
+        float a = inQuad(progress(attack, 0.05F, 0.2F));
+        float r = inOutExpo(progress(attack, 0.4F, 1.0F));
+        SpearPoseMath.Use u = new SpearPoseMath.Use(tier, ticks);
+        float raise = 1.0F - outBack(1.0F - u.raise);
+        float feedback = hitFeedback(feedbackTicks);
+        GlStateManager.translate(0.0F, -feedback * 0.4F, -SpearTier.FORWARD_MOVEMENT * (raise - u.raiseBack) + feedback);
+        rotateAround(70.0F * (u.raise - u.raiseBack) - 40.0F * (a - r), -1.0F, 0.0F, 0.0F, 0.0F, -0.03125F, 0.125F);
+        rotateAround(i * 90.0F * (u.raise - u.sway + 3.0F * r + a), 0.0F, 1.0F, 0.0F, 0.0F, 0.0F, 0.125F);
+    }
+
+    /** 1.21.11's {@code thirdPersonAttackItem}: the jab tips the held spear forward and pushes it out. */
+    static void thirdPersonAttackItem(float attack) {
+        if (attack <= 0.0F) {
+            return;
+        }
+        float a = inQuad(progress(attack, 0.05F, 0.2F));
+        float r = inOutExpo(progress(attack, 0.4F, 1.0F));
+        rotateAround(70.0F * (a - r), -1.0F, 0.0F, 0.0F, 0.0F, -0.125F, 0.125F);
+        GlStateManager.translate(0.0F, SpearTier.FORWARD_MOVEMENT * (a - r), 0.0F);
+    }
+
     /** 1.21.11's {@code thirdPersonAttackHand}: the jab's thrust, in place of the sword's swing. */
     static void thirdPersonAttackHand(ModelRenderer arm, float p) {
         float a = inOutSine(progress(p, 0.0F, 0.05F));

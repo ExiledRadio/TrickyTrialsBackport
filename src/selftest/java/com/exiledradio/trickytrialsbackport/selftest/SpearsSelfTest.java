@@ -173,17 +173,17 @@ public final class SpearsSelfTest implements SelfTest {
     /** 1.21.11's third-person spear arm ({@code ArmPose.SPEAR}): which arms take it, and its angles. */
     private void poses(Check c) {
         final float d = com.exiledradio.trickytrialsbackport.spear.SpearPoseMath.DEG;
-        // Which arms: a mob always on the spear arm; a zombie also on the other; a player only while charging.
-        c.ok(com.exiledradio.trickytrialsbackport.spear.SpearPoseMath.spearArm(false, true, false, false, false),
+        // Which arms: the spear arm always, mob or player (1.21.11's #spears answer), idle too; a zombie also the other.
+        c.ok(com.exiledradio.trickytrialsbackport.spear.SpearPoseMath.spearArm(false, true, false, false),
                 "a mob just holding a spear takes the spear pose (idle too)");
-        c.ok(!com.exiledradio.trickytrialsbackport.spear.SpearPoseMath.spearArm(false, false, false, false, true),
+        c.ok(!com.exiledradio.trickytrialsbackport.spear.SpearPoseMath.spearArm(false, false, false, true),
                 "a mob's other arm does not");
-        c.ok(com.exiledradio.trickytrialsbackport.spear.SpearPoseMath.spearArm(false, false, false, true, true),
+        c.ok(com.exiledradio.trickytrialsbackport.spear.SpearPoseMath.spearArm(false, false, true, true),
                 "a zombie's other arm does (its arms-out pose is skipped)");
-        c.ok(!com.exiledradio.trickytrialsbackport.spear.SpearPoseMath.spearArm(true, true, false, false, false),
-                "a player just holding a spear keeps the plain item pose");
-        c.ok(com.exiledradio.trickytrialsbackport.spear.SpearPoseMath.spearArm(true, true, true, false, false),
-                "a charging player takes the spear pose");
+        c.ok(com.exiledradio.trickytrialsbackport.spear.SpearPoseMath.spearArm(true, true, false, false),
+                "a player just holding a spear takes the spear pose too (AvatarRenderer's #spears fallback)");
+        c.ok(!com.exiledradio.trickytrialsbackport.spear.SpearPoseMath.spearArm(true, false, true, true),
+                "a player's other arm does not");
         // Angles, level head, not charging: the arm 44 degrees down from level (spear upright with the in-hand tilt),
         // not straight out (the old zombie look, spear pointing).
         float[] idle = com.exiledradio.trickytrialsbackport.spear.SpearPoseMath.handUse(0.0F, 0.0F, 0.0F, true, SpearTier.IRON, 0.0F, false);

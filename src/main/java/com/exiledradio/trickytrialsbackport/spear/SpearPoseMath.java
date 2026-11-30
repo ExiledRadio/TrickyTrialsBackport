@@ -142,14 +142,12 @@ public final class SpearPoseMath {
     }
 
     /**
-     * Which arms of a held spear take 1.21.11's {@code ArmPose.SPEAR}. A mob ({@code HumanoidMobRenderer}): the arm
-     * holding a spear, always, idle too; on a zombie-kind model ({@code AbstractZombieRenderer}) also the other arm, and
-     * the zombie's arms-out pose is skipped. A player ({@code AvatarRenderer}): only the arm using it in a charge.
+     * Which arms of a held spear take 1.21.11's {@code ArmPose.SPEAR}: the arm holding a spear, always, idle too, for a
+     * mob ({@code HumanoidMobRenderer}) and a player alike ({@code AvatarRenderer} falls back to
+     * {@code usesSpearPose}, which answers true for {@code #spears} whether or not the spear is in use); on a zombie-kind
+     * mob model ({@code AbstractZombieRenderer}) also the other arm, and the zombie's arms-out pose is skipped.
      */
-    public static boolean spearArm(boolean player, boolean thisArmSpear, boolean thisArmCharging, boolean zombie, boolean otherArmSpear) {
-        if (player) {
-            return thisArmSpear && thisArmCharging;
-        }
-        return thisArmSpear || zombie && otherArmSpear;
+    public static boolean spearArm(boolean player, boolean thisArmSpear, boolean zombie, boolean otherArmSpear) {
+        return thisArmSpear || !player && zombie && otherArmSpear;
     }
 }

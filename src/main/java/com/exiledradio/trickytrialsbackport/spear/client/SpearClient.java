@@ -43,6 +43,8 @@ import org.apache.commons.lang3.tuple.Pair;
 import javax.annotation.Nullable;
 import javax.vecmath.Matrix4f;
 import java.util.List;
+import java.util.Map;
+import java.util.WeakHashMap;
 
 /**
  * The spear on a client.
@@ -64,6 +66,8 @@ public final class SpearClient {
     private static long jabStart = Long.MIN_VALUE / 2;
     private static int jabTicks = 1;
     private static long hitFeedback = Long.MIN_VALUE / 2;
+    /** When each wielder last landed a charge hit (packet 111), for the jolt of its spear in third person. */
+    private static final Map<Entity, Long> FEEDBACK = new WeakHashMap<Entity, Long>();
 
     private SpearClient() {
     }
@@ -87,10 +91,17 @@ public final class SpearClient {
             }
             mc.world.playSound(e.posX, e.posY, e.posZ, Content.sound(wood ? "item.spear_wood.hit" : "item.spear.hit"), e.getSoundCategory(),
                     1.0F, 1.0F, false);
+            FEEDBACK.put(e, mc.world.getTotalWorldTime());
             if (e == mc.player) {
                 hitFeedback = mc.world.getTotalWorldTime();
             }
         });
+    }
+
+    /** Ticks since {@code entity}'s last charge hit (1.21.11's {@code ticksSinceKineticHitFeedback}); large if none. */
+    static float feedbackTicks(Entity entity, float partial) {
+        Long at = FEEDBACK.get(entity);
+        return at == null ? 1000.0F : entity.world.getTotalWorldTime() - at + partial;
     }
 
     // ------------------------------------------------------------------------------------------

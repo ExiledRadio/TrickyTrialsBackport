@@ -8,6 +8,7 @@ import net.minecraft.client.model.ModelBiped;
 import net.minecraft.client.model.ModelZombie;
 import net.minecraft.client.model.ModelZombieVillager;
 import net.minecraft.client.model.ModelRenderer;
+import net.minecraft.client.renderer.block.model.ItemCameraTransforms;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
@@ -80,7 +81,7 @@ public final class SpearModelHooks {
             ItemStack stack = living.getHeldItem(hand);
             ItemStack other = living.getHeldItem(hand == EnumHand.MAIN_HAND ? EnumHand.OFF_HAND : EnumHand.MAIN_HAND);
             boolean charging = living.isHandActive() && living.getActiveHand() == hand && stack.getItem() instanceof ItemSpear;
-            if (!SpearPoseMath.spearArm(player, stack.getItem() instanceof ItemSpear, charging, zombie, other.getItem() instanceof ItemSpear)) {
+            if (!SpearPoseMath.spearArm(player, stack.getItem() instanceof ItemSpear, zombie, other.getItem() instanceof ItemSpear)) {
                 continue;
             }
             ItemStack spear = stack.getItem() instanceof ItemSpear ? stack : other;
@@ -124,6 +125,33 @@ public final class SpearModelHooks {
         model.bipedLeftArm.rotateAngleX = zombieArms[3];
         model.bipedLeftArm.rotateAngleY = zombieArms[4];
         model.bipedLeftArm.rotateAngleZ = zombieArms[5];
+    }
+
+    /**
+     * Patch P21, in {@code LayerHeldItem.renderHeldItem} just before the item is drawn (the matrix is at the hand, as
+     * 1.21.11's {@code ItemInHandLayer} has it before {@code item.submit}): the held spear's own movement in third
+     * person. A jab tips it forward and pushes it out ({@code SpearAnimations.thirdPersonAttackItem}); a charge lowers
+     * it to point along the look like a lance, sways it and raises it back at the end ({@code thirdPersonUseItem}).
+     * The arm alone ({@link #post}) only holds it upright.
+     */
+    public static void heldItem(EntityLivingBase living, ItemStack stack, ItemCameraTransforms.TransformType type) {
+        if (!active() || living == null || !(stack.getItem() instanceof ItemSpear)) {
+            return;
+        }
+        EnumHandSide side = type == ItemCameraTransforms.TransformType.THIRD_PERSON_LEFT_HAND ? EnumHandSide.LEFT : EnumHandSide.RIGHT;
+        float partial = net.minecraft.client.Minecraft.getMinecraft().getRenderPartialTicks();
+        EnumHand swingHand = living.swingingHand == null ? EnumHand.MAIN_HAND : living.swingingHand;
+        float attack = 0.0F;
+        if (side(living, swingHand) == side && living.getHeldItem(swingHand).getItem() instanceof ItemSpear) {
+            attack = living.getSwingProgress(partial);
+            SpearPoses.thirdPersonAttackItem(attack);
+        }
+        if (living.isHandActive() && side(living, living.getActiveHand()) == side
+                && living.getActiveItemStack().getItem() instanceof ItemSpear) {
+            float ticks = living.getItemInUseMaxCount() + partial;
+            SpearPoses.thirdPersonUseItem(((ItemSpear) stack.getItem()).getTier(), ticks, attack, side == EnumHandSide.RIGHT ? 1 : -1,
+                    SpearClient.feedbackTicks(living, partial));
+        }
     }
 
     private static EnumHandSide side(EntityLivingBase e, EnumHand hand) {

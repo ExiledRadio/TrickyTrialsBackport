@@ -21,7 +21,8 @@ import org.objectweb.asm.tree.VarInsnNode;
  *       stashed by {@code pre}: Mojang's frames drop the parameter before the returns), and before every return of
  *       {@code ModelZombie.setRotationAngles} and {@code ModelZombieVillager.setRotationAngles}
  *       {@code SpearModelHooks.zombieArms(this)}:
- *       the spear's third-person arm.</li>
+ *       the spear's third-person arm; and in {@code LayerHeldItem.renderHeldItem}, before the draw,
+ *       {@code SpearModelHooks.heldItem(entity, stack, transformType)}: the held spear's own third-person movement.</li>
  * </ul>
  */
 public final class SpearTransformer implements IClassTransformer {
@@ -29,11 +30,14 @@ public final class SpearTransformer implements IClassTransformer {
     private static final String EQUIP_DESC = "(Lnet/minecraft/world/DifficultyInstance;)V";
     private static final String EVENTS = "com/exiledradio/trickytrialsbackport/spear/SpearEvents";
     private static final String MODEL_DESC = "(FFFFFFLnet/minecraft/entity/Entity;)V";
+    private static final String HELD_DESC = "(Lnet/minecraft/entity/EntityLivingBase;Lnet/minecraft/item/ItemStack;"
+            + "Lnet/minecraft/client/renderer/block/model/ItemCameraTransforms$TransformType;Lnet/minecraft/util/EnumHandSide;)V";
     private static final String MODEL_HOOKS = "com/exiledradio/trickytrialsbackport/spear/client/SpearModelHooks";
 
     /** Set once each class has been patched; the self-test reads them. */
     public static volatile boolean zombie;
     public static volatile boolean pigZombie;
+    public static volatile boolean heldItem;
 
     @Override
     public byte[] transform(String name, String transformedName, byte[] basicClass) {
@@ -46,6 +50,9 @@ public final class SpearTransformer implements IClassTransformer {
         }
         if ("net.minecraft.client.model.ModelBiped".equals(transformedName)) {
             return model(transformedName, basicClass);
+        }
+        if ("net.minecraft.client.renderer.entity.layers.LayerHeldItem".equals(transformedName)) {
+            return heldItem(transformedName, basicClass);
         }
         if ("net.minecraft.client.model.ModelZombie".equals(transformedName)
                 || "net.minecraft.client.model.ModelZombieVillager".equals(transformedName)) {
@@ -107,6 +114,38 @@ public final class SpearTransformer implements IClassTransformer {
         });
         Asm.LOG.info("P21 spear pose: patched {} ({} returns).", target, n);
         return Asm.write(node);
+    }
+
+    /**
+     * P21's item part: in {@code LayerHeldItem.renderHeldItem}, before {@code Minecraft.getMinecraft()} fetches the item
+     * renderer for the draw, {@code SpearModelHooks.heldItem(entity, stack, transformType)}. Locals 1-3 are read by the
+     * draw right after, so they are live there; the side (local 4) is not, so the hook takes the transform type.
+     */
+    private static byte[] heldItem(String target, byte[] bytes) {
+        ClassNode node = Asm.read(bytes);
+        MethodNode m = Asm.method(node, "renderHeldItem", "func_188358_a", HELD_DESC);
+        if (m == null) {
+            Asm.LOG.warn("P21 spear held item: renderHeldItem not found in {}; patch skipped.", target);
+            return bytes;
+        }
+        for (AbstractInsnNode insn = m.instructions.getFirst(); insn != null; insn = insn.getNext()) {
+            if (insn.getOpcode() == Opcodes.INVOKESTATIC && insn instanceof MethodInsnNode
+                    && ("getMinecraft".equals(((MethodInsnNode) insn).name) || "func_71410_x".equals(((MethodInsnNode) insn).name))) {
+                InsnList call = new InsnList();
+                call.add(new VarInsnNode(Opcodes.ALOAD, 1));
+                call.add(new VarInsnNode(Opcodes.ALOAD, 2));
+                call.add(new VarInsnNode(Opcodes.ALOAD, 3));
+                call.add(new MethodInsnNode(Opcodes.INVOKESTATIC, MODEL_HOOKS, "heldItem",
+                        "(Lnet/minecraft/entity/EntityLivingBase;Lnet/minecraft/item/ItemStack;"
+                                + "Lnet/minecraft/client/renderer/block/model/ItemCameraTransforms$TransformType;)V", false));
+                m.instructions.insertBefore(insn, call);
+                heldItem = true;
+                Asm.LOG.info("P21 spear held item: patched {}.", target);
+                return Asm.write(node);
+            }
+        }
+        Asm.LOG.warn("P21 spear held item: no draw call found in {}; patch skipped.", target);
+        return bytes;
     }
 
     private static InsnList hook(String name) {
