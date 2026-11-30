@@ -92,6 +92,10 @@ public final class LocatorBarHud {
         if (!ModConfig.locatorBar.enabled || !ClientWaypoints.hasWaypoints()) {
             return false;
         }
+        // A HUD mod that draws its own experience bar (Better UX, RPG-Hud) keeps it: no second bar over it.
+        if (com.exiledradio.backportcore.hud.HudCompat.stepsAside(com.exiledradio.backportcore.hud.HudCompat.Bar.EXPERIENCE)) {
+            return false;
+        }
         if (p.isRidingHorse() && p.getHorseJumpPower() > 0.0F) {
             return false;
         }
