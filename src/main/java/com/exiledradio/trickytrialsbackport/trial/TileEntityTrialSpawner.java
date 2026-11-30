@@ -577,6 +577,10 @@ public class TileEntityTrialSpawner extends TileEntity implements ITickable {
             mob.enablePersistence();
             data.equip(mob);
         }
+        if (net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(new com.exiledradio.trickytrialsbackport.api.TrialSpawnerMobEvent(
+                world, this.pos, entity, this.isOminous, activeConfig().id))) {
+            return null;
+        }
         if (!world.spawnEntity(entity)) {
             return null;
         }
@@ -736,7 +740,12 @@ public class TileEntityTrialSpawner extends TileEntity implements ITickable {
             return named;
         }
         if (tag.hasKey(key, 10)) {
-            return new SpawnerConfig(Json.toJson(tag.getCompoundTag(key)).getAsJsonObject(), null);
+            try {
+                return new SpawnerConfig(Json.toJson(tag.getCompoundTag(key)).getAsJsonObject(), null);
+            } catch (RuntimeException e) {
+                TrickyTrialsBackport.LOGGER.error("Trial spawner: its own {} is not valid ({}); it uses the default config", key, e.toString());
+                return SpawnerConfig.DEFAULT;
+            }
         }
         return SpawnerConfig.DEFAULT;
     }

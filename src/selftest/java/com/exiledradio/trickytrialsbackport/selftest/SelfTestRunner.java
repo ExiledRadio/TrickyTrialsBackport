@@ -82,6 +82,7 @@ public final class SelfTestRunner {
             new SourcesSelfTest(),
             new LeadsSelfTest(),
             new SmallChangesSelfTest(),
+            new TrialPacksSelfTest(),
     };
 
     private final List<String> wanted;

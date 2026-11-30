@@ -1,3 +1,7 @@
+# 1.1.3
+
+*   **Trial chambers for modpacks**: packs can add trial spawner configs and loot tables in 1.21's format under `config/trickytrialsbackport/trials/`, and a new `chambers.json` decides which configs a chamber's spawners use and what its vaults give and take, per biome or dimension. Mobs can be any mod's, with NBT and gear from equipment loot tables. Loot tables gain `set_data`, `set_nbt` and `set_name` for 1.12.2 items. Every file is checked at server start and problems are logged by file and field; a broken file no longer stops a spawner. Mods get the same through `TrialChambersApi` and four events. Guide: docs/TRIAL_CHAMBERS_MODPACKS.md.
+
 # 1.1.2
 
 *   Fixed: in third person the spear stayed upright while charging. It now lowers to point forward like a lance, sways, and comes back up when the charge runs out, as in 1.21.11. A jab also thrusts the spear itself, and a charge hit jolts it.
