@@ -82,11 +82,12 @@ public final class PaleGardenFeatures {
         }
         // With Dynamic Trees - Backport, a dynamic pale oak grows in a generated pale oak's place, and a creaking heart's
         // tree is its creaking pale oak, the heart in its dynamic trunk (a CreakingHeartHost).
-        if (kind == TreeKind.PALE_OAK && com.exiledradio.backportcore.compat.DynamicTrees.grow(world, origin, rand, "dtbackport:paleoak")) {
-            return true;
+        // Where Dynamic Trees refuses the spot (its soil, no room), nothing grows, as in its own worldgen.
+        if (kind == TreeKind.PALE_OAK && com.exiledradio.backportcore.compat.DynamicTrees.has(world, origin, "dtbackport:paleoak")) {
+            return com.exiledradio.backportcore.compat.DynamicTrees.grow(world, origin, rand, "dtbackport:paleoak");
         }
-        if (kind == TreeKind.CREAKING && com.exiledradio.backportcore.compat.DynamicTrees.grow(world, origin, rand, "dtbackport:creakingpaleoak")) {
-            return true;
+        if (kind == TreeKind.CREAKING && com.exiledradio.backportcore.compat.DynamicTrees.has(world, origin, "dtbackport:creakingpaleoak")) {
+            return com.exiledradio.backportcore.compat.DynamicTrees.grow(world, origin, rand, "dtbackport:creakingpaleoak");
         }
         // DarkOakTrunkPlacer(6, 2, 1): 6 + [0, 2] + [0, 1].
         int height = 6 + rand.nextInt(3) + rand.nextInt(2);
