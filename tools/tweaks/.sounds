@@ -1,3 +1,8 @@
+block.iron.break
+block.iron.fall
+block.iron.hit
+block.iron.place
+block.iron.step
 item.horse_armor.unequip
 item.lead.break
 item.lead.tied

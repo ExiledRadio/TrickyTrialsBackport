@@ -46,25 +46,34 @@ SETTINGS = [
     ("fireNearPlayers", "Fire Only Near Players"),
     ("headNames", "Heads Keep Their Names"),
     ("gameRules", "New Game Rules"),
+    ("wolfFood", "Wolves Eat Fish"),
+    ("xpOrbsBounce", "Experience Orbs Bounce"),
+    ("ironSounds", "Iron Block Sounds"),
+    ("quietPistons", "Quieter Pistons"),
+    ("rocketsBoostOnBlocks", "Rockets Boost on Blocks While Gliding"),
 ]
 
 EVENTS = ["item.saddle.unequip", "item.horse_armor.unequip", "item.llama_carpet.unequip", "item.lead.tied", "item.lead.break",
-          "item.shears.snip"]
+          "item.shears.snip",
+          # 1.21.5's SoundType.IRON (iron blocks, bars, doors, trapdoors, the heavy pressure plate).
+          "block.iron.break", "block.iron.step", "block.iron.place", "block.iron.hit", "block.iron.fall"]
 
 
-def recipe_advancement(name, criterion, item):
+def recipe_advancement(name, criterion, item, recipe=None):
+    recipe = recipe or "%s:%s" % (M, name)
     assets.write_json("advancements/recipes/tools/%s.json" % name, {
         "parent": "minecraft:recipes/root",
         "criteria": {
             criterion: {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"item": item}]}},
-            "has_the_recipe": {"trigger": "minecraft:recipe_unlocked", "conditions": {"recipe": "%s:%s" % (M, name)}}},
+            "has_the_recipe": {"trigger": "minecraft:recipe_unlocked", "conditions": {"recipe": recipe}}},
         "requirements": [["has_the_recipe", criterion]],
-        "rewards": {"recipes": ["%s:%s" % (M, name)]}})
+        "rewards": {"recipes": [recipe]}})
 
 
 # 1.21.6: the saddle recipe unlocks with the first leather; the lead's with the first string, as before.
 recipe_advancement("saddle", "has_leather", "minecraft:leather")
-recipe_advancement("lead", "has_string", "minecraft:string")
+# The lead recipe replaces vanilla's under its own id.
+recipe_advancement("lead", "has_string", "minecraft:string", "minecraft:lead")
 
 events = {}
 for e in EVENTS:

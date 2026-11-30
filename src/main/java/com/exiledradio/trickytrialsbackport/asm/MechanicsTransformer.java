@@ -22,7 +22,7 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Stream 25's patches P5-P15 and P28 (docs/PATCHES.md), one method each, dispatched by target class. Each only puts a call to
+ * Stream 25's patches P5-P15, P28, P29 and P30 (docs/PATCHES.md), one method each, dispatched by target class. Each only puts a call to
  * {@code tweaks.MechanicsHooks} (or a sibling) where 1.12.2 has a constant, a call or a test, keeps the stack as it
  * was, and adds no jump except P6's and the head tests, which jump to a label the method already has or to one with
  * the method's first frame. A patch whose site is not as expected is skipped and logged.
@@ -33,6 +33,7 @@ public final class MechanicsTransformer implements IClassTransformer {
     private static final String PORTALS = "com/exiledradio/trickytrialsbackport/tweaks/PortalTravel";
     private static final String LEADS = "com/exiledradio/trickytrialsbackport/tweaks/Leads";
     private static final String SPAWN = "com/exiledradio/trickytrialsbackport/tweaks/SpawnChunks";
+    private static final String MORE = "com/exiledradio/trickytrialsbackport/tweaks/MoreTweaks";
 
     /** The patches applied so far ("P5", ...); the self-test reads it. */
     public static final Set<String> APPLIED = ConcurrentHashMap.newKeySet();
@@ -69,6 +70,10 @@ public final class MechanicsTransformer implements IClassTransformer {
                 return trailsAndTales() ? bytes : patch(bytes, "P15b", MechanicsTransformer::spawnArea);
             case "net.minecraft.client.renderer.entity.RenderLiving":
                 return patch(bytes, "P28", MechanicsTransformer::ropeWidth);
+            case "net.minecraft.entity.passive.EntityWolf":
+                return patch(bytes, "P29", MechanicsTransformer::wolfFood);
+            case "net.minecraft.entity.item.EntityXPOrb":
+                return patch(bytes, "P30", MechanicsTransformer::orbBounce);
             default:
                 return bytes;
         }
@@ -243,6 +248,53 @@ public final class MechanicsTransformer implements IClassTransformer {
             }
         }
         return n > 0;
+    }
+
+    // P29 ---------------------------------------------------------------------------------------
+
+    /** Head of {@code EntityWolf.isBreedingItem}: {@code if (MoreTweaks.wolfBreedingItem(stack)) return true;}. */
+    private static boolean wolfFood(ClassNode node) {
+        String desc = "(Lnet/minecraft/item/ItemStack;)Z";
+        MethodNode m = Asm.method(node, "isBreedingItem", "func_70877_b", desc);
+        if (m == null) {
+            return false;
+        }
+        InsnList loads = new InsnList();
+        loads.add(new VarInsnNode(Opcodes.ALOAD, 1));
+        InsnList ret = new InsnList();
+        ret.add(new InsnNode(Opcodes.ICONST_1));
+        ret.add(new InsnNode(Opcodes.IRETURN));
+        Asm.headReturnIf(m, loads, MORE, "wolfBreedingItem", desc, ret);
+        return true;
+    }
+
+    // P30 ---------------------------------------------------------------------------------------
+
+    /**
+     * {@code EntityXPOrb.onUpdate}: its one {@code this.move(type, x, y, z)} becomes {@code MoreTweaks.orbMove(this, type,
+     * x, y, z)} (the same stack), and before its return {@code MoreTweaks.orbLanded(this)}.
+     */
+    private static boolean orbBounce(ClassNode node) {
+        MethodNode m = Asm.method(node, "onUpdate", "func_70071_h_", "()V");
+        if (m == null) {
+            return false;
+        }
+        int moves = 0;
+        int returns = 0;
+        for (AbstractInsnNode insn : m.instructions.toArray()) {
+            if (isCall(insn, Opcodes.INVOKEVIRTUAL, "move", "func_70091_d", "(Lnet/minecraft/entity/MoverType;DDD)V")) {
+                m.instructions.set(insn, new MethodInsnNode(Opcodes.INVOKESTATIC, MORE, "orbMove",
+                        "(Lnet/minecraft/entity/item/EntityXPOrb;Lnet/minecraft/entity/MoverType;DDD)V", false));
+                moves++;
+            } else if (insn.getOpcode() == Opcodes.RETURN) {
+                InsnList call = new InsnList();
+                call.add(new VarInsnNode(Opcodes.ALOAD, 0));
+                call.add(new MethodInsnNode(Opcodes.INVOKESTATIC, MORE, "orbLanded", "(Lnet/minecraft/entity/item/EntityXPOrb;)V", false));
+                m.instructions.insertBefore(insn, call);
+                returns++;
+            }
+        }
+        return moves == 1 && returns > 0;
     }
 
     // P8 ----------------------------------------------------------------------------------------

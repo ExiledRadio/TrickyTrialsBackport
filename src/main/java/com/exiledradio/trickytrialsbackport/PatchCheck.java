@@ -9,7 +9,7 @@ import java.util.List;
 /**
  * The release-jar check behind {@code tools/release/boot-server.sh}: with
  * {@code -Dtrickytrialsbackport.loadPatched=true} it loads and initializes every class this mod's coremod patches
- * (P1 to P25, {@code docs/PATCHES.md}), once the server has started, so the JVM verifies each one, and logs
+ * (P1 to P30, {@code docs/PATCHES.md}), once the server has started, so the JVM verifies each one, and logs
  * {@code PATCHCHECK ok <n>} or one {@code PATCHCHECK FAIL} line per class.
  *
  * <p>Why: Mojang's classes that Forge does not patch keep ProGuard's stack-map frames, which mark a local TOP once
@@ -43,7 +43,8 @@ public final class PatchCheck {
             "net.minecraft.entity.EntityLiving", // P16 (animals and copper gear)
             "net.minecraft.entity.passive.EntitySheep", // P17
             "net.minecraft.entity.passive.EntityAnimal", // P18
-            "net.minecraft.entity.passive.EntityWolf", // P19
+            "net.minecraft.entity.passive.EntityWolf", // P19, P29
+            "net.minecraft.entity.item.EntityXPOrb", // P30
             "net.minecraft.entity.monster.EntityZombie", // P20
             "net.minecraft.entity.monster.EntityPigZombie",
             "net.minecraft.entity.passive.EntityZombieHorse", // P24a

@@ -1,5 +1,6 @@
 package com.exiledradio.trickytrialsbackport.trial;
 
+import com.exiledradio.backportcore.smithing.ArmorTrims;
 import com.exiledradio.trickytrialsbackport.TrickyTrialsBackport;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -43,8 +44,10 @@ import java.util.Random;
  * {@code empty}; the {@code random_chance} condition; the functions {@code set_count},
  * {@code set_damage}, {@code set_potion}, {@code set_enchantments}, {@code enchant_randomly},
  * {@code enchant_with_levels} and {@code set_ominous_bottle_amplifier}; numbers as constants,
- * {@code uniform} and {@code binomial}. {@code set_components} (only armor trims here) is skipped: 1.12.2's
- * armor has no trims. A table name no 1.21 file has is rolled as 1.12.2's own loot table of that name, so a
+ * {@code uniform} and {@code binomial}; {@code set_components} for {@code minecraft:trim} only (the ominous trial
+ * gear's), through Backport Core's {@code ArmorTrims}: the pattern and material by path (1.21's {@code minecraft:bolt}
+ * is this mod's bolt, {@code minecraft:copper} Trails &amp; Tales' copper), and no trim while either is not registered.
+ * A table name no 1.21 file has is rolled as 1.12.2's own loot table of that name, so a
  * config may point at any loot table of the game.
  */
 public final class ModernLoot {
@@ -262,11 +265,43 @@ public final class ModernLoot {
                 int level = MathHelper.getInt(random, e.getMinLevel(), e.getMaxLevel());
                 return enchant(stack, Collections.singletonList(new EnchantmentData(e, level)));
             }
+        } else if ("set_components".equals(name)) {
+            return withTrim(stack, fn);
         } else if ("enchant_with_levels".equals(name)) {
             // 1.21's #on_random_loot: every enchantment an enchanting table can give, as 1.12.2 picks them.
             return EnchantmentHelper.addRandomEnchantment(random, stack, intOf(fn.get("levels"), random, 1), false);
         }
         return stack;
+    }
+
+    /** {@code set_components} with a {@code minecraft:trim}: 1.21's trial chamber gear, bolt and flow in copper. */
+    private static ItemStack withTrim(ItemStack stack, JsonObject fn) {
+        if (!fn.has("components") || !fn.getAsJsonObject("components").has("minecraft:trim")) {
+            return stack;
+        }
+        JsonObject trim = fn.getAsJsonObject("components").getAsJsonObject("minecraft:trim");
+        ArmorTrims.Pattern pattern = trimPart(ArmorTrims.patterns(), string(trim, "pattern", ""));
+        ArmorTrims.Material material = trimPart(ArmorTrims.materials(), string(trim, "material", ""));
+        if (pattern == null || material == null || !ArmorTrims.isTrimmable(stack)) {
+            return stack;
+        }
+        ItemStack trimmed = ArmorTrims.apply(stack, pattern, material);
+        trimmed.setCount(stack.getCount());
+        return trimmed;
+    }
+
+    /** @return the registered pattern or material whose id path is the vanilla id's, ours first */
+    @Nullable
+    public static <T> T trimPart(java.util.Collection<T> parts, String vanillaId) {
+        String path = vanillaId.substring(vanillaId.indexOf(':') + 1);
+        T found = null;
+        for (T part : parts) {
+            ResourceLocation id = part instanceof ArmorTrims.Pattern ? ((ArmorTrims.Pattern) part).id : ((ArmorTrims.Material) part).id;
+            if (path.equals(id.getPath()) && (found == null || TrickyTrialsBackport.MOD_ID.equals(id.getNamespace()))) {
+                found = part;
+            }
+        }
+        return found;
     }
 
     private static ItemStack enchant(ItemStack stack, List<EnchantmentData> list) {

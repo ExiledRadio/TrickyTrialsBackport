@@ -103,6 +103,30 @@ public final class FloraContent {
             }
         }
         compost();
+        beeFlowers();
+    }
+
+    /**
+     * Buzzy Bees' {@code BeeFlowers}: wildflowers and the cactus flower are flowers to bees and bee food, as 1.21.5's
+     * {@code #bee_attractive} and {@code #bee_food} list them.
+     */
+    private static void beeFlowers() {
+        final Block flower = cactusFlower;
+        final Block patch = wildflowers;
+        if (!Owners.present(Owners.BUZZY_BEES) || flower == null || patch == null) {
+            return;
+        }
+        final Item flowerItem = Item.getItemFromBlock(flower);
+        final Item patchItem = Item.getItemFromBlock(patch);
+        try {
+            Class<?> api = Class.forName("com.exiledradio.buzzybeesbackport.api.BeeFlowers");
+            api.getMethod("addFlower", java.util.function.Predicate.class).invoke(null,
+                    (java.util.function.Predicate<net.minecraft.block.state.IBlockState>) s -> s.getBlock() == flower || s.getBlock() == patch);
+            api.getMethod("addFlowerItem", java.util.function.Predicate.class).invoke(null,
+                    (java.util.function.Predicate<ItemStack>) s -> !s.isEmpty() && (s.getItem() == flowerItem || s.getItem() == patchItem));
+        } catch (ReflectiveOperationException | RuntimeException e) {
+            TrickyTrialsBackport.LOGGER.warn("Could not make wildflowers and cactus flowers flowers to bees.", e);
+        }
     }
 
     @SubscribeEvent

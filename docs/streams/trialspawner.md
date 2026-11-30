@@ -65,7 +65,9 @@ Behavior and numbers are 1.21.11's, read from its decompiled code (`TrialSpawner
     Update, Caves & Cliffs, Wild Update, Trails & Tales); an entry whose item, potion or enchantment is
     missing everywhere leaves its pool, so the rest keep their relative weights. Strong Slowness (1.13) is
     written as its effect. `enchant_with_levels` uses 1.12.2's enchanting-table pick for
-    `#on_random_loot`. Armor trims (`set_components`) are skipped. A name with no 1.21 file is rolled as
+    `#on_random_loot`. Armor trims (`set_components` with `minecraft:trim`) go through Backport Core's `ArmorTrims`, the pattern and
+    material matched by path (bolt and flow are this mod's, copper is Trails & Tales'); with no such material the
+    piece has no trim. A name with no 1.21 file is rolled as
     1.12.2's own loot table.
 *   **Vault** (`BlockVault`, `TileEntityVault`, `VaultSettings`): `facing`, `vault_state` (light 6/12) and
     `ominous`; 32 states, so the metadata holds facing and phase and the tile entity holds `ominous`

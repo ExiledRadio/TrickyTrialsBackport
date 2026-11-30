@@ -1,5 +1,6 @@
 package com.exiledradio.trickytrialsbackport.selftest;
 
+import com.exiledradio.backportcore.smithing.ArmorTrims;
 import com.exiledradio.trickytrialsbackport.common.Content;
 import com.exiledradio.trickytrialsbackport.trial.BlockTrialSpawner;
 import com.exiledradio.trickytrialsbackport.trial.BlockVault;
@@ -190,6 +191,32 @@ public final class TrialSelfTest implements SelfTest {
             }
         }
         c.ok(armed && armored, "melee equipment: a sword and enchanted armor");
+
+        // The trial chamber gear's trims (1.21): bolt and flow in copper, through Backport Core's ArmorTrims.
+        ArmorTrims.Pattern bolt = ModernLoot.trimPart(ArmorTrims.patterns(), "minecraft:bolt");
+        c.ok(bolt != null && Content.id("bolt").equals(bolt.id), "1.21's minecraft:bolt is this mod's bolt trim");
+        boolean copper = ModernLoot.trimPart(ArmorTrims.materials(), "minecraft:copper") != null;
+        int trimmed = 0;
+        int pieces = 0;
+        for (int i = 0; i < 20; i++) {
+            for (ItemStack s : ModernLoot.roll(c.world, "minecraft:equipment/trial_chamber", r, 0.0F)) {
+                if (!(s.getItem() instanceof net.minecraft.item.ItemArmor)) {
+                    continue;
+                }
+                pieces++;
+                ArmorTrims.Trim trim = ArmorTrims.get(s);
+                if (trim != null) {
+                    trimmed++;
+                    c.ok(("bolt".equals(trim.pattern.id.getPath()) || "flow".equals(trim.pattern.id.getPath()))
+                            && "copper".equals(trim.material.id.getPath()), "a trial piece's trim is bolt or flow in copper: " + trim.pattern.id);
+                }
+            }
+        }
+        if (copper) {
+            c.ok(pieces > 0 && trimmed == pieces, "every trial chamber armor piece is trimmed (" + trimmed + "/" + pieces + ")");
+        } else {
+            c.ok(pieces > 0 && trimmed == 0, "without a copper trim material (Trails & Tales), the gear has no trim (" + pieces + " pieces)");
+        }
     }
 
     // ------------------------------------------------------------------------------------------

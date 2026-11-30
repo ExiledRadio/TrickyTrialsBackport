@@ -788,4 +788,13 @@ public class EntityCreaking extends EntityMob {
             return super.getPathNodeType(world, x, y, z, entity, xSize, ySize, zSize, canBreakDoors, canEnterDoors);
         }
     }
+
+    /**
+     * 1.21.11's {@code #cannot_be_pushed_onto_boats}: a boat bumping into the creaking does not pick it up. 1.12.2's boat
+     * seats any small enough mob but a water mob or a player.
+     */
+    @Override
+    protected boolean canBeRidden(Entity vehicle) {
+        return !(vehicle instanceof net.minecraft.entity.item.EntityBoat) && super.canBeRidden(vehicle);
+    }
 }

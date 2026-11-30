@@ -2444,6 +2444,59 @@
     ],
     "subtitle": "subtitles.trickytrialsbackport.item.shears.snip"
   },
+  "block.iron.break": {
+    "sounds": [
+      "trickytrialsbackport:block/iron/break1",
+      "trickytrialsbackport:block/iron/break2",
+      "trickytrialsbackport:block/iron/break3",
+      "trickytrialsbackport:block/iron/break4",
+      "trickytrialsbackport:block/iron/break5",
+      "trickytrialsbackport:block/iron/break6",
+      "trickytrialsbackport:block/iron/break7",
+      "trickytrialsbackport:block/iron/break8"
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.iron.step": {
+    "sounds": [
+      "trickytrialsbackport:block/iron/step1",
+      "trickytrialsbackport:block/iron/step2",
+      "trickytrialsbackport:block/iron/step3",
+      "trickytrialsbackport:block/iron/step4"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "block.iron.place": {
+    "sounds": [
+      "trickytrialsbackport:block/iron/break1",
+      "trickytrialsbackport:block/iron/break2",
+      "trickytrialsbackport:block/iron/break3",
+      "trickytrialsbackport:block/iron/break4",
+      "trickytrialsbackport:block/iron/break5",
+      "trickytrialsbackport:block/iron/break6",
+      "trickytrialsbackport:block/iron/break7",
+      "trickytrialsbackport:block/iron/break8"
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "block.iron.hit": {
+    "sounds": [
+      "trickytrialsbackport:block/iron/step1",
+      "trickytrialsbackport:block/iron/step2",
+      "trickytrialsbackport:block/iron/step3",
+      "trickytrialsbackport:block/iron/step4"
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "block.iron.fall": {
+    "sounds": [
+      "trickytrialsbackport:block/iron/step1",
+      "trickytrialsbackport:block/iron/step2",
+      "trickytrialsbackport:block/iron/step3",
+      "trickytrialsbackport:block/iron/step4"
+    ],
+    "subtitle": "subtitles.trickytrialsbackport.block.generic.fall"
+  },
   "entity.wolf_puglin.ambient": {
     "sounds": [
       "trickytrialsbackport:mob/wolf/puglin/bark1",

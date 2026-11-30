@@ -18,6 +18,16 @@
 *   **Copper bulbs no longer conduct redstone**, as in 1.21: a powered bulb passes no power on, and redstone dust climbs past a bulb as past glass. Dust and torches still go on it, and a comparator still reads it.
 *   **Creaking hearts in Dynamic Trees**: with Dynamic Trees - Backport, a pale garden's heart tree is its dynamic pale oak, with the heart in the trunk. Its creaking spawns and links as from any heart.
 *   A silent mob's mace smash makes no sound, as in 26.4.
+*   A smash that kills says "was smashed by", as in 1.21.2.
+*   **Quieter pistons**: heard within 8 blocks instead of 16, as in 1.21. Setting: Quieter Pistons.
+*   **Iron sounds**: iron blocks, iron bars, iron doors, iron trapdoors and heavy weighted pressure plates have 1.21.5's own sounds. Setting: Iron Block Sounds.
+*   **Wolves eat fish and rabbit stew**, as in 1.21.2: they heal, breed, grow up and beg with them, the stew gives its bowl back, and food heals a tamed wolf twice its hunger points. Setting: Wolves Eat Fish.
+*   **Experience orbs bounce** when they land, as in 1.21.4. Setting: Experience Orbs Bounce.
+*   Wind charges ring Village & Pillage's bells, as in 1.21.
+*   A firework rocket used on a block while gliding boosts the flight instead of being placed, as in 1.21.6. Setting: Rockets Boost on Blocks While Gliding.
+*   **Ominous trial mobs' armor is trimmed** in Bolt and Flow copper, as in 1.21, with Trails & Tales Backport (which has the copper trim material).
+*   With Buzzy Bees Backport, wildflowers and cactus flowers are flowers to bees and bee food, as in 1.21.5.
+*   Fixed: boats picked up nautiluses and creakings, which 1.21 boats never do.
 *   **Player heads on the locator bar**, an option, off by default: each player shows as their skin's face with a border in their dot's color. Players whose skin has not loaded yet keep the dot. Setting: Locator Bar > Player Heads.
 
 Needs Backport Core 1.5.0 or newer.

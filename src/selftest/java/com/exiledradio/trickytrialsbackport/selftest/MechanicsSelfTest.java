@@ -23,6 +23,16 @@ import net.minecraft.entity.item.EntityEnderPearl;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.item.EntityMinecartEmpty;
 import net.minecraft.entity.item.EntityTNTPrimed;
+import net.minecraft.entity.item.EntityXPOrb;
+import net.minecraft.entity.passive.EntityWolf;
+import net.minecraft.block.Block;
+import net.minecraft.block.SoundType;
+import net.minecraft.network.datasync.DataParameter;
+import net.minecraftforge.fml.common.eventhandler.Event;
+import net.minecraftforge.fml.relauncher.ReflectionHelper;
+import com.exiledradio.trickytrialsbackport.creaking.EntityCreaking;
+import com.exiledradio.trickytrialsbackport.nautilus.EntityNautilus;
+import com.exiledradio.trickytrialsbackport.tweaks.MoreTweaks;
 import net.minecraft.entity.monster.EntityPolarBear;
 import net.minecraft.entity.monster.EntitySkeleton;
 import net.minecraft.entity.monster.EntityZombie;
@@ -83,7 +93,7 @@ public final class MechanicsSelfTest implements SelfTest {
 
     @Override
     public void run(Check c) throws Exception {
-        for (String p : new String[] {"P5", "P6", "P7", "P8", "P9", "P10", "P11", "P12", "P13", "P14"}) {
+        for (String p : new String[] {"P5", "P6", "P7", "P8", "P9", "P10", "P11", "P12", "P13", "P14", "P29", "P30"}) {
             c.ok(MechanicsTransformer.APPLIED.contains(p), "patch " + p + " applied");
         }
         boolean tt = net.minecraftforge.fml.common.Loader.isModLoaded("trailsandtalesbackport");
@@ -104,6 +114,109 @@ public final class MechanicsSelfTest implements SelfTest {
         smallChanges(c);
         blocks(c);
         gameRules(c);
+        auditChanges(c);
+    }
+
+    /** The 2026-11-29 audit's changes: wolf food, orbs bouncing, iron sounds, rockets on blocks, no nautilus in boats. */
+    private static void auditChanges(Check c) throws Exception {
+        WorldServer w = c.world;
+        BlockPos a = c.area();
+        FakePlayer player = c.player("audit", a.add(2, 0, 2));
+
+        // Wolves eat fish and rabbit stew (1.21.2).
+        EntityWolf wolf = new EntityWolf(w);
+        wolf.setPosition(a.getX() + 3.5, a.getY(), a.getZ() + 2.5);
+        w.spawnEntity(wolf);
+        c.ok(wolf.isBreedingItem(new ItemStack(Items.FISH)), "P29: a wolf breeds on raw cod (1.21.2)");
+        c.ok(wolf.isBreedingItem(new ItemStack(Items.RABBIT_STEW)), "P29: and on rabbit stew");
+        c.ok(wolf.isBreedingItem(new ItemStack(Items.BEEF)), "and still on meat");
+        ModConfig.tweaks.wolfFood = false;
+        c.ok(!wolf.isBreedingItem(new ItemStack(Items.FISH)), "P29 off: 1.12.2's wolf takes no fish");
+        ModConfig.tweaks.wolfFood = true;
+        wolf.setTamedBy(player);
+        wolf.setHealth(4.0F);
+        player.setHeldItem(EnumHand.MAIN_HAND, new ItemStack(Items.COOKED_FISH, 2));
+        player.interactOn(wolf, EnumHand.MAIN_HAND);
+        c.ok(Math.abs(wolf.getHealth() - 14.0F) < 0.01F, "a hurt tame wolf eats cooked cod and heals 2 x 5 (1.21.2): " + wolf.getHealth());
+        c.eq(1, player.getHeldItemMainhand().getCount(), "the cod is used up");
+        wolf.setHealth(wolf.getMaxHealth());
+        player.setHeldItem(EnumHand.MAIN_HAND, new ItemStack(Items.RABBIT_STEW));
+        player.interactOn(wolf, EnumHand.MAIN_HAND);
+        c.ok(wolf.isInLove(), "a healthy wolf fed rabbit stew is in love");
+        c.eq(Items.BOWL, player.getHeldItemMainhand().getItem(), "and the stew leaves its bowl (1.21.2)");
+        wolf.setDead();
+
+        // Experience orbs bounce (1.21.4).
+        for (boolean on : new boolean[] {true, false}) {
+            ModConfig.tweaks.xpOrbsBounce = on;
+            EntityXPOrb orb = new EntityXPOrb(w, a.getX() + 20.5, a.getY() + 0.3, a.getZ() + 20.5, 1);
+            orb.motionX = 0.0D;
+            orb.motionZ = 0.0D;
+            orb.motionY = -0.5D;
+            w.spawnEntity(orb);
+            orb.onUpdate();
+            double fall = 0.5D + 0.029999999329447746D;
+            if (on) {
+                c.ok(Math.abs(orb.motionY - fall * 0.4D) < 1e-6, "P30: an orb landing bounces up at 0.4 of its speed (1.21.4): " + orb.motionY);
+            } else {
+                c.ok(Math.abs(orb.motionY) < 1e-6, "P30 off: 1.12.2's orb stops dead: " + orb.motionY);
+            }
+            orb.setDead();
+        }
+        ModConfig.tweaks.xpOrbsBounce = true;
+
+        // Iron sounds (1.21.5).
+        SoundType iron = MoreTweaks.ironSoundType();
+        c.ok(iron != null, "the iron sound type exists");
+        for (String name : new String[] {"iron_block", "iron_bars", "iron_door", "iron_trapdoor", "heavy_weighted_pressure_plate"}) {
+            Block b = Block.getBlockFromName(name);
+            c.ok(b != null && b.getSoundType() == iron, name + " has the iron sounds (1.21.5)");
+        }
+        c.eq(new ResourceLocation(TrickyTrialsBackport.MOD_ID, "block.iron.break"), iron == null ? null : iron.getBreakSound().getRegistryName(),
+                "its break sound is block.iron.break");
+        c.ok(Blocks.GOLD_BLOCK.getSoundType() == SoundType.METAL, "a gold block keeps the metal sounds");
+
+        // Rockets boost instead of placing while gliding (1.21.6).
+        Field flags = ReflectionHelper.findField(Entity.class, "FLAGS", "field_184240_ax");
+        @SuppressWarnings("unchecked")
+        DataParameter<Byte> flag = (DataParameter<Byte>) flags.get(null);
+        player.setHeldItem(EnumHand.MAIN_HAND, new ItemStack(Items.FIREWORKS));
+        Vec3d hit = new Vec3d(a.getX() + 0.5, a.getY(), a.getZ() + 0.5);
+        PlayerInteractEvent.RightClickBlock ground = new PlayerInteractEvent.RightClickBlock(player, EnumHand.MAIN_HAND, a.down(), EnumFacing.UP, hit);
+        MoreTweaks.onRightClickBlock(ground);
+        c.ok(ground.getUseItem() != Event.Result.DENY, "on foot, a rocket is placed as before");
+        player.getDataManager().set(flag, (byte) (player.getDataManager().get(flag) | 1 << 7));
+        c.ok(player.isElytraFlying(), "(the player glides)");
+        PlayerInteractEvent.RightClickBlock gliding = new PlayerInteractEvent.RightClickBlock(player, EnumHand.MAIN_HAND, a.down(), EnumFacing.UP, hit);
+        MoreTweaks.onRightClickBlock(gliding);
+        c.ok(gliding.getUseItem() == Event.Result.DENY, "gliding, a rocket used on a block is not placed, so the use boosts (1.21.6)");
+        ModConfig.tweaks.rocketsBoostOnBlocks = false;
+        PlayerInteractEvent.RightClickBlock off = new PlayerInteractEvent.RightClickBlock(player, EnumHand.MAIN_HAND, a.down(), EnumFacing.UP, hit);
+        MoreTweaks.onRightClickBlock(off);
+        c.ok(off.getUseItem() != Event.Result.DENY, "off: 1.12.2 places it");
+        ModConfig.tweaks.rocketsBoostOnBlocks = true;
+        player.getDataManager().set(flag, (byte) (player.getDataManager().get(flag) & ~(1 << 7)));
+        player.setHeldItem(EnumHand.MAIN_HAND, ItemStack.EMPTY);
+
+        // Boats leave the nautilus and the creaking alone (1.21.11's #cannot_be_pushed_onto_boats).
+        EntityBoat boat = new EntityBoat(w, a.getX() + 10.5, a.getY(), a.getZ() + 10.5);
+        w.spawnEntity(boat);
+        EntityNautilus nautilus = new EntityNautilus(w);
+        nautilus.setPosition(boat.posX, boat.posY, boat.posZ);
+        w.spawnEntity(nautilus);
+        c.ok(!nautilus.startRiding(boat), "a boat does not take a nautilus aboard (1.21.11)");
+        EntityCreaking creaking = new EntityCreaking(w);
+        creaking.setPosition(boat.posX, boat.posY, boat.posZ);
+        w.spawnEntity(creaking);
+        c.ok(!creaking.startRiding(boat), "nor the creaking");
+        EntityPig rider = new EntityPig(w);
+        rider.setPosition(boat.posX, boat.posY, boat.posZ);
+        w.spawnEntity(rider);
+        c.ok(rider.startRiding(boat), "a pig still gets in");
+        rider.dismountRidingEntity();
+        for (Entity e : new Entity[] {boat, nautilus, creaking, rider}) {
+            e.setDead();
+        }
     }
 
     private static void cooldowns(Check c) {

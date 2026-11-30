@@ -2,7 +2,7 @@
 
 1.21 to 1.21.11's changes to things 1.12.2 already has. Package `tweaks`, config category `tweaks` (one switch per
 change, on by default, under the stream's `enabled`), self-tests `-Pselftest=tweaks` (P4) and `-Pselftest=mechanics`
-(everything below). Patches: `docs/PATCHES.md` (P4, P5-P15). Values were read from 1.21.11's decompiled classes
+(everything below). Patches: `docs/PATCHES.md` (P4, P5-P15, P29, P30). Values were read from 1.21.11's decompiled classes
 (`G:/MCDownloads/tr-mech-decomp/out`) and its data, and checked against minecraft.wiki's version pages.
 
 ## Built
@@ -39,6 +39,11 @@ change, on by default, under the stream's `enabled`), self-tests `-Pselftest=twe
 | `portalsDropBlocks` | 1.21 | The End's obsidian platform breaks what it replaces as if mined. | P14. |
 | `fireNearPlayers` | 1.21.5 | Fire neither burns nor spreads unless a player is within 128 blocks, or `allowFireTicksAwayFromPlayer` is true. | P9. |
 | `headNames` | 1.21.9 | A mob head keeps its custom name when placed and mined. | Place event and drops event; the name in the skull's Forge tile data. |
+| `wolfFood` | 1.21.2 | Wolves eat `#wolf_food`: meat, cod, salmon (raw and cooked), tropical fish, pufferfish, rabbit stew. A hurt tame wolf heals twice the food's nutrition (1.21.11's `Wolf.mobInteract`, meat too); fish and stew breed, grow and are begged for; the stew leaves its bowl (`Mob.usePlayerItem`). | P29; `EntityInteract` (`MoreTweaks`). |
+| `xpOrbsBounce` | 1.21.4 | An orb landing faster than its gravity bounces up at 0.4 of its fall speed (`ExperienceOrb.tick`). | P30. |
+| `ironSounds` | 1.21.5 | Iron blocks, iron bars, iron doors, iron trapdoors and heavy weighted pressure plates take `SoundType.IRON` (`block.iron.*`, volume and pitch 1; `BlockSetType.IRON` gives the door, trapdoor and plate theirs). | `Block.setSoundType` by reflection at init. Restart. |
+| `quietPistons` | 1.21 | `block.piston.extend` and `contract` fade out over 8 blocks (1.21's `attenuation_distance`), not 16. | Client `PlaySoundSourceEvent`, as Core's `SoundDistances`. |
+| `rocketsBoostOnBlocks` | 1.21.6 | A rocket used on a block while gliding boosts instead of being placed; the block is still used first (`FireworkRocketItem.useOn` passes when `isFallFlying`). | `RightClickBlock`: item use denied. |
 | `gameRules` | 1.21.5, 1.21.9 | `tntExplodes`, `allowFireTicksAwayFromPlayer`, `allowEnteringNetherUsingPortals`, `spawnMonsters`, `pvp`, `commandBlocksEnabled`, `spawnerBlocksEnabled`, with 1.21's names of the time (1.21.11's renames are out of scope). | `GameRuleTweaks`. |
 
 | (tweaks on) | 1.21.2-1.21.11 | `SmallChanges`: Peaceful gives a saturation a second up to 20; redstone lamps show terracotta orange on maps; blindness stops sprinting; natural bat spawns follow 1.21.11's `checkBatSpawnRules` (any depth below the surface, no Halloween boost, on stone, deepslate or tuff). | `PlayerTickEvent`, `CheckSpawn`, reflection on `Block.blockMapColor` and `FoodStats`. |

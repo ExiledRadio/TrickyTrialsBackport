@@ -765,6 +765,29 @@ public final class ModConfig {
                 "allowEnteringNetherUsingPortals, spawnMonsters, pvp, commandBlocksEnabled, spawnerBlocksEnabled."})
         @Config.LangKey("config.trickytrialsbackport.tweaks.gameRules")
         public boolean gameRules = true;
+
+        @Config.Comment({"Wolves eat fish and rabbit stew (bred, grown and healed with them, and beg for them), and food",
+                "heals a tamed wolf twice its hunger points (1.21.2)."})
+        @Config.LangKey("config.trickytrialsbackport.tweaks.wolfFood")
+        public boolean wolfFood = true;
+
+        @Config.Comment("Experience orbs bounce when they land (1.21.4).")
+        @Config.LangKey("config.trickytrialsbackport.tweaks.xpOrbsBounce")
+        public boolean xpOrbsBounce = true;
+
+        @Config.RequiresMcRestart
+        @Config.Comment({"Iron blocks, iron bars, iron doors, iron trapdoors and heavy weighted pressure plates have",
+                "1.21.5's iron sounds."})
+        @Config.LangKey("config.trickytrialsbackport.tweaks.ironSounds")
+        public boolean ironSounds = true;
+
+        @Config.Comment("Pistons are heard within 8 blocks instead of 16 (1.21).")
+        @Config.LangKey("config.trickytrialsbackport.tweaks.quietPistons")
+        public boolean quietPistons = true;
+
+        @Config.Comment("Using a firework rocket on a block while gliding boosts the flight instead of placing it (1.21.6).")
+        @Config.LangKey("config.trickytrialsbackport.tweaks.rocketsBoostOnBlocks")
+        public boolean rocketsBoostOnBlocks = true;
         // --- end Tweaks ---
     }
 

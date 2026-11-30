@@ -301,10 +301,10 @@ wrapping block, so it never meets a stream worktree's server.
 ### 25. Smaller changes (all drops)
 
 One switch per change, each listed in `docs/streams/tweaks.md`: bats spawning at any height in the dark,
-squid babies, wolves eating fish, Nether portal cooldowns for boats and minecarts, ender pearls loading
-chunks, mobs preferring their weapons, experience orbs bouncing, water breathing refilling air, no
-spawn invulnerability, iron sounds, end portals dropping blocks, lodestone from iron (with Nether
-Update's lodestone), and the rest. The 2026-11-16 audit's 1.21-1.21.11 items are built: `docs/streams/tweaks.md`.
+wolves eating fish, Nether portal cooldowns for boats and minecarts, ender pearls loading chunks,
+experience orbs bouncing, water breathing refilling air, no spawn invulnerability, iron sounds, quieter
+pistons, rockets boosting on blocks while gliding, end portals dropping blocks, and the rest. Not built:
+squid babies, mobs preferring their weapons (see tweaks.md), lodestone from iron. The 2026-11-16 audit's 1.21-1.21.11 items are built: `docs/streams/tweaks.md`.
 
 ### 26. Golden dandelion and babies (26.1)
 

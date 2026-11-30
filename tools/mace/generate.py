@@ -34,6 +34,9 @@ names = {
     "enchantment.%s.wind_burst" % M: assets.name("enchantment.minecraft.wind_burst"),
     "advancements.adventure.overoverkill.title": assets.name("advancements.adventure.overoverkill.title"),
     "advancements.adventure.overoverkill.description": assets.name("advancements.adventure.overoverkill.description"),
+    # 1.21.2's mace_smash damage type: a killing smash's death message.
+    "death.attack.mace_smash": assets.name("death.attack.mace_smash"),
+    "death.attack.mace_smash.item": assets.name("death.attack.mace_smash.item"),
 }
 
 assets.write_json("advancements/adventure/overoverkill.json", {

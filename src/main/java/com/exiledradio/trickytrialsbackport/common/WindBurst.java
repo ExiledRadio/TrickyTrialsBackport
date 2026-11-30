@@ -73,6 +73,9 @@ public final class WindBurst {
     /** {@code trickytrialsbackport:fall_after_wind_charge}: landing after a wind charge launched you. */
     public static final ValueTrigger FALL_AFTER_WIND_CHARGE = new ValueTrigger(Content.id("fall_after_wind_charge"), "min_height");
 
+    /** Village &amp; Pillage's bell, by name: the mod is optional. */
+    static final String BELL = "villagerbackport:bell";
+
     /** Blocks that open like wooden doors though their material is metal (copper doors and trapdoors). */
     private static final Set<Block> OPENABLE = Collections.synchronizedSet(new HashSet<Block>());
 
@@ -256,6 +259,15 @@ public final class WindBurst {
             }
         } else if (block instanceof BlockLever) {
             block.onBlockActivated(world, pos, state, null, EnumHand.MAIN_HAND, EnumFacing.UP, 0.5F, 0.5F, 0.5F);
+        } else if (BELL.equals(String.valueOf(block.getRegistryName()))) {
+            // 1.21's BellBlock.onExplosionHit: a burst that triggers blocks rings the bell, swinging along its facing.
+            EnumFacing facing = EnumFacing.NORTH;
+            for (IProperty<?> property : state.getPropertyKeys()) {
+                if ("facing".equals(property.getName()) && state.getValue(property) instanceof EnumFacing) {
+                    facing = (EnumFacing) state.getValue(property);
+                }
+            }
+            block.onBlockActivated(world, pos, state, null, EnumHand.MAIN_HAND, facing, 0.5F, 0.5F, 0.5F);
         } else if (block == Blocks.CHORUS_FLOWER || "trailsandtalesbackport:decorated_pot".equals(String.valueOf(block.getRegistryName()))) {
             world.destroyBlock(pos, true);
         } else if (block.getRegistryName() != null && block.getRegistryName().getPath().endsWith("candle")

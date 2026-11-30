@@ -37,6 +37,8 @@ Names are matched as MCP (dev) or SRG (a real instance). SortingIndex 1001, afte
 | P26 | decor | `ItemHangingEntity`: new `getSubItems` (`func_150895_a`) | `super.getSubItems(tab, items); PaintingItems.subItems(this, tab, items);` (the variant paintings after the random one) |
 | P27 | decor | `Entity.getPickedResult` (Forge's, same name in SRG) | head: `ItemStack s = PaintingItems.pickedResult(this); if (s != null) return s;` (a vanilla painting gives its variant) |
 | P28 | tweaks | `RenderLiving.renderLeash` (`func_110827_b`, client only) | every `0.025D` (the rope's width) becomes `Leads.ropeWidth()` (1.21.6's 0.05) |
+| P29 | tweaks | `EntityWolf.isBreedingItem` (`func_70877_b`) | head: `if (MoreTweaks.wolfBreedingItem(stack)) return true;` (fish and rabbit stew, 1.21.2's `#wolf_food`; `EntityAIBeg` asks the same) |
+| P30 | tweaks | `EntityXPOrb.onUpdate` (`func_70071_h_`) | its `this.move(type, x, y, z)` becomes `MoreTweaks.orbMove(this, type, x, y, z)` (same stack); before its return: `MoreTweaks.orbLanded(this)` (1.21.4's bounce: `-y * 0.4` on landing faster than gravity) |
 
 ## P1: cacti grow flowers (1.21.5)
 
@@ -97,6 +99,9 @@ All eleven live in `asm/MechanicsTransformer` (one method per patch, dispatched 
   method's first instruction group (`ALOAD 0; INVOKESPECIAL EntityLiving.updateLeashedState`), a head-style
   `if (hook(this)) return;` whose label carries `F_SAME`: no frame comes before it, so the frame is the method's first.
 - **P28** swaps each `LDC 0.025D` in `renderLeash` for a static call returning a double (the stack is unchanged).
+- **P29** uses `Asm.headReturnIf`'s shape (`F_SAME` at the head). **P30** swaps the one `move` call for a static call
+  with the same stack (the receiver becomes the first argument) and inserts `ALOAD 0` and a void call before the
+  return; no jump, no local past its last use.
 - **P8** inserts after each `getBlock()` an `ALOAD 3` and a call taking two blocks and returning one.
 - **P9**, **P10**, **P11** use `Asm.headReturnIf`'s shape: the new label at the head carries `F_SAME`.
 - **P13** inserts a void call before each `RETURN`.

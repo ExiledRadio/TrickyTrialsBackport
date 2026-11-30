@@ -53,6 +53,7 @@ public final class MaceSelfTest implements SelfTest {
             smash(c, player, area);
             breach(c, player, area);
             overkill(c, player, area);
+            deathMessage(c, player, area);
         } finally {
             c.world.removeEntityDangerously(player);
         }
@@ -168,6 +169,48 @@ public final class MaceSelfTest implements SelfTest {
         player.fallDistance = fall;
         player.attackTargetEntityWithCurrentItem(target);
         return before - target.getHealth();
+    }
+
+    /** 1.21.2's {@code mace_smash} damage type: a killing smash's death message, and the source as it was by drops. */
+    private void deathMessage(Check c, EntityPlayerMP player, BlockPos area) {
+        DeathWatch listener = new DeathWatch();
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(listener);
+        try {
+            EntityZombie target = dummy(c, area.add(7, 0, 4), 10);
+            ItemStack mace = new ItemStack(MaceContent.mace);
+            ready(player, mace);
+            hit(player, target, 4.0F);
+            c.ok(target.getHealth() <= 0.0F, "a 4-block smash kills a 10-health zombie");
+            c.eq("death.attack.mace_smash", listener.message, "its death message is the mace's \"smashed by\" (1.21.2)");
+            c.eq("player", listener.dropType, "and its drops still see a player kill");
+            listener.message = null;
+            EntityZombie plain = dummy(c, area.add(7, 0, 6), 5);
+            ready(player, mace);
+            hit(player, plain, 0.0F);
+            c.ok(plain.getHealth() <= 0.0F, "a plain hit kills a 5-health zombie");
+            c.eq("death.attack.player", listener.message, "a hit that is no smash is slain by the player, as 1.21.2's");
+            c.ok(net.minecraft.util.text.translation.I18n.canTranslate("death.attack.mace_smash.item"), "the named-mace message is translated");
+        } finally {
+            net.minecraftforge.common.MinecraftForge.EVENT_BUS.unregister(listener);
+        }
+    }
+
+    /** Reads a death's message and its drops' damage type. */
+    public static final class DeathWatch {
+        String message;
+        String dropType;
+
+        @net.minecraftforge.fml.common.eventhandler.SubscribeEvent(priority = net.minecraftforge.fml.common.eventhandler.EventPriority.LOWEST)
+        public void onDeath(net.minecraftforge.event.entity.living.LivingDeathEvent event) {
+            net.minecraft.util.text.ITextComponent text = event.getEntityLiving().getCombatTracker().getDeathMessage();
+            this.message = text instanceof net.minecraft.util.text.TextComponentTranslation
+                    ? ((net.minecraft.util.text.TextComponentTranslation) text).getKey() : String.valueOf(text);
+        }
+
+        @net.minecraftforge.fml.common.eventhandler.SubscribeEvent(priority = net.minecraftforge.fml.common.eventhandler.EventPriority.LOWEST)
+        public void onDrops(net.minecraftforge.event.entity.living.LivingDropsEvent event) {
+            this.dropType = event.getSource().getDamageType();
+        }
     }
 
     private void smash(Check c, EntityPlayerMP player, BlockPos area) {
