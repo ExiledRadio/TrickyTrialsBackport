@@ -1,5 +1,6 @@
 # 1.1.2
 
+*   **LittleMaidMob compat**: with LittleMaidReengaged, a mace in a maid's hand slot makes her a fencer, like a sword. Maids don't jump, so 25% of her mace hits smash as if from a 3-block fall (+12 damage, Density adds to it), with the smash sound and knockback, which never reaches her master or other maids. A maid that really falls smashes as a player does. Settings under Mace: Smash Chance and Smash Height.
 *   Fixed: in third person the spear stayed upright while charging. It now lowers to point forward like a lance, sways, and comes back up when the charge runs out, as in 1.21.11. A jab also thrusts the spear itself, and a charge hit jolts it.
 *   A player holding a spear holds it in the spear pose, upright with the arm forward, as in 1.21.11.
 *   Fixed: with Nether Update Backport installed, generating the Nether near a nether fossil crashed the game (so players couldn't enter the Nether) unless the happy ghast was turned off.
@@ -7,7 +8,6 @@
 # 1.1.1
 
 *   The locator bar steps aside for HUD mods that draw their own experience bar (Better UX, or RPG-Hud in any style but vanilla), instead of drawing over it. Backport Core's **Leave Bars to HUD Mods** switch (Look & Feel page) turns this off.
-*   **LittleMaidMob compat**: with LittleMaidReengaged, a mace in a maid's hand slot makes her a fencer, like a sword. Maids don't jump, so 25% of her mace hits smash as if from a 3-block fall (+12 damage, Density adds to it), with the smash sound and knockback, which never reaches her master or other maids. A maid that really falls smashes as a player does. Settings under Mace: Smash Chance and Smash Height.
 
 Needs Backport Core 1.5.1 or newer.
 
