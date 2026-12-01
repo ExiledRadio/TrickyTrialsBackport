@@ -46,6 +46,15 @@ Package `bundle` (client side in `bundle/client`). Config `bundles` (`enabled`).
     The slot rules are vanilla's `safeTake`, `safeInsert` and `allowModification` in 1.12.2 terms
     (`BundleSlots`). A crafting result goes into a bundle whole or not at all, and a bundle in the result
     slot takes nothing.
+*   **Mouse Tweaks** (`MouseTweaksCompat`, 1.1.3): its right-button drag calls `handleMouseClick` with a
+    right click on each slot it passes, which put a carried bundle down in the first empty slot. When
+    Mouse Tweaks is loaded, its `rmbTweak` setting is on and the screen does not opt out (read by reflection
+    from `yalter.mousetweaks.Main`, or `@MouseTweaksIgnore` / `IMTModGuiContainer*` before its first frame),
+    a right press with a bundle on the cursor is cancelled before Mouse Tweaks sees it. The first slot gets
+    the ordinary right click if it is empty (unpack one) or is packed. Each frame while the button is held
+    (`DrawScreenEvent.Post`), each slot the mouse reaches for the first time is packed as a left click
+    would pack it, if `BundleClicks.dragPacks` allows: a stack is there and the slot is not take-only. The
+    packs travel as ordinary `BundleClickMessage`s. Without Mouse Tweaks a right press is untouched.
 *   **Creative screen**: as in 1.21.11, bundle clicks work only on the player's own inventory slots (the
     inventory tab and the hotbar), never on the item list. They are played out on the client, and the
     inventory sends its changed slots the way every creative click does.

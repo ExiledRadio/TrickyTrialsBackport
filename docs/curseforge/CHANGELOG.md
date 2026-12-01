@@ -1,9 +1,10 @@
 # 1.2.0
-
 *   The coremod's shared helpers now come from Backport Core 1.6.0 (`AsmUtil`) instead of a copy in this mod. No change in game.
 *   For mod authors: the pale oak wood set, the pale oak boats and the biome weights now use Backport Core's shared code instead of copies of it. Nothing changes in game.
-
 Needs Backport Core 1.6.0 or newer.
+# 1.1.3
+*   **Bundles with Mouse Tweaks**: hold right-click with a bundle on the cursor and drag across slots to pack each stack you pass over, up to the bundle's capacity. Empty slots and crafting or furnace results are skipped. Before, Mouse Tweaks put the bundle down in the first empty slot. Without Mouse Tweaks, nothing changes.
+Needs Backport Core 1.5.1 or newer.
 
 # 1.1.2
 

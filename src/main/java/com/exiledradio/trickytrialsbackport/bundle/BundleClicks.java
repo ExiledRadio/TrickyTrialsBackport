@@ -49,6 +49,15 @@ public final class BundleClicks {
     }
 
     /**
+     * A right-button drag with a bundle on the cursor (with Mouse Tweaks, {@code BundleClient}): whether the
+     * slot passed over is packed, as a left click on it would pack it. Empty slots and take-only slots
+     * (crafting and furnace results) are passed over, as Mouse Tweaks passes over results with a stack.
+     */
+    public static boolean dragPacks(ItemStack carried, Slot slot, EntityPlayer player) {
+        return BundleContents.isBundle(carried) && slot.getHasStack() && BundleSlots.allowModification(slot, player);
+    }
+
+    /**
      * Plays out a click that {@link #decide} called {@link Outcome#BUNDLE}.
      *
      * @return whether it was one (false when the slot or cursor changed in between)
