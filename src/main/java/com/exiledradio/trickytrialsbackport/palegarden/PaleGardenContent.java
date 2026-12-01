@@ -7,8 +7,9 @@ import com.exiledradio.trickytrialsbackport.TrickyTrialsBackport;
 import com.exiledradio.trickytrialsbackport.common.Content;
 import com.exiledradio.trickytrialsbackport.common.Owners;
 import com.exiledradio.trickytrialsbackport.palegarden.wood.AxeStripping;
-import com.exiledradio.trickytrialsbackport.palegarden.wood.WoodKind;
-import com.exiledradio.trickytrialsbackport.palegarden.wood.WoodSet;
+import com.exiledradio.backportcore.wood.WoodKind;
+import com.exiledradio.backportcore.wood.WoodSet;
+import com.exiledradio.trickytrialsbackport.palegarden.wood.SignTile;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.SoundType;
@@ -54,7 +55,7 @@ import net.minecraftforge.oredict.ShapelessOreRecipe;
 @Mod.EventBusSubscriber(modid = TrickyTrialsBackport.MOD_ID)
 public final class PaleGardenContent {
 
-    public static final WoodKind PALE_OAK = new WoodKind("pale_oak", MapColor.QUARTZ, MapColor.STONE);
+    public static final WoodKind PALE_OAK = new WoodKind(TrickyTrialsBackport.MOD_ID, "pale_oak", MapColor.QUARTZ, MapColor.STONE);
 
     public static final SoundType MOSS = Content.soundType("moss", 1.0F, 1.0F);
     public static final SoundType MOSS_CARPET = Content.soundType("moss_carpet", 1.0F, 1.0F);
@@ -150,7 +151,7 @@ public final class PaleGardenContent {
         if (!enabled()) {
             return;
         }
-        set = WoodSet.tree(PALE_OAK);
+        set = WoodSet.tree(PALE_OAK).sign(SignTile.class, SignTile::new).build(Content.WOOD);
         set.registerBlocks(event.getRegistry());
         leaves = Content.block(event.getRegistry(), "pale_oak_leaves", new BlockPaleOakLeaves(), "hoe");
         Content.ignoreProperties(leaves, BlockPaleOakLeaves.CHECK_DECAY, BlockPaleOakLeaves.DECAYABLE);

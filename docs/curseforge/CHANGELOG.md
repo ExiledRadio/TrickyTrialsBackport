@@ -1,6 +1,7 @@
 # 1.2.0
 
 *   The coremod's shared helpers now come from Backport Core 1.6.0 (`AsmUtil`) instead of a copy in this mod. No change in game.
+*   For mod authors: the pale oak wood set, the pale oak boats and the biome weights now use Backport Core's shared code instead of copies of it. Nothing changes in game.
 
 Needs Backport Core 1.6.0 or newer.
 

@@ -4,8 +4,8 @@ import com.exiledradio.trickytrialsbackport.TrickyTrialsBackport;
 import com.exiledradio.trickytrialsbackport.client.FallingLeafParticle;
 import com.exiledradio.trickytrialsbackport.palegarden.BiomePaleGarden;
 import com.exiledradio.trickytrialsbackport.palegarden.PaleGardenContent;
-import com.exiledradio.trickytrialsbackport.palegarden.wood.WoodSign;
-import com.exiledradio.trickytrialsbackport.palegarden.wood.client.WoodSignRenderer;
+import com.exiledradio.backportcore.wood.client.WoodSignRenderer;
+import com.exiledradio.trickytrialsbackport.palegarden.wood.SignTile;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
@@ -39,7 +39,7 @@ public final class PaleGardenClient {
             return;
         }
         MinecraftForge.EVENT_BUS.register(new Events());
-        ClientRegistry.bindTileEntitySpecialRenderer(WoodSign.Tile.class, new WoodSignRenderer());
+        ClientRegistry.bindTileEntitySpecialRenderer(SignTile.class, new WoodSignRenderer());
     }
 
     /** Called from the leaves' random display tick: one leaf just under the block ({@code spawnParticleBelow}). */
