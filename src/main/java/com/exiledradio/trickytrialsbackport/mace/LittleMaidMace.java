@@ -148,6 +148,8 @@ public final class LittleMaidMace {
         return e != null && maidClass != null && maidClass.isInstance(e);
     }
 
+    private static boolean iffFailureLogged;
+
     /** Her master, other maids, her master's pets, and whatever her own friend-or-foe check calls a friend. */
     static boolean isFriend(EntityLivingBase maid, Entity e) {
         if (e == maid) {
@@ -163,8 +165,14 @@ public final class LittleMaidMace {
         if (iff != null) {
             try {
                 return (Boolean) iff.invoke(maid, e);
-            } catch (ReflectiveOperationException | RuntimeException ignored) {
-                return false;
+            } catch (ReflectiveOperationException | RuntimeException ex) {
+                // Fail safe: with her own check broken, only a hostile mob is fair game for a smash.
+                if (!iffFailureLogged) {
+                    iffFailureLogged = true;
+                    TrickyTrialsBackport.LOGGER.warn("LittleMaidReengaged: the maid's friend-or-foe check failed; a mace smash "
+                            + "now spares everything but hostile mobs.", ex);
+                }
+                return !(e instanceof net.minecraft.entity.monster.IMob);
             }
         }
         return false;

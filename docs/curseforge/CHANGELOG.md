@@ -6,6 +6,7 @@
 *   A player holding a spear holds it in the spear pose, upright with the arm forward, as in 1.21.11.
 *   Fixed: with Nether Update Backport installed, generating the Nether near a nether fossil crashed the game (so players couldn't enter the Nether) unless the happy ghast was turned off.
 *   With Dynamic Trees - Backport: where Dynamic Trees refuses a tree's spot (its soil, no room), worldgen leaves it empty, as Dynamic Trees' own worldgen does, instead of placing a static pale oak there.
+*   LittleMaidMob: if a maid's friend-or-foe check fails, her mace smashes spare everything but hostile mobs, and the log says so once.
 
 # 1.1.1
 
