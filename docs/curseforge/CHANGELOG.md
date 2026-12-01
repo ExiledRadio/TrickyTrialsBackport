@@ -1,3 +1,9 @@
+# 1.1.4
+
+*   **Fixed: trial spawners with Special Mobs spawned mobs without end.** Special Mobs swaps a spawned mob for a copy, so the spawner saw every spawn fail and tried again each tick: dozens of mobs at once and a trial that never ended. The spawner now follows the copy, and keeps 1.21's limits (3 at once and 6 in all for one player) and its reward.
+
+Needs Backport Core 1.5.1 or newer.
+
 # 1.1.2
 
 *   **Biome weights**: `biomes.weights` sets how often the pale garden generates (`pale_garden=1` is the default, 2 doubles it, 0 turns it off). Only newly generated chunks change. Caves & Cliffs' 1.18 worlds place it by 1.21.4's climate instead.

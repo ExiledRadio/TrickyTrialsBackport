@@ -84,6 +84,7 @@ public final class SelfTestRunner {
             new LeadsSelfTest(),
             new SmallChangesSelfTest(),
             new TrialPacksSelfTest(),
+            new SpawnerTrackingSelfTest(),
     };
 
     private final List<String> wanted;
