@@ -187,6 +187,11 @@ public final class ModConfig {
     @Config.Comment("26.3's abandoned camps and explorer maps.")
     public static final Camps camps = new Camps();
 
+    @Setting.Feature(icon = "trickytrialsbackport:pale_oak_sapling")
+    @Config.LangKey("config.trickytrialsbackport.biomes")
+    @Config.Comment("How often this mod's biomes generate.")
+    public static final Biomes biomes = new Biomes();
+
     // ------------------------------------------------------------------------------------------
     // Categories. Each stream owns exactly one.
     // ------------------------------------------------------------------------------------------
@@ -883,6 +888,16 @@ public final class ModConfig {
 
         // --- Camps fields ---
         // --- end Camps ---
+    }
+
+    public static final class Biomes {
+        @Config.RequiresWorldRestart
+        @Config.Comment({"How often each biome generates, as 'biome=number': 1 is the default, 2 doubles it, 0.5 halves it, 0 turns",
+                "it off. Only chunks generated from now on change; chunks already generated keep their biomes.",
+                "Caves & Cliffs' 1.18 worlds place it by 1.21.4's climate instead."})
+        @Setting.NewChunks
+        @Config.LangKey("config.trickytrialsbackport.biomes.weights")
+        public String[] weights = {"pale_garden=1"};
     }
 
     // ------------------------------------------------------------------------------------------

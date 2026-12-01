@@ -282,3 +282,7 @@ config.trickytrialsbackport.mace.littlemaid.tooltip=Сумісність із Li
 config.trickytrialsbackport.mace.littlemaid.enabled.tooltip=Покоївки-фехтувальниці беруть булаву як меч.
 config.trickytrialsbackport.mace.littlemaid.smashChance.tooltip=Покоївки не стрибають, тож удар булавою покоївки стає розтрощувальним із цим шансом у відсотках. Покоївка, яка справді падає більше ніж на 1,5 блока, завжди розтрощує, як гравець.
 config.trickytrialsbackport.mace.littlemaid.smashHeight.tooltip=Падіння в блоках, з якого б'є випадкове розтрощення покоївки. 3 додає 12 шкоди, 8 — 22. Щільність додає 0,5 за блок за рівень, як у гравця.
+config.trickytrialsbackport.biomes=Біоми
+config.trickytrialsbackport.biomes.tooltip=Як часто генеруються біоми цього мода.
+config.trickytrialsbackport.biomes.weights=Ваги
+config.trickytrialsbackport.biomes.weights.tooltip=Як часто генерується кожен біом, у вигляді 'biome=number': 1 — типово, 2 — удвічі частіше, 0.5 — удвічі рідше, 0 — вимкнути. Змінюються лише чанки, згенеровані відтепер; уже згенеровані чанки зберігають свої біоми. У світах 1.18 з Caves & Cliffs він натомість розміщується за кліматом 1.21.4.
