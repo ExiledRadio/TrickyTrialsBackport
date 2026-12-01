@@ -9,6 +9,8 @@
 *   With Dynamic Trees - Backport: where Dynamic Trees refuses a tree's spot (its soil, no room), worldgen leaves it empty, as Dynamic Trees' own worldgen does, instead of placing a static pale oak there.
 *   LittleMaidMob: if a maid's friend-or-foe check fails, her mace smashes spare everything but hostile mobs, and the log says so once.
 
+Needs Backport Core 1.5.1 or newer.
+
 # 1.1.1
 
 *   The locator bar steps aside for HUD mods that draw their own experience bar (Better UX, or RPG-Hud in any style but vanilla), instead of drawing over it. Backport Core's **Leave Bars to HUD Mods** switch (Look & Feel page) turns this off.
