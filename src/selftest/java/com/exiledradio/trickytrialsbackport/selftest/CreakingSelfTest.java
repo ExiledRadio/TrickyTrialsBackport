@@ -57,6 +57,7 @@ public final class CreakingSelfTest implements SelfTest {
             heart(c);
             heartGone(c);
             daybreak(c);
+            glow(c);
             transplant(c);
             pathing(c);
             animation(c);
@@ -359,6 +360,70 @@ public final class CreakingSelfTest implements SelfTest {
             c.ok(CreakingHeartHook.creaking(c.world.getTileEntity(at)) == null, "no new creaking by day");
         }
         c.world.removeEntityDangerously(p);
+    }
+
+    /** Not vanilla, paleGarden.creakingHeartGlow: an awake heart's light, by state, and none with the setting off. */
+    private void glow(Check c) {
+        BlockPos area = c.area();
+        int light = BlockCreakingHeart.GLOW_LIGHT;
+        c.eq(6, light, "glow: light 6 by default");
+        c.ok(com.exiledradio.trickytrialsbackport.ModConfig.paleGarden.creakingHeartGlow, "glow: on by default");
+        // World.checkLight relights only with 17 blocks loaded around: the area's neighbors may not be.
+        for (int cx = -2; cx <= 3; cx++) {
+            for (int cz = -2; cz <= 3; cz++) {
+                c.world.getChunk((area.getX() >> 4) + cx, (area.getZ() >> 4) + cz);
+            }
+        }
+        c.world.setWorldTime(1000L);
+        BlockPos at = heartAt(c, area);
+        BlockPos side = at.north();
+        c.eq(BlockCreakingHeart.State.DORMANT, c.world.getBlockState(at).getValue(BlockCreakingHeart.STATE), "glow: dormant by day");
+        c.eq(0, c.world.getLightFor(net.minecraft.world.EnumSkyBlock.BLOCK, side), "glow: a dormant heart gives none");
+        c.world.setWorldTime(14000L);
+        tickHeart(c, at, 30);
+        c.eq(BlockCreakingHeart.State.AWAKE, c.world.getBlockState(at).getValue(BlockCreakingHeart.STATE), "glow: wakes at night");
+        c.eq(light, c.world.getLightFor(net.minecraft.world.EnumSkyBlock.BLOCK, at), "glow: an awake heart gives light " + light);
+        c.eq(light - 1, c.world.getLightFor(net.minecraft.world.EnumSkyBlock.BLOCK, side), "glow: it spreads to the next block");
+        c.world.setWorldTime(1000L);
+        tickHeart(c, at, 30);
+        c.eq(BlockCreakingHeart.State.DORMANT, c.world.getBlockState(at).getValue(BlockCreakingHeart.STATE), "glow: sleeps at dawn");
+        c.eq(0, c.world.getLightFor(net.minecraft.world.EnumSkyBlock.BLOCK, side), "glow: the light goes out at dawn");
+        // Uprooted (a log gone) at night: no light.
+        c.world.setWorldTime(14000L);
+        c.world.setBlockToAir(at.up());
+        tickHeart(c, at, 30);
+        c.eq(BlockCreakingHeart.State.UPROOTED, c.world.getBlockState(at).getValue(BlockCreakingHeart.STATE), "glow: uprooted without its log");
+        c.eq(0, c.world.getLightFor(net.minecraft.world.EnumSkyBlock.BLOCK, side), "glow: an uprooted heart gives none");
+        c.world.setBlockState(at.up(), PaleGardenContent.set.log.getDefaultState());
+        PaleGardenContent.creakingHeart.updateTick(c.world, at, c.world.getBlockState(at), c.world.rand);
+        c.eq(light - 1, c.world.getLightFor(net.minecraft.world.EnumSkyBlock.BLOCK, side), "glow: lit again with its log back");
+        // The setting off: vanilla's dark heart, the next time it changes.
+        com.exiledradio.trickytrialsbackport.ModConfig.paleGarden.creakingHeartGlow = false;
+        try {
+            c.eq(0, BlockCreakingHeart.glowLight(BlockCreakingHeart.State.AWAKE), "glow: off, an awake heart's light is 0");
+            c.eq(light - 1, c.world.getLightFor(net.minecraft.world.EnumSkyBlock.BLOCK, side), "glow: off, still lit before its tick");
+            tickHeart(c, at, 1);
+            c.eq(0, c.world.getLightFor(net.minecraft.world.EnumSkyBlock.BLOCK, side), "glow: off, the lit heart goes dark on its next tick");
+            c.world.setBlockState(at, c.world.getBlockState(at).withProperty(BlockCreakingHeart.STATE, BlockCreakingHeart.State.DORMANT));
+            c.world.setBlockState(at, c.world.getBlockState(at).withProperty(BlockCreakingHeart.STATE, BlockCreakingHeart.State.AWAKE));
+            c.eq(0, c.world.getLightFor(net.minecraft.world.EnumSkyBlock.BLOCK, side), "glow: off, a heart that wakes gives none");
+            // A heart saved lit and loaded with the setting off: a new tile relights on its first tick.
+            com.exiledradio.trickytrialsbackport.ModConfig.paleGarden.creakingHeartGlow = true;
+            tickHeart(c, at, 1);
+            c.eq(light - 1, c.world.getLightFor(net.minecraft.world.EnumSkyBlock.BLOCK, side), "glow: on again, lit on its next tick");
+            com.exiledradio.trickytrialsbackport.ModConfig.paleGarden.creakingHeartGlow = false;
+            TileCreakingHeart fresh = new TileCreakingHeart();
+            fresh.setWorld(c.world);
+            fresh.setPos(at);
+            fresh.update();
+            c.eq(0, c.world.getLightFor(net.minecraft.world.EnumSkyBlock.BLOCK, side), "glow: off, a newly loaded heart relights dark");
+        } finally {
+            com.exiledradio.trickytrialsbackport.ModConfig.paleGarden.creakingHeartGlow = true;
+        }
+        c.world.setBlockToAir(at);
+        c.world.setBlockToAir(at.up());
+        c.world.setBlockToAir(at.down());
+        c.world.setWorldTime(1000L);
     }
 
     private void transplant(Check c) {

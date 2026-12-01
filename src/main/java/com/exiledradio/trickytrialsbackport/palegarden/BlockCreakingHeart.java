@@ -1,5 +1,6 @@
 package com.exiledradio.trickytrialsbackport.palegarden;
 
+import com.exiledradio.trickytrialsbackport.ModConfig;
 import com.exiledradio.trickytrialsbackport.common.Owners;
 
 import net.minecraft.block.Block;
@@ -50,6 +51,11 @@ import java.util.Random;
  *       or not.</li>
  *   <li>Its comparator output comes from the tile: 0 without a creaking.</li>
  * </ul>
+ *
+ * <p>Not vanilla, on request: with {@code paleGarden.creakingHeartGlow} on (the default) an awake heart gives off block
+ * light {@link #GLOW_LIGHT} and its core slowly brightens and dims (client/HeartGlowSprites). The state is in the block state, so the
+ * light changes only when the heart wakes or sleeps: {@code World.setBlockState} rechecks it then, on the server and,
+ * from the block change packet, on each client. It never pulses: relighting is too slow for that in 1.12.2.
  */
 public class BlockCreakingHeart extends Block implements CreakingHeartHost {
 
@@ -81,6 +87,23 @@ public class BlockCreakingHeart extends Block implements CreakingHeartHost {
         public String getName() {
             return this.name;
         }
+    }
+
+    /**
+     * The light an awake heart gives off with {@code paleGarden.creakingHeartGlow} on. The JVM property
+     * {@code trickytrialsbackport.creakingHeartLight} sets another level (0-15), for comparing them.
+     */
+    public static final int GLOW_LIGHT = Math.max(0, Math.min(15, Integer.getInteger("trickytrialsbackport.creakingHeartLight", 6)));
+
+    /** @return {@link #GLOW_LIGHT} for an awake heart with {@code paleGarden.creakingHeartGlow} on, else 0 */
+    public static int glowLight(State state) {
+        return state == State.AWAKE && ModConfig.paleGarden.creakingHeartGlow ? GLOW_LIGHT : 0;
+    }
+
+    @Override
+    @SuppressWarnings("deprecation")
+    public int getLightValue(IBlockState state) {
+        return heartLight(state);
     }
 
     public static final PropertyEnum<EnumFacing.Axis> AXIS = BlockRotatedPillar.AXIS;

@@ -42,6 +42,7 @@ config.trickytrialsbackport.paleGarden.tooltip=Le jardin pâle : le chêne pâle
 config.trickytrialsbackport.paleGarden.enabled.tooltip=Les blocs et objets du jardin pâle. Si désactivé, rien n'est enregistré.
 config.trickytrialsbackport.paleGarden.generateBiome.tooltip=Une partie de chaque forêt sombre devient un jardin pâle dans les chunks nouvellement générés, car la 1.21.4 a placé le jardin pâle dans le climat de la forêt sombre.
 config.trickytrialsbackport.paleGarden.eyeblossomLight.tooltip=Absent de Minecraft : les oeilchidées ouvertes, plantées ou en pot, émettent une faible lumière de niveau 5 et brillent donc la nuit. Les fermées n'en émettent aucune. Si désactivé, comme dans Minecraft, aucune n'en émet. Une fleur déjà placée se met à jour quand elle s'ouvre, se ferme ou qu'un bloc voisin change.
+config.trickytrialsbackport.paleGarden.creakingHeartGlow.tooltip=Absent de Minecraft : un coeur de grinceur éveillé brille. Son noyau orange s'illumine et s'assombrit lentement et il émet une lumière de niveau 6 ; les coeurs endormis et déracinés n'en émettent aucune. Si désactivé, comme dans Minecraft, le coeur reste immobile et sombre. Un coeur déjà placé se rallume quand il s'éveille ou s'endort, ou qu'un bloc voisin change ; la texture change après un rechargement des ressources (F3+T).
 config.trickytrialsbackport.creaking.tooltip=Le grinceur.
 config.trickytrialsbackport.creaking.enabled.tooltip=Le grinceur. Si désactivé, rien n'est enregistré.
 config.trickytrialsbackport.resin.tooltip=Les amas de résine, les blocs de résine et les briques de résine.
@@ -652,6 +653,7 @@ trim_pattern.trickytrialsbackport.flow=Ornement des tourbillons
 # --- palegarden ---
 config.trickytrialsbackport.paleGarden.generateBiome=Générer des jardins pâles
 config.trickytrialsbackport.paleGarden.eyeblossomLight=Oeilchidées lumineuses
+config.trickytrialsbackport.paleGarden.creakingHeartGlow=Coeurs de grinceur lumineux
 item.trickytrialsbackport.pale_oak_boat.name=Bateau en chêne pâle
 item.trickytrialsbackport.pale_oak_chest_boat.name=Bateau de stockage en chêne pâle
 item.trickytrialsbackport.pale_oak_door.name=Porte en chêne pâle

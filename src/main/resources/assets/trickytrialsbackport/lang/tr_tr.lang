@@ -42,6 +42,7 @@ config.trickytrialsbackport.paleGarden.tooltip=Solgun Bahçe: Soluk Meşe, Soluk
 config.trickytrialsbackport.paleGarden.enabled.tooltip=Solgun Bahçe'nin blokları ve eşyaları. Kapalıyken hiçbir şey kaydedilmez.
 config.trickytrialsbackport.paleGarden.generateBiome.tooltip=Yeni oluşturulan yığınlarda her Kara Ormanın bir kısmı Solgun Bahçeye dönüşür; 1.21.4 de Solgun Bahçe'yi Kara Ormanın iklimine yerleştirmişti.
 config.trickytrialsbackport.paleGarden.eyeblossomLight.tooltip=Minecraft'ta yok: Açık göz çiçekleri, ekili ya da saksıda, 5 seviyesinde soluk bir ışık verir ve böylece gece parlar. Kapalı olanlar ışık vermez. Kapalıyken, Minecraft'taki gibi, hiçbiri ışık vermez. Zaten yerleştirilmiş bir çiçek, açıldığında, kapandığında ya da yanındaki bir blok değiştiğinde güncellenir.
+config.trickytrialsbackport.paleGarden.creakingHeartGlow.tooltip=Minecraft'ta yok: uyanık bir gıcırtı kalbi parlar. Turuncu çekirdeği yavaşça parlayıp söner ve 6. seviye ışık verir; uykudaki ve kökünden sökülmüş kalpler ışık vermez. Kapalıyken, Minecraft'taki gibi, kalp hareketsiz ve karanlıktır. Önceden yerleştirilmiş bir kalbin ışığı, uyandığında, uyuduğunda veya yanındaki bir blok değiştiğinde güncellenir; doku, kaynaklar yeniden yüklendikten (F3+T) sonra değişir.
 config.trickytrialsbackport.creaking.tooltip=Gıcırtı.
 config.trickytrialsbackport.creaking.enabled.tooltip=Gıcırtı. Kapalıyken hiçbir şey kaydedilmez.
 config.trickytrialsbackport.resin.tooltip=Reçine Yığınları, Reçine Blokları ve Reçine Tuğlalar.
@@ -652,6 +653,7 @@ trim_pattern.trickytrialsbackport.flow=Akış Zırh Süslemesi
 # --- palegarden ---
 config.trickytrialsbackport.paleGarden.generateBiome=Solgun Bahçe Oluştur
 config.trickytrialsbackport.paleGarden.eyeblossomLight=Parlayan Göz Çiçekleri
+config.trickytrialsbackport.paleGarden.creakingHeartGlow=Parlayan Gıcırtı Kalpleri
 item.trickytrialsbackport.pale_oak_boat.name=Soluk Meşe Tekne
 item.trickytrialsbackport.pale_oak_chest_boat.name=Sandıklı Soluk Meşe Tekne
 item.trickytrialsbackport.pale_oak_door.name=Soluk Meşe Kapı

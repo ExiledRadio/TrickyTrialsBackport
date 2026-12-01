@@ -1,5 +1,6 @@
 package com.exiledradio.trickytrialsbackport.palegarden;
 
+import com.exiledradio.trickytrialsbackport.ModConfig;
 import com.exiledradio.trickytrialsbackport.TrickyTrialsBackport;
 
 import net.minecraft.block.state.IBlockState;
@@ -8,6 +9,7 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.ITickable;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.world.EnumSkyBlock;
 import net.minecraft.world.World;
 
 import javax.annotation.Nullable;
@@ -35,6 +37,11 @@ import java.lang.reflect.Method;
  * </ul>
  * {@code link} is this tile's own compound, saved with it under {@code Creaking}, for the hook to keep the
  * creaking's id and anything else in. Without the class nothing is called and no creaking ever appears.
+ *
+ * <h2>The glow's light (not vanilla, {@code paleGarden.creakingHeartGlow})</h2>
+ * On both sides, a heart relights its block once on its first tick and again whenever the setting changes: a heart lit
+ * before the setting was turned off (saved in its chunk, or still loaded) would otherwise keep its light, since 1.12.2
+ * relights only when a block's light value differs from the old one's, and both now read 0.
  */
 public class TileCreakingHeart extends TileEntity implements ITickable {
 
@@ -54,6 +61,9 @@ public class TileCreakingHeart extends TileEntity implements ITickable {
     private int outputSignal;
     private boolean linked;
     private NBTTagCompound link = new NBTTagCompound();
+    /** The glow setting this heart's light was last worked out with; null until its first relight. */
+    @Nullable
+    private Boolean litWith;
 
     public boolean isNatural() {
         return this.natural;
@@ -94,7 +104,15 @@ public class TileCreakingHeart extends TileEntity implements ITickable {
     @Override
     public void update() {
         World world = this.world;
-        if (world == null || world.isRemote) {
+        if (world == null) {
+            return;
+        }
+        boolean glow = ModConfig.paleGarden.creakingHeartGlow;
+        // checkLightFor does nothing (false) until 17 blocks around are loaded: tried again next tick.
+        if ((this.litWith == null || this.litWith != glow) && world.checkLightFor(EnumSkyBlock.BLOCK, this.pos)) {
+            this.litWith = glow;
+        }
+        if (world.isRemote) {
             return;
         }
         IBlockState state = world.getBlockState(this.pos);
