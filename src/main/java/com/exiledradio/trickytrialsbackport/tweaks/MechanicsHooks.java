@@ -93,17 +93,25 @@ public final class MechanicsHooks {
 
     /**
      * P9, the head of {@code BlockFire.updateTick}: 1.21.5's fire neither burns nor spreads unless a player is within
-     * 128 blocks ({@code ServerLevel.canSpreadFireAround}); it only schedules its next tick.
+     * 128 blocks ({@code ServerLevel.canSpreadFireAround}); it only schedules its next tick. The distance is 26.1's
+     * {@code fire_spread_radius_around_player} (Backport Core's {@code GameRuleNames}, over 1.21.5's
+     * {@code allowFireTicksAwayFromPlayer}): -1 anywhere, 0 nowhere (1.12.2's {@code doFireTick} off), else that
+     * radius.
      *
      * @return true to skip this tick
      */
     public static boolean fireIdle(Block fire, World world, BlockPos pos, Random rand) {
-        if (world.isRemote || !Tweaks.on(ModConfig.tweaks.fireNearPlayers) || GameRuleTweaks.fireAwayFromPlayers(world)) {
+        if (world.isRemote || !Tweaks.on(ModConfig.tweaks.fireNearPlayers)) {
+            return false;
+        }
+        int radius = GameRuleTweaks.fireSpreadRadius(world);
+        if (radius <= 0) {
             return false;
         }
         double x = pos.getX() + 0.5D, y = pos.getY() + 0.5D, z = pos.getZ() + 0.5D;
+        double within = (double) radius * radius;
         for (EntityPlayer p : world.playerEntities) {
-            if (!p.isSpectator() && p.getDistanceSq(x, y, z) < 128.0D * 128.0D) {
+            if (!p.isSpectator() && p.getDistanceSq(x, y, z) < within) {
                 return false;
             }
         }

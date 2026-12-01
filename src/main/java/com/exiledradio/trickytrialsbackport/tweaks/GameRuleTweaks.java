@@ -21,7 +21,9 @@ import net.minecraftforge.fml.common.eventhandler.Event;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 
 /**
- * The game rules 1.21.5 and 1.21.9 added, under the names they had then (1.21.11's snake-case renames are out of scope):
+ * The game rules 1.21.5 and 1.21.9 added, under the names they had then (Backport Core 1.6.0's {@code GameRuleNames}
+ * gives them 1.21.11's names too, and joins {@code allowFireTicksAwayFromPlayer} into
+ * {@code fire_spread_radius_around_player}):
  * {@code tntExplodes}, {@code allowFireTicksAwayFromPlayer} (1.21.5), {@code allowEnteringNetherUsingPortals},
  * {@code spawnMonsters}, {@code pvp}, {@code commandBlocksEnabled} and {@code spawnerBlocksEnabled} (1.21.9). Each is
  * added to a world that lacks it, with vanilla's default; with the setting off they exist but do nothing.
@@ -75,6 +77,18 @@ public final class GameRuleTweaks {
 
     public static boolean fireAwayFromPlayers(World world) {
         return rule(world, FIRE_AWAY, false);
+    }
+
+    /**
+     * 26.1's {@code fire_spread_radius_around_player} (Backport Core 1.6.0's {@code GameRuleNames}): -1 while fire
+     * ticks away from players, 0 while {@code doFireTick} is off, else the radius (128 unless set). With the setting
+     * off, 128.
+     */
+    public static int fireSpreadRadius(World world) {
+        if (!Tweaks.on(ModConfig.tweaks.gameRules)) {
+            return com.exiledradio.backportcore.gamerules.GameRuleNames.FIRE_DEFAULT;
+        }
+        return com.exiledradio.backportcore.gamerules.GameRuleNames.fireSpreadRadius(world.getGameRules());
     }
 
     @SubscribeEvent

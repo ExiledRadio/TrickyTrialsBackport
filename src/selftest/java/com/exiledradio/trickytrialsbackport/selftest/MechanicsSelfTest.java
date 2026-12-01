@@ -658,6 +658,18 @@ public final class MechanicsSelfTest implements SelfTest {
         w.getGameRules().setOrCreateGameRule(GameRuleTweaks.FIRE_AWAY, "true");
         c.ok(!MechanicsHooks.fireIdle(Blocks.FIRE, w, fire, w.rand), "allowFireTicksAwayFromPlayer: it burns as before");
         w.getGameRules().setOrCreateGameRule(GameRuleTweaks.FIRE_AWAY, "false");
+        w.getGameRules().setOrCreateGameRule("fire_spread_radius_around_player", "-1");
+        c.ok(w.getGameRules().getBoolean(GameRuleTweaks.FIRE_AWAY) && !MechanicsHooks.fireIdle(Blocks.FIRE, w, fire, w.rand),
+                "fire_spread_radius_around_player -1 (1.21.11's name): allowFireTicksAwayFromPlayer, it burns");
+        w.getGameRules().setOrCreateGameRule("fire_spread_radius_around_player", "0");
+        c.ok(!w.getGameRules().getBoolean("doFireTick") && !MechanicsHooks.fireIdle(Blocks.FIRE, w, fire, w.rand),
+                "radius 0 is doFireTick off: 1.12.2's own fire handles it");
+        w.getGameRules().setOrCreateGameRule("fire_spread_radius_around_player", "48");
+        c.ok(w.getGameRules().getBoolean("doFireTick") && w.getGameRules().getInt("fire_spread_radius_around_player") == 48
+                && MechanicsHooks.fireIdle(Blocks.FIRE, w, fire, w.rand), "radius 48, no player near: it waits");
+        w.getGameRules().setOrCreateGameRule("fire_spread_radius_around_player", "128");
+        c.ok(MechanicsHooks.fireIdle(Blocks.FIRE, w, fire, w.rand) && !w.getGameRules().getBoolean(GameRuleTweaks.FIRE_AWAY),
+                "back to 128: it waits");
 
         // Tool-free drops (1.21.4).
         FakePlayer hand = c.player("hand", a);
