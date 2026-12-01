@@ -282,7 +282,3 @@ config.trickytrialsbackport.mace.littlemaid.tooltip=LittleMaidMob (LittleMaidRee
 config.trickytrialsbackport.mace.littlemaid.enabled.tooltip=Eskrimci hizmetçiler gürzü kılıç gibi kullanır.
 config.trickytrialsbackport.mace.littlemaid.smashChance.tooltip=Hizmetçiler zıplamaz, bu yüzden bir hizmetçinin gürz vuruşu yüzde olarak bu sıklıkta ezer. Gerçekten 1,5 bloktan fazla düşen bir hizmetçi, bir oyuncu gibi her zaman ezer.
 config.trickytrialsbackport.mace.littlemaid.smashHeight.tooltip=Bir hizmetçinin şans ezmesinin kaç blokluk düşüş gibi vurduğu. 3, 12 hasar ekler; 8, 22 ekler. Yoğunluk, oyuncuda olduğu gibi blok ve seviye başına 0,5 ekler.
-config.trickytrialsbackport.biomes=Biyomlar
-config.trickytrialsbackport.biomes.tooltip=Bu modun biyomlarının ne sıklıkla oluştuğu.
-config.trickytrialsbackport.biomes.weights=Ağırlıklar
-config.trickytrialsbackport.biomes.weights.tooltip=Her biyomun ne sıklıkla oluştuğu, 'biome=number' biçiminde: 1 varsayılandır, 2 iki katına çıkarır, 0.5 yarıya indirir, 0 kapatır. Yalnızca bundan sonra oluşturulan chunk'lar değişir; önceden oluşturulmuş chunk'lar biyomlarını korur. Caves & Cliffs'in 1.18 dünyaları onu bunun yerine 1.21.4 iklimine göre yerleştirir.

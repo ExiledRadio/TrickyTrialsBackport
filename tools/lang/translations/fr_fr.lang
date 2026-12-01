@@ -282,7 +282,3 @@ config.trickytrialsbackport.mace.littlemaid.tooltip=Compatibilité avec LittleMa
 config.trickytrialsbackport.mace.littlemaid.enabled.tooltip=Les servantes escrimeuses prennent la masse comme une épée.
 config.trickytrialsbackport.mace.littlemaid.smashChance.tooltip=Les servantes ne sautent pas : un coup de masse d'une servante devient un écrasement avec ce pourcentage de chance. Une servante qui tombe vraiment de plus de 1,5 bloc écrase toujours, comme un joueur.
 config.trickytrialsbackport.mace.littlemaid.smashHeight.tooltip=La chute, en blocs, dont frappe l'écrasement aléatoire d'une servante. 3 ajoute 12 dégâts, 8 en ajoute 22. Densité ajoute 0,5 par bloc et par niveau, comme pour un joueur.
-config.trickytrialsbackport.biomes=Biomes
-config.trickytrialsbackport.biomes.tooltip=La fréquence de génération des biomes de ce mod.
-config.trickytrialsbackport.biomes.weights=Poids
-config.trickytrialsbackport.biomes.weights.tooltip=La fréquence de génération de chaque biome, sous la forme 'biome=number' : 1 est la valeur par défaut, 2 la double, 0.5 la divise par deux, 0 le désactive. Seuls les chunks générés à partir de maintenant changent ; les chunks déjà générés gardent leurs biomes. Les mondes 1.18 de Caves & Cliffs le placent plutôt selon le climat de la 1.21.4.

@@ -1020,7 +1020,3 @@ subtitles.trickytrialsbackport.item.armor.equip_nautilus=Навтилус спо
 subtitles.trickytrialsbackport.item.armor.unequip_nautilus=Обладунки навтилуса знімаються
 subtitles.trickytrialsbackport.item.nautilus_saddle_equip=Сідло споряджається
 subtitles.trickytrialsbackport.item.nautilus_saddle_underwater_equip=Сідло споряджається
-config.trickytrialsbackport.biomes=Біоми
-config.trickytrialsbackport.biomes.tooltip=Як часто генеруються біоми цього мода.
-config.trickytrialsbackport.biomes.weights=Ваги
-config.trickytrialsbackport.biomes.weights.tooltip=Як часто генерується кожен біом, у вигляді 'biome=number': 1 — типово, 2 — удвічі частіше, 0.5 — удвічі рідше, 0 — вимкнути. Змінюються лише чанки, згенеровані відтепер; уже згенеровані чанки зберігають свої біоми. У світах 1.18 з Caves & Cliffs він натомість розміщується за кліматом 1.21.4.

@@ -65,6 +65,7 @@ public final class PaleGardenSelfTest implements SelfTest {
     @Override
     public void run(Check c) {
         registration(c);
+        com.exiledradio.trickytrialsbackport.palegarden.PaleWeightChecks.run(c, 12345L);
         jigsawFeature(c);
         numbers(c);
         recipes(c);

@@ -1020,7 +1020,3 @@ subtitles.trickytrialsbackport.item.armor.equip_nautilus=オウムガイの鎧�
 subtitles.trickytrialsbackport.item.armor.unequip_nautilus=オウムガイの鎧が取り外される
 subtitles.trickytrialsbackport.item.nautilus_saddle_equip=鞍が装着される
 subtitles.trickytrialsbackport.item.nautilus_saddle_underwater_equip=鞍が装着される
-config.trickytrialsbackport.biomes=バイオーム
-config.trickytrialsbackport.biomes.tooltip=このModのバイオームが生成される頻度。
-config.trickytrialsbackport.biomes.weights=重み
-config.trickytrialsbackport.biomes.weights.tooltip=各バイオームが生成される頻度を 'biome=number' の形式で指定します。1 がデフォルト、2 で2倍、0.5 で半分、0 でオフになります。変わるのはこれから生成されるチャンクだけで、生成済みのチャンクはバイオームをそのまま保ちます。Caves & Cliffs の1.18ワールドでは、代わりに 1.21.4 の気候で配置されます。

@@ -1020,7 +1020,3 @@ subtitles.trickytrialsbackport.item.armor.equip_nautilus=Armadura de Náutilo eq
 subtitles.trickytrialsbackport.item.armor.unequip_nautilus=Armadura de Náutilo desequipada
 subtitles.trickytrialsbackport.item.nautilus_saddle_equip=Sela equipada
 subtitles.trickytrialsbackport.item.nautilus_saddle_underwater_equip=Sela equipada
-config.trickytrialsbackport.biomes=Biomas
-config.trickytrialsbackport.biomes.tooltip=Com que frequência os biomas deste mod são gerados.
-config.trickytrialsbackport.biomes.weights=Pesos
-config.trickytrialsbackport.biomes.weights.tooltip=Com que frequência cada bioma é gerado, como 'biome=number': 1 é o padrão, 2 dobra, 0.5 reduz pela metade e 0 desativa. Só mudam os chunks gerados daqui em diante; os chunks já gerados mantêm seus biomas. Os mundos 1.18 do Caves & Cliffs o posicionam, em vez disso, pelo clima da 1.21.4.

@@ -1020,7 +1020,3 @@ subtitles.trickytrialsbackport.item.armor.equip_nautilus=앵무조개 갑옷을 
 subtitles.trickytrialsbackport.item.armor.unequip_nautilus=앵무조개 갑옷을 벗김
 subtitles.trickytrialsbackport.item.nautilus_saddle_equip=안장을 장착함
 subtitles.trickytrialsbackport.item.nautilus_saddle_underwater_equip=안장을 장착함
-config.trickytrialsbackport.biomes=생물 군계
-config.trickytrialsbackport.biomes.tooltip=이 모드의 생물 군계가 생성되는 빈도입니다.
-config.trickytrialsbackport.biomes.weights=가중치
-config.trickytrialsbackport.biomes.weights.tooltip=각 생물 군계가 생성되는 빈도를 'biome=number' 형식으로 지정합니다. 1이 기본값이고, 2는 두 배, 0.5는 절반, 0은 끕니다. 지금부터 생성되는 청크만 바뀌며, 이미 생성된 청크는 생물 군계를 그대로 유지합니다. Caves & Cliffs의 1.18 세계에서는 대신 1.21.4의 기후에 따라 배치됩니다.

@@ -1020,7 +1020,3 @@ subtitles.trickytrialsbackport.item.armor.equip_nautilus=Nautiluspanzer wird ang
 subtitles.trickytrialsbackport.item.armor.unequip_nautilus=Nautiluspanzer wird abgenommen
 subtitles.trickytrialsbackport.item.nautilus_saddle_equip=Nautilus wird gesattelt
 subtitles.trickytrialsbackport.item.nautilus_saddle_underwater_equip=Nautilus wird unter Wasser gesattelt
-config.trickytrialsbackport.biomes=Biome
-config.trickytrialsbackport.biomes.tooltip=Wie oft die Biome dieses Mods generiert werden.
-config.trickytrialsbackport.biomes.weights=Gewichtung
-config.trickytrialsbackport.biomes.weights.tooltip=Wie oft jedes Biom generiert wird, als 'biome=number': 1 ist der Standard, 2 verdoppelt es, 0.5 halbiert es, 0 schaltet es ab. Nur ab jetzt generierte Chunks ändern sich; bereits generierte Chunks behalten ihre Biome. Die 1.18-Welten von Caves & Cliffs platzieren es stattdessen nach dem Klima von 1.21.4.
