@@ -27,9 +27,11 @@ import net.minecraftforge.event.ForgeEventFactory;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Map;
 import java.util.Random;
 import java.util.Set;
 import java.util.UUID;
@@ -65,6 +67,14 @@ public class TileEntityTrialSpawner extends TileEntity implements ITickable {
     private static final int MAX_MOB_TRACKING_DISTANCE = 47;
     private static final float DELAY_BEFORE_EJECT_AFTER_KILLING_LAST_MOB = 40.0F;
     private static final int TIME_BETWEEN_EACH_EJECTION = 30;
+    /**
+     * Marks a mob this spawner made, in its Forge entity data, which a copy of the mob keeps: {@code Pos} (the
+     * spawner), {@code Dim} and {@code Mob} (the UUID the spawner tracks). Mods that replace mobs on spawn (Special
+     * Mobs) cancel the join and add a copy with a new UUID; the copy hands the spawner its new UUID.
+     */
+    static final String MOB_TAG = TrickyTrialsBackport.MOD_ID + ":trial_spawner";
+    /** How long a mob whose join was cancelled holds its place, waiting for a replacement. */
+    private static final int REPLACEMENT_WAIT = 600;
 
     // Full config.
     private SpawnerConfig normal = SpawnerConfig.DEFAULT;
@@ -75,6 +85,8 @@ public class TileEntityTrialSpawner extends TileEntity implements ITickable {
     // State data.
     final Set<UUID> detectedPlayers = new HashSet<UUID>();
     final Set<UUID> currentMobs = new HashSet<UUID>();
+    /** Tracked mobs whose join was cancelled, to the time they stop waiting for a replacement. Not saved. */
+    private final Map<UUID, Long> awaitingReplacement = new HashMap<UUID, Long>();
     long cooldownEndsAt;
     long nextMobSpawnsAt;
     int totalMobsSpawned;
@@ -243,7 +255,17 @@ public class TileEntityTrialSpawner extends TileEntity implements ITickable {
         TrialSpawnerPhase phase = getPhase();
         boolean removed = false;
         for (Iterator<UUID> it = this.currentMobs.iterator(); it.hasNext(); ) {
-            if (shouldMobBeUntracked(world, it.next())) {
+            UUID id = it.next();
+            Long waitsUntil = this.awaitingReplacement.get(id);
+            if (waitsUntil != null) {
+                if (world.getTotalWorldTime() < waitsUntil) {
+                    continue;
+                }
+                // Cancelled with nothing in its place: a failed spawn, as without the wait.
+                this.awaitingReplacement.remove(id);
+                it.remove();
+                this.totalMobsSpawned = Math.max(0, this.totalMobsSpawned - 1);
+            } else if (shouldMobBeUntracked(world, id)) {
                 it.remove();
                 removed = true;
             }
@@ -300,9 +322,7 @@ public class TileEntityTrialSpawner extends TileEntity implements ITickable {
                         return TrialSpawnerPhase.WAITING_FOR_REWARD_EJECTION;
                     }
                 } else if (time >= this.nextMobSpawnsAt && this.currentMobs.size() < config.targetSimultaneousMobs(additional)) {
-                    UUID spawned = spawnMob(world);
-                    if (spawned != null) {
-                        this.currentMobs.add(spawned);
+                    if (spawnMob(world)) {
                         this.totalMobsSpawned++;
                         this.nextMobSpawnsAt = time + config.ticksBetweenSpawn;
                         SpawnData next = config.spawnPotentials.pick(world.rand);
@@ -367,6 +387,7 @@ public class TileEntityTrialSpawner extends TileEntity implements ITickable {
 
     private void resetData() {
         this.currentMobs.clear();
+        this.awaitingReplacement.clear();
         this.nextSpawnData = null;
         this.displayEntity = null;
         resetStatistics();
@@ -509,6 +530,7 @@ public class TileEntityTrialSpawner extends TileEntity implements ITickable {
         }
         this.totalMobsSpawned = 0;
         this.currentMobs.clear();
+        this.awaitingReplacement.clear();
         this.nextMobSpawnsAt = world.getTotalWorldTime() + this.ominous.ticksBetweenSpawn;
         markUpdated();
         this.cooldownEndsAt = world.getTotalWorldTime() + this.ominous.ticksBetweenItemSpawners();
@@ -532,13 +554,13 @@ public class TileEntityTrialSpawner extends TileEntity implements ITickable {
     // Spawning and rewards
     // ------------------------------------------------------------------------------------------
 
-    @Nullable
-    private UUID spawnMob(WorldServer world) {
+    /** Spawns one mob; true when it counts as spawned (it joined, or a cancelled join waits for a replacement). */
+    private boolean spawnMob(WorldServer world) {
         Random random = world.rand;
         SpawnData data = getOrCreateNextSpawnData(random);
         Entity entity = data.create(world);
         if (entity == null) {
-            return null;
+            return false;
         }
         double x;
         double y;
@@ -556,20 +578,20 @@ public class TileEntityTrialSpawner extends TileEntity implements ITickable {
         entity.setLocationAndAngles(x, y, z, random.nextFloat() * 360.0F, 0.0F);
         AxisAlignedBB box = entity.getEntityBoundingBox();
         if (!world.getCollisionBoxes(null, box).isEmpty()) {
-            return null;
+            return false;
         }
         Vec3d at = new Vec3d(x, y, z);
         if (!inLineOfSight(world, new Vec3d(this.pos).add(0.5, 0.5, 0.5), at, this.pos)) {
-            return null;
+            return false;
         }
         BlockPos standing = new BlockPos(at);
         if (!data.lightAllows(world, standing)) {
-            return null;
+            return false;
         }
         if (entity instanceof EntityLiving) {
             EntityLiving mob = (EntityLiving) entity;
             if (!mob.isNotColliding()) {
-                return null;
+                return false;
             }
             if (data.onlyId() && !ForgeEventFactory.doSpecialSpawn(mob, world, (float) x, (float) y, (float) z, null)) {
                 mob.onInitialSpawn(world.getDifficultyForLocation(new BlockPos(mob)), null);
@@ -579,15 +601,46 @@ public class TileEntityTrialSpawner extends TileEntity implements ITickable {
         }
         if (net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(new com.exiledradio.trickytrialsbackport.api.TrialSpawnerMobEvent(
                 world, this.pos, entity, this.isOminous, activeConfig().id))) {
-            return null;
+            return false;
         }
-        if (!world.spawnEntity(entity)) {
-            return null;
+        UUID id = entity.getUniqueID();
+        NBTTagCompound mark = new NBTTagCompound();
+        mark.setLong("Pos", this.pos.toLong());
+        mark.setInteger("Dim", world.provider.getDimension());
+        mark.setUniqueId("Mob", id);
+        entity.getEntityData().setTag(MOB_TAG, mark);
+        // Tracked before the join: a mod may replace it inside the join event.
+        this.currentMobs.add(id);
+        this.awaitingReplacement.put(id, world.getTotalWorldTime() + REPLACEMENT_WAIT);
+        // A cancelled join still counts: it waits for a replacement (or gives the spawn back after REPLACEMENT_WAIT).
+        if (world.spawnEntity(entity)) {
+            this.awaitingReplacement.remove(id);
         }
         int flame = this.isOminous ? 1 : 0;
         TrialMessage.send(world, this.pos, TrialMessage.SPAWN_PARTICLES, flame);
         TrialMessage.send(world, standing, TrialMessage.SPAWN_MOB, flame);
-        return entity.getUniqueID();
+        return true;
+    }
+
+    /**
+     * A mob carrying this spawner's mark joined. If it is a copy of a tracked mob (a new UUID for one whose join was
+     * cancelled, or that died as the copy came), the spawner tracks the copy in its place.
+     */
+    void mobJoined(Entity mob, UUID was) {
+        UUID id = mob.getUniqueID();
+        if (id.equals(was) || !this.currentMobs.contains(was)) {
+            return;
+        }
+        if (!this.awaitingReplacement.containsKey(was)) {
+            Entity old = ((WorldServer) this.world).getEntityFromUuid(was);
+            if (old != null && old.isEntityAlive()) {
+                return;
+            }
+        }
+        this.awaitingReplacement.remove(was);
+        this.currentMobs.remove(was);
+        this.currentMobs.add(id);
+        mob.getEntityData().getCompoundTag(MOB_TAG).setUniqueId("Mob", id);
     }
 
     private void ejectReward(WorldServer world, String table) {

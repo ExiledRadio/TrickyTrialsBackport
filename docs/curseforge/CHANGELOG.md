@@ -5,6 +5,8 @@ Needs Backport Core 1.6.0 or newer.
 # 1.1.3
 *   **Bundles with Mouse Tweaks**: hold right-click with a bundle on the cursor and drag across slots to pack each stack you pass over, up to the bundle's capacity. Empty slots and crafting or furnace results are skipped. Before, Mouse Tweaks put the bundle down in the first empty slot. Without Mouse Tweaks, nothing changes.
 *   **Item My Hold - Reforged**: with it installed, a spear is held in your hand and sways like every other item. Charging and jabbing still use 1.21.11's spear animations.
+# 1.1.4
+*   **Fixed: trial spawners with Special Mobs spawned mobs without end.** Special Mobs swaps a spawned mob for a copy, so the spawner saw every spawn fail and tried again each tick: dozens of mobs at once and a trial that never ended. The spawner now follows the copy, and keeps 1.21's limits (3 at once and 6 in all for one player) and its reward.
 Needs Backport Core 1.5.1 or newer.
 
 # 1.1.2
