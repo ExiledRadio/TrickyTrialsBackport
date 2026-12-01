@@ -1,3 +1,9 @@
+# 1.2.0
+
+*   For mod authors: the pale oak wood set, the pale oak boats and the biome weights now use Backport Core's shared code instead of copies of it. Nothing changes in game.
+
+Needs Backport Core 1.6.0 or newer.
+
 # 1.1.2
 
 *   **Biome weights**: `biomes.weights` sets how often the pale garden generates (`pale_garden=1` is the default, 2 doubles it, 0 turns it off). Only newly generated chunks change. Caves & Cliffs' 1.18 worlds place it by 1.21.4's climate instead.

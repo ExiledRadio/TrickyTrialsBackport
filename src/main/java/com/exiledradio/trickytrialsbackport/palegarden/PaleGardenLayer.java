@@ -1,6 +1,7 @@
 package com.exiledradio.trickytrialsbackport.palegarden;
 
-import com.exiledradio.trickytrialsbackport.BiomeWeights;
+import com.exiledradio.backportcore.worldgen.BiomeWeights;
+import com.exiledradio.trickytrialsbackport.TrickyTrialsBackport;
 
 import net.minecraft.init.Biomes;
 import net.minecraft.world.biome.Biome;
@@ -56,7 +57,7 @@ public final class PaleGardenLayer {
     public static void onInitBiomeGens(WorldTypeEvent.InitBiomeGens event) {
         BiomePaleGarden pale = PaleGardenContent.biome;
         GenLayer[] layers = event.getNewBiomeGens();
-        if (pale == null || layers == null || layers.length < 2 || BiomeWeights.get(BiomeWeights.PALE_GARDEN) <= 0.0D) {
+        if (pale == null || layers == null || layers.length < 2 || TrickyTrialsBackport.BIOME_WEIGHTS.get("pale_garden") <= 0.0D) {
             return;
         }
         long seed = event.getSeed();
@@ -82,7 +83,7 @@ public final class PaleGardenLayer {
 
         Cells(long seed) {
             super(seed);
-            this.weight = BiomeWeights.get(BiomeWeights.PALE_GARDEN);
+            this.weight = TrickyTrialsBackport.BIOME_WEIGHTS.get("pale_garden");
         }
 
         /** One cell's roll, after {@code initChunkSeed}: at weight 1 the one draw it always made. */

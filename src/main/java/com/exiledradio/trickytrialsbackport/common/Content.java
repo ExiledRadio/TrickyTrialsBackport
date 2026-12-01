@@ -1,6 +1,7 @@
 package com.exiledradio.trickytrialsbackport.common;
 
 import com.exiledradio.backportcore.creative.CreativePlacement;
+import com.exiledradio.backportcore.wood.WoodRegistrar;
 import com.exiledradio.trickytrialsbackport.TrickyTrialsBackport;
 
 import net.minecraft.block.Block;
@@ -46,6 +47,29 @@ public final class Content {
 
     private Content() {
     }
+
+    /** This mod's names for Backport Core's wood sets ({@code wood.WoodSet}): blocks harvested by axes, items, models. */
+    public static final WoodRegistrar WOOD = new WoodRegistrar() {
+        @Override
+        public <B extends Block> B block(IForgeRegistry<Block> registry, String name, B block) {
+            return Content.block(registry, name, block, "axe");
+        }
+
+        @Override
+        public void multipart(Block block) {
+            Content.multipart(block);
+        }
+
+        @Override
+        public <I extends Item> I blockItem(IForgeRegistry<Item> registry, Block block, I item) {
+            return Content.blockItem(registry, block, item);
+        }
+
+        @Override
+        public <I extends Item> I item(IForgeRegistry<Item> registry, String name, I item) {
+            return Content.item(registry, name, item);
+        }
+    };
 
     public static ResourceLocation id(String name) {
         return new ResourceLocation(TrickyTrialsBackport.MOD_ID, name);

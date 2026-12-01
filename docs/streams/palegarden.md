@@ -32,15 +32,15 @@ packet ids 60-64 unused. Branch `tr-palegarden`, dev-server port 25914.
 
 ## How it works
 
-*   **Wood set** (`palegarden/wood`): Trails & Tales' `common/wood` code, copied in (the family's own code):
+*   **Wood set**: Backport Core's `wood.WoodSet` (Core 1.6.0; until then a copy of Trails & Tales' `common/wood`), dry:
     each block extends vanilla's block of that shape. `WoodKind` gained a vanilla-sound form: 1.21.4's pale
     oak uses `BlockSetType`'s defaults, which are 1.12.2's wooden door, trapdoor, gate, button and plate
     events, so the buttons and plates call vanilla's own click methods. Recipes as 1.21.4, fuel 300/150/200/100,
     flammability 5/20 and 5/5, ore names `logWood`, `plankWood`, `slabWood`, `stairWood`, `fenceWood`,
-    `fenceGateWood`, `treeLeaves`, `treeSapling`. 26.3's poplar (stream 30) can move this to `common`.
+    `fenceGateWood`, `treeLeaves`, `treeSapling`. `palegarden/wood` keeps our `AxeStripping` and `SignTile`.
 *   **Signs and boat**: our own `TileEntitySign` subclass `trickytrialsbackport:sign` drawn by our renderer;
     the boat is one entity (`trickytrialsbackport:boat`, id 30) with its wood in synced data (`BoatWood`), so
-    later woods reuse it.
+    later woods reuse it. Since 1.4.4 the boat is Backport Core's; since Core 1.6.0 its items and recipes are Core's `BoatItems`.
 *   **Tree** (`PaleGardenFeatures.tree`): 1.21.11's `TreeFeature` with `dark_oak_trunk_placer(6, 2, 1)`,
     `dark_oak_foliage_placer(0, 0)` and `three_layers_feature_size(1, 1, 0, 1, 2)`, step for step and in the
     same order of random draws: height 6-9, the free-space check in three layers, dirt under the 2x2 trunk

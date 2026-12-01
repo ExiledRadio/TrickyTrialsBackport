@@ -1,6 +1,6 @@
 package com.exiledradio.trickytrialsbackport.copper;
 
-import com.exiledradio.trickytrialsbackport.palegarden.wood.WoodBlocks;
+import com.exiledradio.backportcore.wood.WoodBlocks;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.state.IBlockState;
