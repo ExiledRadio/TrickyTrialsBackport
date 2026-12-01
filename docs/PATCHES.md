@@ -32,7 +32,7 @@ Names are matched as MCP (dev) or SRG (a real instance). SortingIndex 1001, afte
 | P16 | copperGear | `EntityLiving.setEquipmentBasedOnDifficulty` (`func_180481_a`) | head: `if (CopperGearHooks.equipArmor(this, difficulty)) return;` |
 | P20 | spears | `EntityZombie.setEquipmentBasedOnDifficulty` / `EntityPigZombie.setEquipmentBasedOnDifficulty` (`func_180481_a`) | before each return: `SpearEvents.spawnWeapon(this, difficulty)` |
 | P21 | spears (client) | `ModelBiped.setRotationAngles` (`func_78087_a`) | head: `SpearModelHooks.pre(this, entity)`; before each return: `SpearModelHooks.post(this)` (entity stashed by `pre`; Mojang frames drop the parameter by the returns); `ModelZombie` / `ModelZombieVillager.setRotationAngles`, before each return: `SpearModelHooks.zombieArms(this)`; `LayerHeldItem.renderHeldItem` (`func_188358_a`), before its `Minecraft.getMinecraft()` for the draw: `SpearModelHooks.heldItem(entity, stack, transformType)` |
-| P24a | mounts | `EntityZombieHorse`: `processInteract` (`func_184645_a`); new `wearsArmor` (`func_190677_dK`), `isArmor` (`func_190682_f`), `canDespawn` (`func_70692_ba`) | head of `processInteract`: `switch (MountsHooks.zombieHorseInteract(this, player, hand))` (1 returns true, 2 false, 0 runs 1.12.2's body); the three new overrides return `MountsHooks.zombieHorseWearsArmor()`, `zombieHorseIsArmor(stack)`, `zombieHorseCanDespawn(this)` |
+| P24a | mounts | `EntityZombieHorse`: `processInteract` (`func_184645_a`); new `wearsArmor` (`func_190677_dK`), `isArmor` (`func_190682_f`), `canDespawn` (`func_70692_ba`), `onInitialSpawn` (`func_180482_a`) | head of `processInteract`: `switch (MountsHooks.zombieHorseInteract(this, player, hand))` (1 returns true, 2 false, 0 runs 1.12.2's body); the three new overrides return `MountsHooks.zombieHorseWearsArmor()`, `zombieHorseIsArmor(stack)`, `zombieHorseCanDespawn(this)`; the new `onInitialSpawn` runs `AbstractHorse`'s and returns `MountsHooks.zombieHorseInitialSpawn(this, ageBefore, result)` |
 | P25 | copper | Fluidlogged API's `ISpecializedFluidNeighborInfo$Vanilla.canDisplaceI` (not a vanilla class) | the door/sign/ladder/sugar cane branch's `return true` becomes `return DoorWater.displaced(state)` (false for our doors) |
 | P26 | decor | `ItemHangingEntity`: new `getSubItems` (`func_150895_a`) | `super.getSubItems(tab, items); PaintingItems.subItems(this, tab, items);` (the variant paintings after the random one) |
 | P27 | decor | `Entity.getPickedResult` (Forge's, same name in SRG) | head: `ItemStack s = PaintingItems.pickedResult(this); if (s != null) return s;` (a vanilla painting gives its variant) |
@@ -192,8 +192,14 @@ Forge event: the GUI's armor slot asks `wearsArmor`, the slot itself and `replac
 `mounts/MountsHooks`, and its `processInteract` a head that runs 1.21.11's `mobInteract` (feeding, making it mad,
 equipping a saddle or armor directly as 1.21.11 does, opening the inventory when sneaking, mounting). The names are MCP
 or SRG to match the class being patched (`processInteract`'s own name says which). Not applied if another mod already
-overrides one of the three. With `mounts.zombieHorses` (or `mounts.enabled`) off the hooks answer 1.12.2's way: no
+overrides one of the four. With `mounts.zombieHorses` (or `mounts.enabled`) off the hooks answer 1.12.2's way: no
 armor, no despawning, and 0 (1.12.2's own body).
+
+1.2.0 adds a fourth override, `onInitialSpawn`: 1.12.2's `AbstractHorse.onInitialSpawn` makes a baby one time in five on
+every first spawn (natural, spawn egg, `/summon`), while 1.21.11's `AgeableMob.finalizeSpawn` makes a baby only from the
+second mob of a spawn group on, and a zombie horse spawns alone (1 x 1), so it never spawns as one. The override saves
+`getGrowingAge()`, calls `AbstractHorse.onInitialSpawn` (`INVOKESPECIAL`) and returns
+`MountsHooks.zombieHorseInitialSpawn(this, ageBefore, result)`, which puts the age back. Straight-line code, no frames.
 
 ## P25: water stops at our doors (1.13 and later, through 1.21.11)
 

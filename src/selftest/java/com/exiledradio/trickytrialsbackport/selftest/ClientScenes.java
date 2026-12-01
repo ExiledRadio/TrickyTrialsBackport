@@ -156,6 +156,11 @@ final class ClientScenes {
             otherMobs();
             return;
         }
+        // -Pscenes=zombiehorses: natural zombie horses (adult and baby riders) beside a spawn-egg one.
+        if ("zombiehorses".equals(System.getProperty("trickytrialsbackport.scenes"))) {
+            zombieHorses();
+            return;
+        }
         copperTorch();
         fallingLeaves();
         spear();
@@ -417,6 +422,76 @@ final class ClientScenes {
                 return 5;
             });
         }
+    }
+
+    /**
+     * Left to right: a natural zombie horse with its adult rider, one whose rider rolled a baby (re-rolled until one
+     * did), and a spawn-egg zombie horse, alone and adult. At dusk, so none burns.
+     */
+    private void zombieHorses() {
+        final int[] ids = new int[5];
+        this.steps.add(() -> {
+            BlockPos origin = this.base.add(40, 0, 0);
+            onServer(() -> {
+                WorldServer w = serverWorld();
+                w.setWorldTime(13600L);
+                double[] xs = {-2.6D, 0.0D, 2.6D};
+                for (int i = 0; i < 3; i++) {
+                    double x = origin.getX() + 0.5D + xs[i];
+                    double z = origin.getZ() + 6.5D;
+                    net.minecraft.entity.passive.EntityZombieHorse h;
+                    if (i < 2) {
+                        h = new net.minecraft.entity.passive.EntityZombieHorse(w);
+                        h.setLocationAndAngles(x, origin.getY(), z, 90.0F, 0.0F);
+                        com.exiledradio.trickytrialsbackport.mounts.MountsTestAccess.markChecked(h);
+                        net.minecraftforge.event.entity.living.LivingSpawnEvent.SpecialSpawn special =
+                                new net.minecraftforge.event.entity.living.LivingSpawnEvent.SpecialSpawn(h, w, (float) x, origin.getY(), (float) z, null);
+                        if (!MinecraftForge.EVENT_BUS.post(special)) {
+                            h.onInitialSpawn(w.getDifficultyForLocation(origin), null);
+                        }
+                        h.getEntityData().removeTag(com.exiledradio.trickytrialsbackport.mounts.MountsTestAccess.RIDER);
+                        w.spawnEntity(h);
+                        EntityZombie rider = com.exiledradio.trickytrialsbackport.mounts.MountsTestAccess.spawnRider(h);
+                        for (int tries = 0; tries < 400 && rider.isChild() != (i == 1); tries++) {
+                            rider.dismountRidingEntity();
+                            rider.setDead();
+                            rider = com.exiledradio.trickytrialsbackport.mounts.MountsTestAccess.spawnRider(h);
+                        }
+                        rider.setNoAI(true);
+                        rider.rotationYawHead = 90.0F;
+                        rider.renderYawOffset = 90.0F;
+                        ids[3 + i] = rider.getEntityId();
+                    } else {
+                        Entity e = net.minecraft.item.ItemMonsterPlacer.spawnCreature(w, new ResourceLocation("zombie_horse"), x, origin.getY(), z);
+                        h = (net.minecraft.entity.passive.EntityZombieHorse) e;
+                    }
+                    h.setLocationAndAngles(x, origin.getY(), z, 90.0F, 0.0F);
+                    h.rotationYawHead = 90.0F;
+                    h.renderYawOffset = 90.0F;
+                    h.setNoAI(true);
+                    ids[i] = h.getEntityId();
+                }
+                return null;
+            });
+            look(origin.add(0, 0, 0), 0.0F, 12.0F);
+            return 80;
+        });
+        this.steps.add(() -> {
+            Entity a = this.mc.world.getEntityByID(ids[0]);
+            Entity b = this.mc.world.getEntityByID(ids[1]);
+            Entity c = this.mc.world.getEntityByID(ids[2]);
+            Entity ra = this.mc.world.getEntityByID(ids[3]);
+            Entity rb = this.mc.world.getEntityByID(ids[4]);
+            ok(a != null && ra != null && ra.getRidingEntity() == a && !((EntityZombie) ra).isChild(), "zombie horses: an adult rider on the first");
+            ok(b != null && rb != null && rb.getRidingEntity() == b && ((EntityZombie) rb).isChild(), "zombie horses: a baby rider on the second");
+            ok(c != null && !c.isBeingRidden(), "zombie horses: the spawn-egg one comes alone");
+            for (Entity h : new Entity[] {a, b, c}) {
+                ok(h instanceof net.minecraft.entity.passive.AbstractHorse && !((net.minecraft.entity.passive.AbstractHorse) h).isChild(),
+                        "zombie horses: adult horse " + (h == null ? null : h.getEntityId()));
+            }
+            shot("zombie_horses.png");
+            return 5;
+        });
     }
 
     private void spear() {

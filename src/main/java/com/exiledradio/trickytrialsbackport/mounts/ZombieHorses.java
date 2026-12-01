@@ -2,6 +2,7 @@ package com.exiledradio.trickytrialsbackport.mounts;
 
 import com.exiledradio.trickytrialsbackport.ModConfig;
 import com.exiledradio.trickytrialsbackport.TrickyTrialsBackport;
+import com.exiledradio.trickytrialsbackport.trial.TileEntityTrialSpawner;
 
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLiving;
@@ -14,7 +15,6 @@ import net.minecraft.entity.ai.attributes.IAttributeInstance;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.monster.EntityZombie;
 import net.minecraft.entity.passive.AbstractHorse;
-import net.minecraft.entity.passive.EntityChicken;
 import net.minecraft.entity.passive.EntityZombieHorse;
 import net.minecraft.init.Biomes;
 import net.minecraft.init.Blocks;
@@ -67,9 +67,11 @@ import java.util.function.Supplier;
  * <li>A mob rider controls it: it never bucks one off (1.21.11's {@code RunAroundLikeCrazyGoal} skips a mob-controlled
  * horse).</li>
  * <li>Drops 2-3 rotten flesh, Looting +0-1; a zombie riding one drops 0-1 red mushroom, Looting +0-1.</li>
- * <li>Spawning: weight 5, alone, in plains and savannas (1.21.11's six; 1.12.2's plains, sunflower plains, savanna,
- * savanna plateau and both shattered savannas), in the monster pass and under monster rules (dark, not Peaceful).
- * A natural spawn always carries a zombie, holding an iron spear when stream 22's spear exists.</li>
+ * <li>Spawning: weight 5, alone, in plains and savannas (1.21.11's six; 1.12.2's plains, sunflower plains, ice plains,
+ * savanna, savanna plateau and both shattered savannas), in the monster pass and under monster rules (dark, not
+ * Peaceful). Never a baby (1.12.2's one-in-five baby roll is undone by P24a). A natural spawn always carries a zombie,
+ * holding an iron spear when stream 22's spear exists; the zombie rolls its own 5% baby and its own armor, as
+ * 1.21.11's does. Spawn eggs, dispensers, spawners, trial spawners and {@code /summon} give no rider.</li>
  * </ul>
  */
 @Mod.EventBusSubscriber(modid = TrickyTrialsBackport.MOD_ID)
@@ -84,6 +86,8 @@ public final class ZombieHorses {
     static final String ROLLED = TrickyTrialsBackport.MOD_ID + ":rolled";
     /** Forge entity data: a natural spawn still owes its zombie rider. */
     static final String RIDER = TrickyTrialsBackport.MOD_ID + ":rider";
+    /** Forge entity data, between {@code CheckSpawn} and {@code SpecialSpawn}: natural spawning let it through. */
+    static final String CHECKED = TrickyTrialsBackport.MOD_ID + ":checked";
 
     static final Supplier<Item> RED_MUSHROOM = () -> Item.getItemFromBlock(Blocks.RED_MUSHROOM);
 
@@ -103,7 +107,7 @@ public final class ZombieHorses {
 
     /** 1.21.11's plains and savannas, in 1.12.2's names. */
     static Biome[] biomes() {
-        return new Biome[] {Biomes.PLAINS, Biomes.MUTATED_PLAINS, Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU, Biomes.MUTATED_SAVANNA,
+        return new Biome[] {Biomes.PLAINS, Biomes.MUTATED_PLAINS, Biomes.ICE_PLAINS, Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU, Biomes.MUTATED_SAVANNA,
                 Biomes.MUTATED_SAVANNA_ROCK};
     }
 
@@ -254,23 +258,19 @@ public final class ZombieHorses {
         }
     }
 
-    /** 1.21.11's {@code ZombieHorse.finalizeSpawn} for a natural spawn: a zombie rides it, with an iron spear. */
+    /**
+     * 1.21.11's {@code ZombieHorse.finalizeSpawn} for a natural spawn: a zombie rides it, with an iron spear. The
+     * zombie's own {@code finalizeSpawn} runs as for a natural zombie: a baby 5% of the time, its armor and the rest.
+     * A baby's chicken jockey roll may still mark or spawn a chicken; 1.21.11 leaves that chicken, and the zombie moves
+     * to the horse ({@code startRiding} drops the chicken first).
+     */
     static EntityZombie spawnRider(EntityZombieHorse horse) {
         World world = horse.world;
         EntityZombie zombie = new EntityZombie(world);
         zombie.setLocationAndAngles(horse.posX, horse.posY, horse.posZ, horse.rotationYaw, 0.0F);
         zombie.onInitialSpawn(world.getDifficultyForLocation(new BlockPos(zombie)), null);
-        Entity vehicle = zombie.getRidingEntity();
-        if (vehicle != null) {
-            // 1.21.11 makes the rider as a jockey, which never becomes a chicken jockey itself.
+        if (zombie.isRiding()) {
             zombie.dismountRidingEntity();
-            if (vehicle instanceof EntityChicken) {
-                if (vehicle.ticksExisted == 0) {
-                    vehicle.setDead();
-                } else {
-                    ((EntityChicken) vehicle).setChickenJockey(false);
-                }
-            }
         }
         ItemStack spear = MountsContent.ironSpear();
         if (!spear.isEmpty()) {
@@ -290,7 +290,15 @@ public final class ZombieHorses {
             return;
         }
         EntityLiving horse = (EntityLiving) event.getEntityLiving();
-        event.setResult(monsterRules(horse) && horse.isNotColliding() ? Event.Result.ALLOW : Event.Result.DENY);
+        boolean allow = monsterRules(horse) && horse.isNotColliding();
+        event.setResult(allow ? Event.Result.ALLOW : Event.Result.DENY);
+        if (allow) {
+            markChecked(horse);
+        }
+    }
+
+    static void markChecked(EntityLiving horse) {
+        horse.getEntityData().setBoolean(CHECKED, true);
     }
 
     /** 1.12.2's {@code EntityMob.getCanSpawnHere}: not Peaceful, dark enough, and a block it may spawn on. */
@@ -313,11 +321,23 @@ public final class ZombieHorses {
         return light <= mob.getRNG().nextInt(8) && world.getBlockState(pos.down()).canEntitySpawn(mob);
     }
 
-    /** A natural spawn owes a rider, spawned on its first tick (when it is in the world for sure). */
+    /**
+     * A natural spawn owes a rider, spawned on its first tick (when it is in the world for sure). Forge fires this
+     * event with no spawner for natural spawns, but also for spawn eggs and dispensers ({@code ItemMonsterPlacer
+     * .spawnCreature}) and this mod's trial spawner; only natural spawning asks {@code CheckSpawn} first, so only a
+     * horse {@link #onCheckSpawn} let through gets a rider (1.21.11: NATURAL only, not SPAWN_ITEM_USE, DISPENSER or
+     * TRIAL_SPAWNER).
+     */
     @SubscribeEvent
     public static void onSpecialSpawn(LivingSpawnEvent.SpecialSpawn event) {
-        if (event.getEntityLiving() instanceof EntityZombieHorse && event.getSpawner() == null && spawnOn()) {
-            event.getEntityLiving().getEntityData().setBoolean(RIDER, true);
+        if (!(event.getEntityLiving() instanceof EntityZombieHorse)) {
+            return;
+        }
+        net.minecraft.nbt.NBTTagCompound data = event.getEntityLiving().getEntityData();
+        boolean checked = data.getBoolean(CHECKED);
+        data.removeTag(CHECKED);
+        if (checked && event.getSpawner() == null && !TileEntityTrialSpawner.spawning() && spawnOn()) {
+            data.setBoolean(RIDER, true);
         }
     }
 

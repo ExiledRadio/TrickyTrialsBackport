@@ -358,7 +358,8 @@ public final class NautilusContent {
     /** A drowned spawned naturally (not by a spawner) is marked; it may get its mount on its first tick. */
     @SubscribeEvent
     public static void onSpecialSpawn(LivingSpawnEvent.SpecialSpawn event) {
-        if (enabled() && ModConfig.nautilus.drownedRiders && event.getSpawner() == null && !event.getWorld().isRemote
+        if (enabled() && ModConfig.nautilus.drownedRiders && event.getSpawner() == null
+                && !com.exiledradio.trickytrialsbackport.trial.TileEntityTrialSpawner.spawning() && !event.getWorld().isRemote
                 && isDrowned(event.getEntityLiving())) {
             PENDING_RIDERS.add(event.getEntityLiving());
         }
