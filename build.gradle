@@ -104,6 +104,10 @@ jar {
 // fml.noGrab), so the user's cursor stays theirs.
 if (selftest) {
     runClient.systemProperty 'fml.noGrab', 'true'
+    // -Pscenes=animals: the client self-test takes only those photos (ClientScenes).
+    if (project.findProperty('scenes')) {
+        runClient.systemProperty 'trickytrialsbackport.scenes', project.findProperty('scenes')
+    }
 }
 
 processResources {

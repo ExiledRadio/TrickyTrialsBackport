@@ -8,6 +8,7 @@ import com.exiledradio.trickytrialsbackport.animals.FarmVariant;
 import net.minecraft.client.model.ModelBase;
 import net.minecraft.client.model.ModelChicken;
 import net.minecraft.client.renderer.RenderItem;
+import net.minecraft.client.renderer.entity.Render;
 import net.minecraft.client.renderer.entity.RenderChicken;
 import net.minecraft.client.renderer.entity.RenderCow;
 import net.minecraft.client.renderer.entity.RenderManager;
@@ -23,6 +24,9 @@ import net.minecraft.util.ResourceLocation;
  * 1.21.5's {@code CowRenderer}, {@code PigRenderer} and {@code ChickenRenderer}: each picks its model and texture by
  * the animal's variant. They extend 1.12.2's renderers, so the pig keeps its saddle layer and the chicken its wing
  * flapping.
+ *
+ * <p>With a model replacer such as Better Animal Models, whose models and textures share nothing with 1.21.5's, the
+ * temperate animal is drawn by that mod's renderer ({@code temperate}) and the warm and cold ones by these.
  */
 final class FarmRenderers {
 
@@ -45,6 +49,9 @@ final class FarmRenderers {
         private final ModelBase[] models = new ModelBase[FarmVariant.values().length];
         private final ResourceLocation[] textures = textures("cow");
 
+        /** Another mod's renderer for the temperate cow ({@link AnimalsClient#adoptReplacements}), or null. */
+        Render<EntityCow> temperate;
+
         Cow(RenderManager manager) {
             super(manager);
             for (FarmVariant v : FarmVariant.values()) {
@@ -55,7 +62,12 @@ final class FarmRenderers {
 
         @Override
         public void doRender(EntityCow entity, double x, double y, double z, float yaw, float partialTicks) {
-            this.mainModel = this.models[FarmAnimals.variant(entity).ordinal()];
+            FarmVariant v = FarmAnimals.variant(entity);
+            if (this.temperate != null && v == FarmVariant.TEMPERATE) {
+                this.temperate.doRender(entity, x, y, z, yaw, partialTicks);
+                return;
+            }
+            this.mainModel = this.models[v.ordinal()];
             super.doRender(entity, x, y, z, yaw, partialTicks);
         }
 
@@ -69,6 +81,9 @@ final class FarmRenderers {
         private final ModelBase[] models = new ModelBase[FarmVariant.values().length];
         private final ResourceLocation[] textures = textures("pig");
 
+        /** Another mod's renderer for the temperate pig ({@link AnimalsClient#adoptReplacements}), or null. */
+        Render<EntityPig> temperate;
+
         Pig(RenderManager manager) {
             super(manager);
             ModelBase plain = new ModelFarmPig(FarmVariant.TEMPERATE);
@@ -80,7 +95,12 @@ final class FarmRenderers {
 
         @Override
         public void doRender(EntityPig entity, double x, double y, double z, float yaw, float partialTicks) {
-            this.mainModel = this.models[FarmAnimals.variant(entity).ordinal()];
+            FarmVariant v = FarmAnimals.variant(entity);
+            if (this.temperate != null && v == FarmVariant.TEMPERATE) {
+                this.temperate.doRender(entity, x, y, z, yaw, partialTicks);
+                return;
+            }
+            this.mainModel = this.models[v.ordinal()];
             super.doRender(entity, x, y, z, yaw, partialTicks);
         }
 
@@ -94,6 +114,9 @@ final class FarmRenderers {
         private final ModelBase[] models = new ModelBase[FarmVariant.values().length];
         private final ResourceLocation[] textures = textures("chicken");
 
+        /** Another mod's renderer for the temperate chicken ({@link AnimalsClient#adoptReplacements}), or null. */
+        Render<EntityChicken> temperate;
+
         Chicken(RenderManager manager) {
             super(manager);
             ModelBase plain = new ModelChicken();
@@ -105,7 +128,12 @@ final class FarmRenderers {
 
         @Override
         public void doRender(EntityChicken entity, double x, double y, double z, float yaw, float partialTicks) {
-            this.mainModel = this.models[FarmAnimals.variant(entity).ordinal()];
+            FarmVariant v = FarmAnimals.variant(entity);
+            if (this.temperate != null && v == FarmVariant.TEMPERATE) {
+                this.temperate.doRender(entity, x, y, z, yaw, partialTicks);
+                return;
+            }
+            this.mainModel = this.models[v.ordinal()];
             super.doRender(entity, x, y, z, yaw, partialTicks);
         }
 

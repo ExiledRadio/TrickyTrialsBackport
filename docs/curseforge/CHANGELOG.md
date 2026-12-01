@@ -1,3 +1,9 @@
+# 1.1.5
+
+*   **Fixed: with Better Animal Models, warm and cold pigs, cows and chickens showed as plain ones or not at all.** Better Animal Models replaces the pig, cow and chicken renderers after this mod, so its one texture took over every variant. Now temperate animals keep Better Animal Models' look and warm and cold ones use 1.21.5's models and textures (its models can't take 1.21.5's textures). The log says so once ("Backport check: Better Animal Models is installed").
+
+Needs Backport Core 1.5.1 or newer.
+
 # 1.1.2
 
 *   **Biome weights**: `biomes.weights` sets how often the pale garden generates (`pale_garden=1` is the default, 2 doubles it, 0 turns it off). Only newly generated chunks change. Caves & Cliffs' 1.18 worlds place it by 1.21.4's climate instead.
