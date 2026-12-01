@@ -1,17 +1,12 @@
-# 1.2.1
-
-*   **Awake creaking hearts glow**: at night an awake creaking heart's orange core slowly brightens and dims and the heart gives off light level 6. Dormant and uprooted hearts stay dark. Not in Minecraft; turn off **Glowing Creaking Hearts** on the Pale Garden settings page for vanilla's still, unlit heart. The heart in a Dynamic Trees - Backport pale oak (1.3.0 or newer) glows too.
-*   For mod authors: `CreakingHeartHost.heartLight` gives another mod's heart the same light.
-
-Needs Backport Core 1.6.0 or newer.
-
 # 1.2.0
 
+*   **Awake creaking hearts glow**: at night an awake creaking heart's orange core slowly brightens and dims and the heart gives off light level 6. Dormant and uprooted hearts stay dark. Not in Minecraft; turn off **Glowing Creaking Hearts** on the Pale Garden settings page for vanilla's still, unlit heart. The heart in a Dynamic Trees - Backport pale oak (1.3.0 or newer) glows too.
 *   **Bundles with Mouse Tweaks**: hold right-click with a bundle on the cursor and drag across slots to pack each stack you pass over, up to the bundle's capacity. Empty slots and crafting or furnace results are skipped. Before, Mouse Tweaks put the bundle down in the first empty slot. Without Mouse Tweaks, nothing changes.
 *   **Item My Hold - Reforged**: with it installed, a spear is held in your hand and sways like every other item. Charging and jabbing still use 1.21.11's spear animations.
 *   **Fixed: trial spawners with Special Mobs spawned mobs without end.** Special Mobs swaps a spawned mob for a copy, so the spawner saw every spawn fail and tried again each tick: dozens of mobs at once and a trial that never ended. The spawner now follows the copy, and keeps 1.21's limits (3 at once and 6 in all for one player) and its reward.
 *   **Fixed: with Better Animal Models, warm and cold pigs, cows and chickens showed as plain ones or not at all.** Better Animal Models replaces the pig, cow and chicken renderers after this mod, so its one texture took over every variant. Now temperate animals keep Better Animal Models' look and warm and cold ones use 1.21.5's models and textures (its models can't take 1.21.5's textures). The log says so once ("Backport check: Better Animal Models is installed").
 *   Fixed: trial chambers under the sea made rectangular grassy islands, easy to spot on maps. In worlds that start at y 0, the rock that wraps a chamber where it meets water (1.21's encapsulate) reached past the sea bed and sometimes out of the sea. Chambers now sit deep enough that the rock stays under the sea bed and the ground, as in 1.21, where chambers never show from the surface; where a chamber can't go that deep, it isn't generated. Only new chunks change.
+*   For mod authors: `CreakingHeartHost.heartLight` gives another mod's heart the same light.
 *   The coremod's shared helpers now come from Backport Core 1.6.0 (`AsmUtil`) instead of a copy in this mod. No change in game.
 *   For mod authors: the pale oak wood set, the pale oak boats and the biome weights now use Backport Core's shared code instead of copies of it. Nothing changes in game.
 
