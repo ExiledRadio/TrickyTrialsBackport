@@ -7,6 +7,8 @@ Needs Backport Core 1.6.0 or newer.
 *   **Item My Hold - Reforged**: with it installed, a spear is held in your hand and sways like every other item. Charging and jabbing still use 1.21.11's spear animations.
 # 1.1.4
 *   **Fixed: trial spawners with Special Mobs spawned mobs without end.** Special Mobs swaps a spawned mob for a copy, so the spawner saw every spawn fail and tried again each tick: dozens of mobs at once and a trial that never ended. The spawner now follows the copy, and keeps 1.21's limits (3 at once and 6 in all for one player) and its reward.
+# 1.1.5
+*   **Fixed: with Better Animal Models, warm and cold pigs, cows and chickens showed as plain ones or not at all.** Better Animal Models replaces the pig, cow and chicken renderers after this mod, so its one texture took over every variant. Now temperate animals keep Better Animal Models' look and warm and cold ones use 1.21.5's models and textures (its models can't take 1.21.5's textures). The log says so once ("Backport check: Better Animal Models is installed").
 Needs Backport Core 1.5.1 or newer.
 
 # 1.1.2
