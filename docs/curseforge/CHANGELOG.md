@@ -1,3 +1,9 @@
+# 1.1.6
+
+*   Fixed: trial chambers under the sea made rectangular grassy islands, easy to spot on maps. In worlds that start at y 0, the rock that wraps a chamber where it meets water (1.21's encapsulate) reached past the sea bed and sometimes out of the sea. Chambers now sit deep enough that the rock stays under the sea bed and the ground, as in 1.21, where chambers never show from the surface; where a chamber can't go that deep, it isn't generated. Only new chunks change.
+
+Needs Backport Core 1.5.1 or newer.
+
 # 1.1.2
 
 *   **Biome weights**: `biomes.weights` sets how often the pale garden generates (`pale_garden=1` is the default, 2 doubles it, 0 turns it off). Only newly generated chunks change. Caves & Cliffs' 1.18 worlds place it by 1.21.4's climate instead.
