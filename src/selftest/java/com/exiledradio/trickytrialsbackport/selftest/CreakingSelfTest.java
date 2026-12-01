@@ -1,11 +1,11 @@
 package com.exiledradio.trickytrialsbackport.selftest;
 
+import com.exiledradio.backportcore.client.anim.PlainPose;
 import com.exiledradio.trickytrialsbackport.common.Content;
 import com.exiledradio.trickytrialsbackport.creaking.CreakingContent;
 import com.exiledradio.trickytrialsbackport.creaking.CreakingHeartHook;
 import com.exiledradio.trickytrialsbackport.creaking.EntityCreaking;
 import com.exiledradio.trickytrialsbackport.creaking.client.CreakingPoser;
-import com.exiledradio.trickytrialsbackport.creaking.client.anim.PartPose;
 import com.exiledradio.trickytrialsbackport.palegarden.BlockCreakingHeart;
 import com.exiledradio.trickytrialsbackport.palegarden.PaleGardenContent;
 import com.exiledradio.trickytrialsbackport.palegarden.TileCreakingHeart;
@@ -402,13 +402,13 @@ public final class CreakingSelfTest implements SelfTest {
 
     /** One part's angles (degrees) against vanilla's, within 0.01 degree. */
     private static void angles(Check c, CreakingPoser p, String part, float x, float y, float z, String what) {
-        PartPose q = p.part(part);
+        PlainPose q = p.part(part);
         boolean ok = Math.abs(q.xRot - x * DEG) < 2.0E-4F && Math.abs(q.yRot - y * DEG) < 2.0E-4F && Math.abs(q.zRot - z * DEG) < 2.0E-4F;
         c.ok(ok, what + " (" + part + " " + q.xRot / DEG + ", " + q.yRot / DEG + ", " + q.zRot / DEG + " against " + x + ", " + y + ", " + z + ")");
     }
 
     private static void pivot(Check c, CreakingPoser p, String part, float x, float y, float z, String what) {
-        PartPose q = p.part(part);
+        PlainPose q = p.part(part);
         boolean ok = Math.abs(q.x - x) < 1.0E-3F && Math.abs(q.y - y) < 1.0E-3F && Math.abs(q.z - z) < 1.0E-3F;
         c.ok(ok, what + " (" + part + " at " + q.x + ", " + q.y + ", " + q.z + " against " + x + ", " + y + ", " + z + ")");
     }

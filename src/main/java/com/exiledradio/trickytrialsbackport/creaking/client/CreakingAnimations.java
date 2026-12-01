@@ -1,9 +1,10 @@
 package com.exiledradio.trickytrialsbackport.creaking.client;
 
-import com.exiledradio.trickytrialsbackport.creaking.client.anim.AnimationChannel;
-import com.exiledradio.trickytrialsbackport.creaking.client.anim.AnimationDefinition;
-import com.exiledradio.trickytrialsbackport.creaking.client.anim.Keyframe;
-import com.exiledradio.trickytrialsbackport.creaking.client.anim.KeyframeAnimations;
+import com.exiledradio.backportcore.client.anim.AnimationChannel;
+import com.exiledradio.backportcore.client.anim.AnimationDefinition;
+import com.exiledradio.backportcore.client.anim.Keyframe;
+import com.exiledradio.backportcore.client.anim.KeyframeAnimations;
+
 
 /**
  * 1.21.11's {@code CreakingAnimation}, keyframe for keyframe: walk (1.125 s) and attack (0.7083 s), both looping,

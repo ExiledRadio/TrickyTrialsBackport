@@ -1,9 +1,9 @@
 package com.exiledradio.trickytrialsbackport.creaking.client;
 
-import com.exiledradio.trickytrialsbackport.creaking.client.anim.AnimationDefinition;
-import com.exiledradio.trickytrialsbackport.creaking.client.anim.KeyframeAnimations;
-import com.exiledradio.trickytrialsbackport.creaking.client.anim.PartPose;
-import com.exiledradio.trickytrialsbackport.creaking.client.anim.Vec3f;
+import com.exiledradio.backportcore.client.anim.AnimationDefinition;
+import com.exiledradio.backportcore.client.anim.KeyframeAnimations;
+import com.exiledradio.backportcore.client.anim.PlainPose;
+import com.exiledradio.backportcore.client.anim.Vec3f;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -15,21 +15,21 @@ import java.util.Map;
  */
 public final class CreakingPoser {
 
-    public final Map<String, PartPose> parts = new LinkedHashMap<String, PartPose>();
+    public final Map<String, PlainPose> parts = new LinkedHashMap<String, PlainPose>();
     private final Vec3f cache = new Vec3f(0.0F, 0.0F, 0.0F);
 
     public CreakingPoser() {
-        this.parts.put("root", new PartPose(0.0F, 24.0F, 0.0F));
-        this.parts.put("upper_body", new PartPose(-1.0F, -19.0F, 0.0F));
-        this.parts.put("head", new PartPose(-3.0F, -11.0F, 0.0F));
-        this.parts.put("body", new PartPose(0.0F, -7.0F, 1.0F));
-        this.parts.put("right_arm", new PartPose(-7.0F, -9.5F, 1.5F));
-        this.parts.put("left_arm", new PartPose(6.0F, -9.0F, 0.5F));
-        this.parts.put("left_leg", new PartPose(1.5F, -16.0F, 0.5F));
-        this.parts.put("right_leg", new PartPose(-1.0F, -17.5F, 0.5F));
+        this.parts.put("root", new PlainPose(0.0F, 24.0F, 0.0F));
+        this.parts.put("upper_body", new PlainPose(-1.0F, -19.0F, 0.0F));
+        this.parts.put("head", new PlainPose(-3.0F, -11.0F, 0.0F));
+        this.parts.put("body", new PlainPose(0.0F, -7.0F, 1.0F));
+        this.parts.put("right_arm", new PlainPose(-7.0F, -9.5F, 1.5F));
+        this.parts.put("left_arm", new PlainPose(6.0F, -9.0F, 0.5F));
+        this.parts.put("left_leg", new PlainPose(1.5F, -16.0F, 0.5F));
+        this.parts.put("right_leg", new PlainPose(-1.0F, -17.5F, 0.5F));
     }
 
-    public PartPose part(String name) {
+    public PlainPose part(String name) {
         return this.parts.get(name);
     }
 
@@ -43,10 +43,10 @@ public final class CreakingPoser {
      */
     public void pose(float walkPos, float walkSpeed, float ageInTicks, float headYaw, float headPitch, boolean canMove,
                      int attackStart, int invulnerableStart, int deathStart) {
-        for (PartPose p : this.parts.values()) {
+        for (PlainPose p : this.parts.values()) {
             p.reset();
         }
-        PartPose head = this.parts.get("head");
+        PlainPose head = this.parts.get("head");
         head.xRot = headPitch * (float) (Math.PI / 180.0D);
         head.yRot = headYaw * (float) (Math.PI / 180.0D);
         if (canMove) {
