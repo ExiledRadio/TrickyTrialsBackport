@@ -70,6 +70,7 @@ public final class SelfTestRunner {
             new ChambersSelfTest(),
             new ChamberShellSelfTest(),
             new ChamberOceanSelfTest(),
+            new ChamberInsideSelfTest(),
             new JigsawDumpSelfTest(),
             new ExplorerMapSelfTest(),
             new TweaksSelfTest(),

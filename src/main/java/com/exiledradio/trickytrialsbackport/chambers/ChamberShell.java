@@ -230,8 +230,17 @@ public final class ChamberShell {
         lowY = Math.max(lowY, minY);
         highY = Math.min(highY, maxY);
         IBlockState air = Blocks.AIR.getDefaultState();
+        // Per column, only the pieces and junctions that can add anything there ({@link #compute} gives exactly 0 for
+        // the rest), in their order, so every sum is the same double: the chunk's whole list for every block of every
+        // column was 1.5% of the server thread flying into new chunks (2026-12-01 Spark profile).
+        List<int[]> colRigids = new ArrayList<int[]>(rigids.size());
+        List<int[]> colJunctions = new ArrayList<int[]>(junctions.size());
         for (int x = area.minX; x <= area.maxX; x++) {
             for (int z = area.minZ; z <= area.maxZ; z++) {
+                column(rigids, junctions, x, z, colRigids, colJunctions);
+                if (colRigids.isEmpty() && colJunctions.isEmpty()) {
+                    continue;
+                }
                 int ground = Integer.MAX_VALUE;
                 if (underGround) {
                     ground = maxY;
@@ -240,7 +249,7 @@ public final class ChamberShell {
                     }
                 }
                 for (int y = lowY; y <= highY; y++) {
-                    double shell = compute(rigids, junctions, x, y, z);
+                    double shell = compute(colRigids, colJunctions, x, y, z);
                     if (shell == 0.0D) {
                         continue;
                     }
@@ -346,6 +355,34 @@ public final class ChamberShell {
     private static boolean open(IBlockState s) {
         Material m = s.getMaterial();
         return m == Material.AIR || m.isLiquid();
+    }
+
+    /**
+     * The rigid pieces and junctions of the lists that can add to {@link #compute} anywhere in column (x, z), in their
+     * order: for the rest it adds exactly 0 there (a piece 12 or more blocks away on an axis is 6 or more in bury's
+     * halved distance; a junction outside its 24-block kernel, or outside the column's chunk grown by 12).
+     */
+    static void column(List<int[]> rigids, List<int[]> junctions, int x, int z, List<int[]> colRigids, List<int[]> colJunctions) {
+        colRigids.clear();
+        colJunctions.clear();
+        for (int[] r : rigids) {
+            if (Math.max(r[0] - x, x - r[3]) < 12 && Math.max(r[2] - z, z - r[5]) < 12) {
+                colRigids.add(r);
+            }
+        }
+        int cx = x >> 4 << 4;
+        int cz = z >> 4 << 4;
+        for (int[] j : junctions) {
+            if (j[0] > cx - 12 && j[2] > cz - 12 && j[0] < cx + 15 + 12 && j[2] < cz + 15 + 12
+                    && x - j[0] >= -12 && x - j[0] < 12 && z - j[2] >= -12 && z - j[2] < 12) {
+                colJunctions.add(j);
+            }
+        }
+    }
+
+    /** For the self-test: {@link #collect} over a whole layout. */
+    static void sources(List<? extends StructureComponent> components, List<int[]> rigids, List<int[]> junctions) {
+        collect(components, null, rigids, junctions);
     }
 
     /** 1.21.11's {@code Beardifier.compute} at a block: every rigid piece ENCAPSULATE, then the junctions. */

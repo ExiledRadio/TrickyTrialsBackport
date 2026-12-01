@@ -1,5 +1,6 @@
 # 1.2.0
 
+*   Less lag near trial chambers. Mob spawning and the chambers' advancement check no longer go through every trial chamber the world has loaded, and building a chamber and its rock shell does less work per chunk. Worlds generate exactly as before.
 *   **Bundles with Mouse Tweaks**: hold right-click with a bundle on the cursor and drag across slots to pack each stack you pass over, up to the bundle's capacity. Empty slots and crafting or furnace results are skipped. Before, Mouse Tweaks put the bundle down in the first empty slot. Without Mouse Tweaks, nothing changes.
 *   **Item My Hold - Reforged**: with it installed, a spear is held in your hand and sways like every other item. Charging and jabbing still use 1.21.11's spear animations.
 *   **Fixed: trial spawners with Special Mobs spawned mobs without end.** Special Mobs swaps a spawned mob for a copy, so the spawner saw every spawn fail and tried again each tick: dozens of mobs at once and a trial that never ended. The spawner now follows the copy, and keeps 1.21's limits (3 at once and 6 in all for one player) and its reward.
