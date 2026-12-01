@@ -20,23 +20,23 @@ Drink an ominous bottle near a trial spawner and Bad Omen turns into Trial Omen.
 
 Modpacks can set trial spawner mobs, their gear, vault loot and keys per chamber or biome: [guide](https://github.com/ExiledRadio/TrickyTrialsBackport/blob/main/docs/TRIAL_CHAMBERS_MODPACKS.md).
 
-![A chamber hall: copper, tuff bricks and a trial spawner below](https://media.forgecdn.net/attachments/2250/449/01-tr-chamber-hall-jpg.jpg)
+![A trial chamber hall seen from the gallery ledge](https://media.forgecdn.net/attachments/2315/472/tt-chamber-hall-jpg.jpg)
 
-![A trial spawner lit by copper bulbs](https://media.forgecdn.net/attachments/2250/451/02-tr-trial-spawner-jpg.jpg)
+![An ominous trial spawner with breezes rising, vaults behind](https://media.forgecdn.net/attachments/2315/471/tt-hero-spawner-fight-jpg.jpg)
 
 ![Beds in a chamber's sleeping room](https://media.forgecdn.net/attachments/2250/452/03-tr-chamber-beds-jpg.jpg)
 
-![A vault and an ominous vault, trial keys, the heavy core and the mace](https://media.forgecdn.net/attachments/2250/453/04-tr-vault-keys-mace-jpg.jpg)
+![A trial key held out to a vault](https://media.forgecdn.net/attachments/2315/474/tt-vault-jpg.jpg)
 
 ## The breeze and the bogged
 
 The breeze guards the chambers. It jumps around you, shoots wind charges and bats your arrows back. It drops breeze rods, which make wind charges you can throw yourself: they knock things back, open doors and trapdoors, flip levers and launch you into the air.
 
-![A breeze over a trial spawner, a wind charge just thrown](https://media.forgecdn.net/attachments/2250/454/05-tr-breeze-jpg.jpg)
+![A breeze at blown-open copper doors](https://media.forgecdn.net/attachments/2315/473/tt-breeze-jpg.jpg)
 
 The bogged is a mossy skeleton of the swamps and chambers. It shoots poison arrows, and shears take its mushrooms.
 
-![Bogged in a swamp at dawn, one sheared](https://media.forgecdn.net/attachments/2250/455/06-tr-bogged-jpg.jpg)
+![Bogged in swamp pools, one sheared](https://media.forgecdn.net/attachments/2315/476/tt-bogged-jpg.jpg)
 
 ## The mace
 
@@ -47,6 +47,8 @@ A heavy core and a breeze rod make the mace. Hit something after a fall and the 
 The crafter crafts one item per redstone pulse and spits it out the front. Click a slot to lock it.
 
 ![A crafter in a trial chamber, between candles on copper grates](https://media.forgecdn.net/attachments/2250/456/07-tr-crafter-jpg.jpg)
+
+![A crafter turning a breeze rod into wind charges](https://media.forgecdn.net/attachments/2315/481/tt-crafter-gif.gif)
 
 ## Copper and tuff
 
@@ -75,7 +77,7 @@ A gray forest inside the dark forest. Pale oak comes in every wood shape. Pale m
 
 The creaking walks there after dark. It freezes while you watch it and can't be killed while its creaking heart lives. Hitting it grows resin on the heart. Resin makes resin bricks in every stone shape.
 
-![The creaking in front of its heart tree](https://media.forgecdn.net/attachments/2250/461/12-tr-pale-garden-creaking-jpg.jpg)
+![The creaking at its heart tree at dusk](https://media.forgecdn.net/attachments/2315/477/tt-creaking-jpg.jpg)
 
 ![Resin clumps on a creaking heart tree and a resin brick shrine](https://media.forgecdn.net/attachments/2250/462/13-tr-resin-jpg.jpg)
 
@@ -121,13 +123,13 @@ The parched, a desert skeleton, shoots arrows of Weakness. Zombie horses spawn i
 *   **Music discs**: Precipice, Creator, Creator (Music Box), Tears and Lava Chicken.
 *   **Pottery sherds and trim templates**: flow, guster, scrape and bolt.
 
-![Every new block and item](https://media.forgecdn.net/attachments/2250/470/21-tr-all-items-jpg.jpg)
+![A workshop of keys, sherds, templates, copper and a crafter](https://media.forgecdn.net/attachments/2315/479/tt-workshop-jpg.jpg)
 
-![Bundles on a shelf and as barrel labels](https://media.forgecdn.net/attachments/2250/478/22-tr-bundles-jpg.jpg)
+![A bundle's contents in its tooltip](https://media.forgecdn.net/attachments/2315/480/tt-bundle-tooltip-jpg.jpg)
 
-![Mobs with Infested, Wind Charged, Weaving and Oozing, and the new potions](https://media.forgecdn.net/attachments/2250/479/23-tr-effects-jpg.jpg)
+![Mobs with Infested, Wind Charged, Weaving and Oozing behind copper bars](https://media.forgecdn.net/attachments/2315/475/tt-effects-jpg.jpg)
 
-![The new paintings in a gallery](https://media.forgecdn.net/attachments/2250/480/24-tr-paintings-jpg.jpg)
+![The new paintings in a spruce cabin](https://media.forgecdn.net/attachments/2315/478/tt-cabin-paintings-jpg.jpg)
 
 ## The rest of 1.21
 
