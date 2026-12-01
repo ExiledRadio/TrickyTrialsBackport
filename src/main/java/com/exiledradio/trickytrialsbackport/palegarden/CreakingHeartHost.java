@@ -19,4 +19,12 @@ public interface CreakingHeartHost {
 
     /** @return whether the heart has the logs it lives between ({@code CreakingHeartBlock.hasRequiredLogs}) */
     boolean hasRequiredLogs(IBlockState state, IBlockAccess world, BlockPos pos);
+
+    /**
+     * @return the light the heart gives off in this state: {@link BlockCreakingHeart#glowLight} (since 1.2.1). Another
+     * mod's heart returns this from its {@code getLightValue}.
+     */
+    default int heartLight(IBlockState state) {
+        return BlockCreakingHeart.glowLight(heartState(state));
+    }
 }

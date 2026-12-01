@@ -1,3 +1,10 @@
+# 1.2.1
+
+*   **Awake creaking hearts glow**: at night an awake creaking heart's orange core slowly brightens and dims and the heart gives off light level 6. Dormant and uprooted hearts stay dark. Not in Minecraft; turn off **Glowing Creaking Hearts** on the Pale Garden settings page for vanilla's still, unlit heart. The heart in a Dynamic Trees - Backport pale oak (1.2.0 or newer) glows too.
+*   For mod authors: `CreakingHeartHost.heartLight` gives another mod's heart the same light.
+
+Needs Backport Core 1.6.0 or newer.
+
 # 1.2.0
 
 *   The coremod's shared helpers now come from Backport Core 1.6.0 (`AsmUtil`) instead of a copy in this mod. No change in game.

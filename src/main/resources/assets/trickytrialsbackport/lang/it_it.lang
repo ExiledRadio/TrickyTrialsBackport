@@ -42,6 +42,7 @@ config.trickytrialsbackport.paleGarden.tooltip=Il giardino pallido: quercia pall
 config.trickytrialsbackport.paleGarden.enabled.tooltip=I blocchi e gli oggetti del giardino pallido. Se disattivato, non viene registrato nulla.
 config.trickytrialsbackport.paleGarden.generateBiome.tooltip=Parte di ogni selva oscura diventa un giardino pallido nei chunk appena generati, poiché la 1.21.4 ha posto il giardino pallido nel clima della selva oscura.
 config.trickytrialsbackport.paleGarden.eyeblossomLight.tooltip=Non presente in Minecraft: le occhidee aperte, piantate o in vaso, emettono una luce fioca di livello 5 e quindi brillano di notte. Quelle chiuse non ne emettono. Se disattivato, come in Minecraft, nessuna ne emette. Un fiore già piazzato si aggiorna quando si apre, si chiude o cambia un blocco accanto.
+config.trickytrialsbackport.paleGarden.creakingHeartGlow.tooltip=Non presente in Minecraft: un cuore di scricchio sveglio risplende. Il suo nucleo arancione si illumina e si attenua lentamente ed emette luce di livello 6; i cuori dormienti e sradicati non ne emettono. Se disattivato, come in Minecraft, il cuore resta fermo e scuro. Un cuore già piazzato si riaggiorna quando si sveglia o si addormenta, o quando cambia un blocco vicino; la texture cambia dopo aver ricaricato le risorse (F3+T).
 config.trickytrialsbackport.creaking.tooltip=Lo scricchio.
 config.trickytrialsbackport.creaking.enabled.tooltip=Lo scricchio. Se disattivato, non viene registrato nulla.
 config.trickytrialsbackport.resin.tooltip=Grumi di resina, blocchi di resina e mattoni di resina.
@@ -652,6 +653,7 @@ trim_pattern.trickytrialsbackport.flow=Ornamento stile flusso
 # --- palegarden ---
 config.trickytrialsbackport.paleGarden.generateBiome=Genera giardini pallidi
 config.trickytrialsbackport.paleGarden.eyeblossomLight=Occhidee luminose
+config.trickytrialsbackport.paleGarden.creakingHeartGlow=Cuori di scricchio luminosi
 item.trickytrialsbackport.pale_oak_boat.name=Barca di quercia pallida
 item.trickytrialsbackport.pale_oak_chest_boat.name=Barca di quercia pallida con baule
 item.trickytrialsbackport.pale_oak_door.name=Porta di quercia pallida

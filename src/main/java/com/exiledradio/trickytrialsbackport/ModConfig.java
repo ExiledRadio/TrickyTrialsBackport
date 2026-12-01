@@ -404,6 +404,13 @@ public final class ModConfig {
                 "when it opens, closes, or a block next to it changes."})
         @Config.LangKey("config.trickytrialsbackport.paleGarden.eyeblossomLight")
         public boolean eyeblossomLight = true;
+
+        @Config.Comment({"Not in Minecraft: an awake creaking heart glows. Its orange core slowly brightens and dims and it",
+                "gives off light level 6; dormant and uprooted hearts give none. Off, as in Minecraft, the heart is",
+                "still and dark. A heart already placed relights when it wakes or sleeps, or a block next to it",
+                "changes; the texture changes after a resource reload (F3+T)."})
+        @Config.LangKey("config.trickytrialsbackport.paleGarden.creakingHeartGlow")
+        public boolean creakingHeartGlow = true;
         // --- end PaleGarden ---
     }
 

@@ -42,6 +42,7 @@ config.trickytrialsbackport.paleGarden.tooltip=ペールガーデン：ペール
 config.trickytrialsbackport.paleGarden.enabled.tooltip=ペールガーデンのブロックとアイテム。オフにすると何も登録されません。
 config.trickytrialsbackport.paleGarden.generateBiome.tooltip=1.21.4 でペールガーデンが暗い森の気候に置かれたのと同じく、新しく生成されたチャンクでは、すべての暗い森の一部がペールガーデンになります。
 config.trickytrialsbackport.paleGarden.eyeblossomLight.tooltip=Minecraft にはない仕様：開いたヒトミソウは、植えても鉢植えでも明るさ 5 の弱い光を放ち、夜に光ります。閉じたヒトミソウは光りません。オフにすると Minecraft と同じくどれも光りません。設置済みの花は、開いたり閉じたり、隣のブロックが変化したりしたときに更新されます。
+config.trickytrialsbackport.paleGarden.creakingHeartGlow.tooltip=Minecraftにはない要素: 目覚めているクリーキングの心臓が光ります。オレンジ色の芯がゆっくりと明るくなったり暗くなったりし、明るさ6の光を放ちます。休眠中や根こそぎの心臓は光りません。無効にすると、Minecraftと同じく心臓は動かず暗いままです。設置済みの心臓は、目覚めたり眠ったりしたとき、または隣のブロックが変わったときに明るさが更新されます。テクスチャはリソースの再読み込み (F3+T) の後に変わります。
 config.trickytrialsbackport.creaking.tooltip=クリーキング。
 config.trickytrialsbackport.creaking.enabled.tooltip=クリーキング。オフにすると何も登録されません。
 config.trickytrialsbackport.resin.tooltip=樹脂の塊、樹脂ブロック、樹脂レンガ。
@@ -652,6 +653,7 @@ trim_pattern.trickytrialsbackport.flow=旋風の装飾
 # --- palegarden ---
 config.trickytrialsbackport.paleGarden.generateBiome=ペールガーデンを生成
 config.trickytrialsbackport.paleGarden.eyeblossomLight=光るヒトミソウ
+config.trickytrialsbackport.paleGarden.creakingHeartGlow=光るクリーキングの心臓
 item.trickytrialsbackport.pale_oak_boat.name=ペールオークのボート
 item.trickytrialsbackport.pale_oak_chest_boat.name=チェスト付きのペールオークのボート
 item.trickytrialsbackport.pale_oak_door.name=ペールオークのドア

@@ -39,6 +39,7 @@ public final class PaleGardenClient {
             return;
         }
         MinecraftForge.EVENT_BUS.register(new Events());
+        MinecraftForge.EVENT_BUS.register(new HeartGlowSprites());
         ClientRegistry.bindTileEntitySpecialRenderer(SignTile.class, new WoodSignRenderer());
     }
 

@@ -42,6 +42,7 @@ config.trickytrialsbackport.paleGarden.tooltip=Бледный сад: бледн
 config.trickytrialsbackport.paleGarden.enabled.tooltip=Блоки и предметы бледного сада. Если выключено, ничего не регистрируется.
 config.trickytrialsbackport.paleGarden.generateBiome.tooltip=Часть каждого тёмного леса становится бледным садом в новых чанках, ведь в 1.21.4 бледный сад помещён в климат тёмного леса.
 config.trickytrialsbackport.paleGarden.eyeblossomLight.tooltip=Нет в Minecraft: раскрытые глазалии, посаженные или в горшке, излучают тусклый свет уровня 5 и светятся ночью. Закрытые не светятся. Если выключено, как в Minecraft, не светится ни одна. Уже поставленный цветок обновляется, когда раскрывается, закрывается или меняется соседний блок.
+config.trickytrialsbackport.paleGarden.creakingHeartGlow.tooltip=Нет в Minecraft: бодрствующая скрипцевина светится. Её оранжевая сердцевина медленно разгорается и угасает и излучает свет уровня 6; спящие и выкорчеванные скрипцевины не светятся. Если отключено, как в Minecraft, сердце неподвижно и темно. Уже поставленное сердце обновляет освещение, когда просыпается или засыпает либо когда меняется соседний блок; текстура меняется после перезагрузки ресурсов (F3+T).
 config.trickytrialsbackport.creaking.tooltip=Скрипун.
 config.trickytrialsbackport.creaking.enabled.tooltip=Скрипун. Если выключено, ничего не регистрируется.
 config.trickytrialsbackport.resin.tooltip=Сгустки смолы, смоляные блоки и смоляные кирпичи.
@@ -652,6 +653,7 @@ trim_pattern.trickytrialsbackport.flow=Отделка «Поток»
 # --- palegarden ---
 config.trickytrialsbackport.paleGarden.generateBiome=Генерация бледных садов
 config.trickytrialsbackport.paleGarden.eyeblossomLight=Светящиеся глазалии
+config.trickytrialsbackport.paleGarden.creakingHeartGlow=Светящиеся скрипцевины
 item.trickytrialsbackport.pale_oak_boat.name=Лодка из бледного дуба
 item.trickytrialsbackport.pale_oak_chest_boat.name=Грузовая лодка из бледного дуба
 item.trickytrialsbackport.pale_oak_door.name=Дверь из бледного дуба

@@ -42,6 +42,7 @@ config.trickytrialsbackport.paleGarden.tooltip=苍白之园：苍白橡木、苍
 config.trickytrialsbackport.paleGarden.enabled.tooltip=苍白之园的方块和物品。关闭时不注册任何内容。
 config.trickytrialsbackport.paleGarden.generateBiome.tooltip=在新生成的区块中，每片黑森林都有一部分会变为苍白之园，因为 1.21.4 将苍白之园置于黑森林的气候中。
 config.trickytrialsbackport.paleGarden.eyeblossomLight.tooltip=Minecraft 中没有此特性：张开的眼眸花（种下或盆栽）发出 5 级微光，因此夜间会发光。闭合的眼眸花不发光。关闭后，与 Minecraft 相同，均不发光。已放置的花在张开、闭合或相邻方块变化时更新。
+config.trickytrialsbackport.paleGarden.creakingHeartGlow.tooltip=Minecraft 中没有：苏醒的嘎枝之心会发光。它的橙色内核缓慢地明暗起伏，并发出 6 级光照；休眠和被连根拔起的嘎枝之心不发光。关闭后与 Minecraft 相同，嘎枝之心静止且黑暗。已放置的嘎枝之心会在苏醒或休眠、或旁边的方块变化时更新光照；纹理在重新加载资源（F3+T）后改变。
 config.trickytrialsbackport.creaking.tooltip=嘎枝。
 config.trickytrialsbackport.creaking.enabled.tooltip=嘎枝。关闭时不注册任何内容。
 config.trickytrialsbackport.resin.tooltip=树脂团、树脂块和树脂砖块。
@@ -652,6 +653,7 @@ trim_pattern.trickytrialsbackport.flow=涡流盔甲纹饰
 # --- palegarden ---
 config.trickytrialsbackport.paleGarden.generateBiome=生成苍白之园
 config.trickytrialsbackport.paleGarden.eyeblossomLight=发光的眼眸花
+config.trickytrialsbackport.paleGarden.creakingHeartGlow=发光的嘎枝之心
 item.trickytrialsbackport.pale_oak_boat.name=苍白橡木船
 item.trickytrialsbackport.pale_oak_chest_boat.name=苍白橡木运输船
 item.trickytrialsbackport.pale_oak_door.name=苍白橡木门

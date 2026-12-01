@@ -115,6 +115,8 @@ import java.util.function.BiConsumer;
  *       inventory screen;</li>
  *   <li>the creaking: frozen while looked at, its walk animation (limbSwing) over a chase, frozen again mid-chase;</li>
  *   <li>a shelf's three items on the client and its renderer;</li>
+ *   <li>the glowing creaking heart: its throbbing sprite, and the light the client relights itself when the heart
+ *       wakes at dusk and sleeps at dawn;</li>
  *   <li>screens: the crafter, the bundle's tooltip, the Lunge book's name and this mod's settings screen.</li>
  * </ul>
  */
@@ -141,6 +143,7 @@ final class ClientScenes {
         this.ok = ok;
         this.steps.add(this::platform);
         copperTorch();
+        heartGlow();
         fallingLeaves();
         spear();
         ghast();
@@ -685,6 +688,91 @@ final class ClientScenes {
         });
         this.steps.add(() -> {
             shot("copper_torch.png");
+            return 1;
+        });
+    }
+
+    // ---- the glowing creaking heart (not vanilla, paleGarden.creakingHeartGlow) -----------------------------------
+
+    private BlockPos heart;
+
+    private com.exiledradio.trickytrialsbackport.palegarden.BlockCreakingHeart.State clientHeart() {
+        IBlockState s = this.mc.world.getBlockState(this.heart);
+        return s.getBlock() == PaleGardenContent.creakingHeart
+                ? s.getValue(com.exiledradio.trickytrialsbackport.palegarden.BlockCreakingHeart.STATE) : null;
+    }
+
+    private int clientLight() {
+        return this.mc.world.getLightFor(net.minecraft.world.EnumSkyBlock.BLOCK, this.heart.north());
+    }
+
+    private void heartGlow() {
+        final int light = com.exiledradio.trickytrialsbackport.palegarden.BlockCreakingHeart.GLOW_LIGHT;
+        this.steps.add(() -> {
+            net.minecraft.client.renderer.texture.TextureAtlasSprite side =
+                    this.mc.getTextureMapBlocks().getAtlasSprite("trickytrialsbackport:block/creaking_heart_awake");
+            net.minecraft.client.renderer.texture.TextureAtlasSprite top =
+                    this.mc.getTextureMapBlocks().getAtlasSprite("trickytrialsbackport:block/creaking_heart_top_awake");
+            ok(ModConfig.paleGarden.creakingHeartGlow, "heart glow: the setting is on by default");
+            ok(side.hasAnimationMetadata() && side.getFrameCount() == 40, "heart glow: the awake side throbs: "
+                    + side.getFrameCount() + " frames");
+            ok(top.hasAnimationMetadata() && top.getFrameCount() == 40, "heart glow: the awake top throbs: "
+                    + top.getFrameCount() + " frames");
+            ok(!this.mc.getTextureMapBlocks().getAtlasSprite("trickytrialsbackport:block/creaking_heart_dormant").hasAnimationMetadata(),
+                    "heart glow: the dormant heart is still");
+            BlockPos feet = this.base.add(0, 0, 40);
+            this.heart = feet.add(0, 2, 3);
+            onServer(() -> {
+                WorldServer w = serverWorld();
+                IBlockState log = PaleGardenContent.set.log.getDefaultState();
+                w.setBlockState(this.heart.down(), log, 3);
+                w.setBlockState(this.heart.up(), log, 3);
+                w.setBlockState(this.heart, PaleGardenContent.creakingHeart.getDefaultState(), 3);
+                w.setWorldTime(13000L);
+                PaleGardenContent.creakingHeart.updateTick(w, this.heart, w.getBlockState(this.heart), w.rand);
+                return null;
+            });
+            look(feet, 0.0F, 0.0F);
+            return 60;
+        });
+        this.steps.add(() -> {
+            ok(clientHeart() == com.exiledradio.trickytrialsbackport.palegarden.BlockCreakingHeart.State.AWAKE,
+                    "heart glow: awake at night on the client: " + clientHeart());
+            ok(clientLight() == light - 1, "heart glow: the client lit the block next to it: " + clientLight());
+            ok(this.mc.world.getBlockState(this.heart).getLightValue(this.mc.world, this.heart) == light,
+                    "heart glow: an awake heart gives light " + light);
+            shot("creaking_heart_glow.png");
+            onServer(() -> {
+                serverWorld().setWorldTime(1000L);
+                return null;
+            });
+            // The tile rechecks every 20-24 ticks.
+            return 60;
+        });
+        this.steps.add(() -> {
+            ok(clientHeart() == com.exiledradio.trickytrialsbackport.palegarden.BlockCreakingHeart.State.DORMANT,
+                    "heart glow: dormant at dawn on the client: " + clientHeart());
+            ok(clientLight() == 0, "heart glow: the client's light went out at dawn: " + clientLight());
+            onServer(() -> {
+                serverWorld().setWorldTime(13000L);
+                return null;
+            });
+            return 60;
+        });
+        this.steps.add(() -> {
+            ok(clientLight() == light - 1, "heart glow: lit again at the next dusk: " + clientLight());
+            onServer(() -> {
+                WorldServer w = serverWorld();
+                w.setBlockToAir(this.heart);
+                w.setBlockToAir(this.heart.up());
+                w.setBlockToAir(this.heart.down());
+                w.setWorldTime(6000L);
+                return null;
+            });
+            return 20;
+        });
+        this.steps.add(() -> {
+            ok(clientLight() == 0, "heart glow: no light once the heart is gone: " + clientLight());
             return 1;
         });
     }

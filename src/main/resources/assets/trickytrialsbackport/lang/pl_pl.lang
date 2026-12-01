@@ -42,6 +42,7 @@ config.trickytrialsbackport.paleGarden.tooltip=Blady ogród: blady dąb, blady m
 config.trickytrialsbackport.paleGarden.enabled.tooltip=Bloki i przedmioty bladego ogrodu. Po wyłączeniu nic nie jest rejestrowane.
 config.trickytrialsbackport.paleGarden.generateBiome.tooltip=Część każdego gęstego lasu staje się bladym ogrodem w nowo wygenerowanych chunkach, bo 1.21.4 umieściła blady ogród w klimacie gęstego lasu.
 config.trickytrialsbackport.paleGarden.eyeblossomLight.tooltip=Nie ma tego w Minecrafcie: otwarte okrotki, posadzone lub w doniczce, dają słabe światło o poziomie 5, więc świecą nocą. Zamknięte nie dają żadnego. Po wyłączeniu, jak w Minecrafcie, żadna nie świeci. Postawiony już kwiat aktualizuje się, gdy się otworzy, zamknie lub zmieni się sąsiedni blok.
+config.trickytrialsbackport.paleGarden.creakingHeartGlow.tooltip=Nie ma tego w Minecrafcie: przebudzone trzeszczące serce świeci. Jego pomarańczowy rdzeń powoli rozjaśnia się i przygasa, i daje światło poziomu 6; uśpione i wykorzenione serca nie dają żadnego. Po wyłączeniu, jak w Minecrafcie, serce jest nieruchome i ciemne. Już postawione serce zmienia światło, gdy się budzi lub zasypia albo gdy zmieni się sąsiedni blok; tekstura zmienia się po przeładowaniu zasobów (F3+T).
 config.trickytrialsbackport.creaking.tooltip=Trzeszcz.
 config.trickytrialsbackport.creaking.enabled.tooltip=Trzeszcz. Po wyłączeniu nic nie jest rejestrowane.
 config.trickytrialsbackport.resin.tooltip=Grudy żywicy, bloki żywicy i żywicowe cegły.
@@ -652,6 +653,7 @@ trim_pattern.trickytrialsbackport.flow=Zdobienie zbroi „Nurt”
 # --- palegarden ---
 config.trickytrialsbackport.paleGarden.generateBiome=Generowanie bladych ogrodów
 config.trickytrialsbackport.paleGarden.eyeblossomLight=Świecące okrotki
+config.trickytrialsbackport.paleGarden.creakingHeartGlow=Świecące trzeszczące serca
 item.trickytrialsbackport.pale_oak_boat.name=Bladodębowa łódka
 item.trickytrialsbackport.pale_oak_chest_boat.name=Bladodębowa łódka ze skrzynią
 item.trickytrialsbackport.pale_oak_door.name=Bladodębowe drzwi
