@@ -1,5 +1,6 @@
 package com.exiledradio.trickytrialsbackport.asm;
 
+import com.exiledradio.backportcore.asm.AsmUtil;
 import net.minecraft.launchwrapper.IClassTransformer;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.tree.AbstractInsnNode;
@@ -33,10 +34,10 @@ public final class StrafeSpeedTransformer implements IClassTransformer {
         if (!TARGET.equals(transformedName) || basicClass == null) {
             return basicClass;
         }
-        ClassNode node = Asm.read(basicClass);
-        MethodNode m = Asm.method(node, "onUpdateMoveHelper", "func_75641_c", "()V");
+        ClassNode node = AsmUtil.read(basicClass);
+        MethodNode m = AsmUtil.method(node, "onUpdateMoveHelper", "func_75641_c", "()V");
         if (m == null) {
-            Asm.LOG.warn("P4 strafe speed: onUpdateMoveHelper not found in {}; patch skipped.", TARGET);
+            TrickyTrialsCore.LOG.warn("P4 strafe speed: onUpdateMoveHelper not found in {}; patch skipped.", TARGET);
             return basicClass;
         }
         VarInsnNode load = null;
@@ -55,7 +56,7 @@ public final class StrafeSpeedTransformer implements IClassTransformer {
             }
         }
         if (sites != 1) {
-            Asm.LOG.warn("P4 strafe speed: found {} candidate sites in {} (expected 1); patch skipped.", sites, TARGET);
+            TrickyTrialsCore.LOG.warn("P4 strafe speed: found {} candidate sites in {} (expected 1); patch skipped.", sites, TARGET);
             return basicClass;
         }
         VarInsnNode store = (VarInsnNode) next(load);
@@ -64,8 +65,8 @@ public final class StrafeSpeedTransformer implements IClassTransformer {
         call.add(new MethodInsnNode(Opcodes.INVOKESTATIC, HOOKS, "blockedStrafeSpeed", "(FF)F", false));
         m.instructions.insert(load, call);
         applied = true;
-        Asm.LOG.info("P4 strafe speed: patched {}.", TARGET);
-        return Asm.write(node);
+        TrickyTrialsCore.LOG.info("P4 strafe speed: patched {}.", TARGET);
+        return AsmUtil.write(node);
     }
 
     private static AbstractInsnNode next(AbstractInsnNode insn) {

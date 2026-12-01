@@ -30,7 +30,7 @@ import org.apache.logging.log4j.Logger;
         acceptedMinecraftVersions = "[1.12.2]",
         // Newer releases, read by Forge's update check and Backport Core's settings screen.
         updateJSON = "https://raw.githubusercontent.com/ExiledRadio/BackportCore/main/updates/trickytrialsbackport.json",
-        dependencies = "required-after:backportcore@[1.5.1,);before:quark"
+        dependencies = "required-after:backportcore@[1.6.0,);before:quark"
 )
 public final class TrickyTrialsBackport {
 

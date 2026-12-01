@@ -99,11 +99,11 @@ All eleven live in `asm/MechanicsTransformer` (one method per patch, dispatched 
   method's first instruction group (`ALOAD 0; INVOKESPECIAL EntityLiving.updateLeashedState`), a head-style
   `if (hook(this)) return;` whose label carries `F_SAME`: no frame comes before it, so the frame is the method's first.
 - **P28** swaps each `LDC 0.025D` in `renderLeash` for a static call returning a double (the stack is unchanged).
-- **P29** uses `Asm.headReturnIf`'s shape (`F_SAME` at the head). **P30** swaps the one `move` call for a static call
+- **P29** uses Backport Core's `AsmUtil.headReturnIf`'s shape (`F_SAME` at the head). **P30** swaps the one `move` call for a static call
   with the same stack (the receiver becomes the first argument) and inserts `ALOAD 0` and a void call before the
   return; no jump, no local past its last use.
 - **P8** inserts after each `getBlock()` an `ALOAD 3` and a call taking two blocks and returning one.
-- **P9**, **P10**, **P11** use `Asm.headReturnIf`'s shape: the new label at the head carries `F_SAME`.
+- **P9**, **P10**, **P11** use Backport Core's `AsmUtil.headReturnIf`'s shape: the new label at the head carries `F_SAME`.
 - **P13** inserts a void call before each `RETURN`.
 - **P14** swaps `World.setBlockState(BlockPos, IBlockState)Z` for a static call with the same stack.
 - **P15** replaces `isSpawnChunk`'s whole body (no jump left) and swaps three `SIPUSH` constants for static calls. The

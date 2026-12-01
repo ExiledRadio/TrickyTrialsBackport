@@ -1,5 +1,6 @@
 package com.exiledradio.trickytrialsbackport.asm;
 
+import com.exiledradio.backportcore.asm.AsmUtil;
 import net.minecraft.launchwrapper.IClassTransformer;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.tree.AbstractInsnNode;
@@ -62,24 +63,24 @@ public final class AnimalsTransformer implements IClassTransformer {
     }
 
     private static byte[] patch(byte[] bytes, String id, Patch p) {
-        ClassNode node = Asm.read(bytes);
+        ClassNode node = AsmUtil.read(bytes);
         try {
             if (!p.apply(node)) {
-                Asm.LOG.warn("{}: site not found in {}; patch skipped.", id, node.name);
+                TrickyTrialsCore.LOG.warn("{}: site not found in {}; patch skipped.", id, node.name);
                 return bytes;
             }
         } catch (RuntimeException e) {
-            Asm.LOG.error("{}: failed on {}; patch skipped.", id, node.name, e);
+            TrickyTrialsCore.LOG.error("{}: failed on {}; patch skipped.", id, node.name, e);
             return bytes;
         }
         APPLIED.add(id);
-        Asm.LOG.info("{}: patched {}.", id, node.name);
-        return Asm.write(node);
+        TrickyTrialsCore.LOG.info("{}: patched {}.", id, node.name);
+        return AsmUtil.write(node);
     }
 
     /** Before every ARETURN of the method: {@code aload 0; invokestatic hook}. */
     private static boolean beforeReturns(ClassNode node, String mcp, String srg, String desc, String hook, String hookDesc) {
-        MethodNode m = Asm.method(node, mcp, srg, desc);
+        MethodNode m = AsmUtil.method(node, mcp, srg, desc);
         if (m == null) {
             return false;
         }
@@ -97,8 +98,8 @@ public final class AnimalsTransformer implements IClassTransformer {
     }
 
     private static boolean nbt(ClassNode node) {
-        MethodNode read = Asm.method(node, "readEntityFromNBT", "func_70037_a", NBT_DESC);
-        MethodNode write = Asm.method(node, "writeEntityToNBT", "func_70014_b", NBT_DESC);
+        MethodNode read = AsmUtil.method(node, "readEntityFromNBT", "func_70037_a", NBT_DESC);
+        MethodNode write = AsmUtil.method(node, "writeEntityToNBT", "func_70014_b", NBT_DESC);
         if (read == null || write == null) {
             return false;
         }
@@ -115,9 +116,9 @@ public final class AnimalsTransformer implements IClassTransformer {
 
     private static boolean wolfSounds(ClassNode node) {
         MethodNode[] methods = {
-                Asm.method(node, "getAmbientSound", "func_184639_G", "()" + SOUND),
-                Asm.method(node, "getHurtSound", "func_184601_bQ", "(Lnet/minecraft/util/DamageSource;)" + SOUND),
-                Asm.method(node, "getDeathSound", "func_184615_bR", "()" + SOUND)};
+                AsmUtil.method(node, "getAmbientSound", "func_184639_G", "()" + SOUND),
+                AsmUtil.method(node, "getHurtSound", "func_184601_bQ", "(Lnet/minecraft/util/DamageSource;)" + SOUND),
+                AsmUtil.method(node, "getDeathSound", "func_184615_bR", "()" + SOUND)};
         for (MethodNode m : methods) {
             if (m == null) {
                 return false;

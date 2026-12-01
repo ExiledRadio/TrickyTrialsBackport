@@ -1,5 +1,6 @@
 package com.exiledradio.trickytrialsbackport.asm;
 
+import com.exiledradio.backportcore.asm.AsmUtil;
 import net.minecraft.launchwrapper.IClassTransformer;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.tree.ClassNode;
@@ -28,10 +29,10 @@ public final class CactusFlowerTransformer implements IClassTransformer {
         if (!TARGET.equals(transformedName) || basicClass == null) {
             return basicClass;
         }
-        ClassNode node = Asm.read(basicClass);
-        MethodNode tick = Asm.method(node, "updateTick", "func_180650_b", DESC);
+        ClassNode node = AsmUtil.read(basicClass);
+        MethodNode tick = AsmUtil.method(node, "updateTick", "func_180650_b", DESC);
         if (tick == null) {
-            Asm.LOG.warn("P1 cactus flowers: updateTick not found in {}; patch skipped.", TARGET);
+            TrickyTrialsCore.LOG.warn("P1 cactus flowers: updateTick not found in {}; patch skipped.", TARGET);
             return basicClass;
         }
         InsnList loads = new InsnList();
@@ -40,10 +41,10 @@ public final class CactusFlowerTransformer implements IClassTransformer {
         }
         InsnList ret = new InsnList();
         ret.add(new InsnNode(Opcodes.RETURN));
-        Asm.headReturnIf(tick, loads, Asm.FLORA_HOOKS, "cactusTick", "(Lnet/minecraft/block/Block;Lnet/minecraft/world/World;"
+        AsmUtil.headReturnIf(tick, loads, TrickyTrialsCore.FLORA_HOOKS, "cactusTick", "(Lnet/minecraft/block/Block;Lnet/minecraft/world/World;"
                 + "Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/state/IBlockState;Ljava/util/Random;)Z", ret);
         applied = true;
-        Asm.LOG.info("P1 cactus flowers: patched {}.", TARGET);
-        return Asm.write(node);
+        TrickyTrialsCore.LOG.info("P1 cactus flowers: patched {}.", TARGET);
+        return AsmUtil.write(node);
     }
 }

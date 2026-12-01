@@ -1,5 +1,6 @@
 package com.exiledradio.trickytrialsbackport.asm;
 
+import com.exiledradio.backportcore.asm.AsmUtil;
 import net.minecraft.launchwrapper.IClassTransformer;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.tree.AbstractInsnNode;
@@ -32,7 +33,7 @@ public final class DesertSoundsTransformer implements IClassTransformer {
         if (!TARGET.equals(transformedName) || basicClass == null) {
             return basicClass;
         }
-        ClassNode node = Asm.read(basicClass);
+        ClassNode node = AsmUtil.read(basicClass);
         List<MethodInsnNode> calls = new ArrayList<MethodInsnNode>();
         for (MethodNode m : node.methods) {
             for (AbstractInsnNode insn : m.instructions.toArray()) {
@@ -47,20 +48,20 @@ public final class DesertSoundsTransformer implements IClassTransformer {
             }
         }
         if (calls.size() != 1) {
-            Asm.LOG.warn("P3 desert sounds: {} randomDisplayTick calls in {} (1 expected); patch skipped.", calls.size(), TARGET);
+            TrickyTrialsCore.LOG.warn("P3 desert sounds: {} randomDisplayTick calls in {} (1 expected); patch skipped.", calls.size(), TARGET);
             return basicClass;
         }
         MethodInsnNode call = calls.get(0);
         for (MethodNode m : node.methods) {
             if (m.instructions.contains(call)) {
-                m.instructions.set(call, new MethodInsnNode(Opcodes.INVOKESTATIC, Asm.FLORA_HOOKS, "displayTick",
+                m.instructions.set(call, new MethodInsnNode(Opcodes.INVOKESTATIC, TrickyTrialsCore.FLORA_HOOKS, "displayTick",
                         "(Lnet/minecraft/block/Block;Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/world/World;"
                                 + "Lnet/minecraft/util/math/BlockPos;Ljava/util/Random;)V", false));
                 break;
             }
         }
         applied = true;
-        Asm.LOG.info("P3 desert sounds: patched {}.", TARGET);
-        return Asm.write(node);
+        TrickyTrialsCore.LOG.info("P3 desert sounds: patched {}.", TARGET);
+        return AsmUtil.write(node);
     }
 }

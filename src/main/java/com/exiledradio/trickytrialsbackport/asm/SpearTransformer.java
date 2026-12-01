@@ -1,5 +1,6 @@
 package com.exiledradio.trickytrialsbackport.asm;
 
+import com.exiledradio.backportcore.asm.AsmUtil;
 import net.minecraft.launchwrapper.IClassTransformer;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.tree.AbstractInsnNode;
@@ -62,10 +63,10 @@ public final class SpearTransformer implements IClassTransformer {
     }
 
     private static byte[] equipment(String target, byte[] bytes) {
-        ClassNode node = Asm.read(bytes);
-        MethodNode m = Asm.method(node, "setEquipmentBasedOnDifficulty", "func_180481_a", EQUIP_DESC);
+        ClassNode node = AsmUtil.read(bytes);
+        MethodNode m = AsmUtil.method(node, "setEquipmentBasedOnDifficulty", "func_180481_a", EQUIP_DESC);
         if (m == null) {
-            Asm.LOG.warn("P20 spear spawns: setEquipmentBasedOnDifficulty not found in {}; patch skipped.", target);
+            TrickyTrialsCore.LOG.warn("P20 spear spawns: setEquipmentBasedOnDifficulty not found in {}; patch skipped.", target);
             return bytes;
         }
         int n = beforeReturns(m, () -> {
@@ -81,29 +82,29 @@ public final class SpearTransformer implements IClassTransformer {
         } else {
             pigZombie = true;
         }
-        Asm.LOG.info("P20 spear spawns: patched {} ({} returns).", target, n);
-        return Asm.write(node);
+        TrickyTrialsCore.LOG.info("P20 spear spawns: patched {} ({} returns).", target, n);
+        return AsmUtil.write(node);
     }
 
     private static byte[] model(String target, byte[] bytes) {
-        ClassNode node = Asm.read(bytes);
-        MethodNode m = Asm.method(node, "setRotationAngles", "func_78087_a", MODEL_DESC);
+        ClassNode node = AsmUtil.read(bytes);
+        MethodNode m = AsmUtil.method(node, "setRotationAngles", "func_78087_a", MODEL_DESC);
         if (m == null) {
-            Asm.LOG.warn("P21 spear pose: setRotationAngles not found in {}; patch skipped.", target);
+            TrickyTrialsCore.LOG.warn("P21 spear pose: setRotationAngles not found in {}; patch skipped.", target);
             return bytes;
         }
         int n = beforeReturns(m, SpearTransformer::post);
         m.instructions.insert(hook("pre"));
-        Asm.LOG.info("P21 spear pose: patched {} ({} returns).", target, n);
-        return Asm.write(node);
+        TrickyTrialsCore.LOG.info("P21 spear pose: patched {} ({} returns).", target, n);
+        return AsmUtil.write(node);
     }
 
     /** P21's zombie part: {@code SpearModelHooks.zombieArms(this)} before every return (only {@code this}, no frames). */
     private static byte[] zombieModel(String target, byte[] bytes) {
-        ClassNode node = Asm.read(bytes);
-        MethodNode m = Asm.method(node, "setRotationAngles", "func_78087_a", MODEL_DESC);
+        ClassNode node = AsmUtil.read(bytes);
+        MethodNode m = AsmUtil.method(node, "setRotationAngles", "func_78087_a", MODEL_DESC);
         if (m == null) {
-            Asm.LOG.warn("P21 spear pose: setRotationAngles not found in {}; zombie arms left as they are.", target);
+            TrickyTrialsCore.LOG.warn("P21 spear pose: setRotationAngles not found in {}; zombie arms left as they are.", target);
             return bytes;
         }
         int n = beforeReturns(m, () -> {
@@ -112,8 +113,8 @@ public final class SpearTransformer implements IClassTransformer {
             call.add(new MethodInsnNode(Opcodes.INVOKESTATIC, MODEL_HOOKS, "zombieArms", "(Lnet/minecraft/client/model/ModelBiped;)V", false));
             return call;
         });
-        Asm.LOG.info("P21 spear pose: patched {} ({} returns).", target, n);
-        return Asm.write(node);
+        TrickyTrialsCore.LOG.info("P21 spear pose: patched {} ({} returns).", target, n);
+        return AsmUtil.write(node);
     }
 
     /**
@@ -122,10 +123,10 @@ public final class SpearTransformer implements IClassTransformer {
      * draw right after, so they are live there; the side (local 4) is not, so the hook takes the transform type.
      */
     private static byte[] heldItem(String target, byte[] bytes) {
-        ClassNode node = Asm.read(bytes);
-        MethodNode m = Asm.method(node, "renderHeldItem", "func_188358_a", HELD_DESC);
+        ClassNode node = AsmUtil.read(bytes);
+        MethodNode m = AsmUtil.method(node, "renderHeldItem", "func_188358_a", HELD_DESC);
         if (m == null) {
-            Asm.LOG.warn("P21 spear held item: renderHeldItem not found in {}; patch skipped.", target);
+            TrickyTrialsCore.LOG.warn("P21 spear held item: renderHeldItem not found in {}; patch skipped.", target);
             return bytes;
         }
         for (AbstractInsnNode insn = m.instructions.getFirst(); insn != null; insn = insn.getNext()) {
@@ -140,11 +141,11 @@ public final class SpearTransformer implements IClassTransformer {
                                 + "Lnet/minecraft/client/renderer/block/model/ItemCameraTransforms$TransformType;)V", false));
                 m.instructions.insertBefore(insn, call);
                 heldItem = true;
-                Asm.LOG.info("P21 spear held item: patched {}.", target);
-                return Asm.write(node);
+                TrickyTrialsCore.LOG.info("P21 spear held item: patched {}.", target);
+                return AsmUtil.write(node);
             }
         }
-        Asm.LOG.warn("P21 spear held item: no draw call found in {}; patch skipped.", target);
+        TrickyTrialsCore.LOG.warn("P21 spear held item: no draw call found in {}; patch skipped.", target);
         return bytes;
     }
 

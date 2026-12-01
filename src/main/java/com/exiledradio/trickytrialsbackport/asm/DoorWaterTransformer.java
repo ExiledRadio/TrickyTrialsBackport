@@ -1,5 +1,6 @@
 package com.exiledradio.trickytrialsbackport.asm;
 
+import com.exiledradio.backportcore.asm.AsmUtil;
 import net.minecraft.launchwrapper.IClassTransformer;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.tree.AbstractInsnNode;
@@ -37,15 +38,15 @@ public final class DoorWaterTransformer implements IClassTransformer {
         if (!TARGET.equals(transformedName) || basicClass == null) {
             return basicClass;
         }
-        ClassNode node = Asm.read(basicClass);
-        MethodNode m = Asm.method(node, "canDisplaceI", "canDisplaceI", "(III)Z");
+        ClassNode node = AsmUtil.read(basicClass);
+        MethodNode m = AsmUtil.method(node, "canDisplaceI", "canDisplaceI", "(III)Z");
         if (m == null || !patch(m)) {
-            Asm.LOG.warn("P25 door water: canDisplaceI's door branch not found in {}; patch skipped.", TARGET);
+            TrickyTrialsCore.LOG.warn("P25 door water: canDisplaceI's door branch not found in {}; patch skipped.", TARGET);
             return basicClass;
         }
         applied = true;
-        Asm.LOG.info("P25 door water: patched {}.", TARGET);
-        return Asm.write(node);
+        TrickyTrialsCore.LOG.info("P25 door water: patched {}.", TARGET);
+        return AsmUtil.write(node);
     }
 
     /**

@@ -1,5 +1,6 @@
 package com.exiledradio.trickytrialsbackport.asm;
 
+import com.exiledradio.backportcore.asm.AsmUtil;
 import net.minecraft.launchwrapper.IClassTransformer;
 
 import org.objectweb.asm.Opcodes;
@@ -38,17 +39,17 @@ public final class ZombieHorseTransformer implements IClassTransformer {
         if (!TARGET.equals(transformedName) || basicClass == null) {
             return basicClass;
         }
-        ClassNode node = Asm.read(basicClass);
-        MethodNode interact = Asm.method(node, "processInteract", "func_184645_a", INTERACT_DESC);
+        ClassNode node = AsmUtil.read(basicClass);
+        MethodNode interact = AsmUtil.method(node, "processInteract", "func_184645_a", INTERACT_DESC);
         if (interact == null) {
-            Asm.LOG.warn("P24a zombie horse: processInteract not found in {}; patch skipped.", TARGET);
+            TrickyTrialsCore.LOG.warn("P24a zombie horse: processInteract not found in {}; patch skipped.", TARGET);
             return basicClass;
         }
         boolean dev = "processInteract".equals(interact.name);
         for (String[] m : new String[][] {{"wearsArmor", "func_190677_dK", "()Z"}, {"isArmor", "func_190682_f", "(Lnet/minecraft/item/ItemStack;)Z"},
                 {"canDespawn", "func_70692_ba", "()Z"}}) {
-            if (Asm.method(node, m[0], m[1], m[2]) != null) {
-                Asm.LOG.warn("P24a zombie horse: {} already overridden in {}; patch skipped.", m[0], TARGET);
+            if (AsmUtil.method(node, m[0], m[1], m[2]) != null) {
+                TrickyTrialsCore.LOG.warn("P24a zombie horse: {} already overridden in {}; patch skipped.", m[0], TARGET);
                 return basicClass;
             }
         }
@@ -82,8 +83,8 @@ public final class ZombieHorseTransformer implements IClassTransformer {
         node.methods.add(simple(Opcodes.ACC_PROTECTED, dev ? "canDespawn" : "func_70692_ba", "()Z",
                 "zombieHorseCanDespawn", "(L" + SELF + ";)Z", 0));
         applied = true;
-        Asm.LOG.info("P24a zombie horse: patched {}.", TARGET);
-        return Asm.write(node);
+        TrickyTrialsCore.LOG.info("P24a zombie horse: patched {}.", TARGET);
+        return AsmUtil.write(node);
     }
 
     /** {@code return MountsHooks.hook(<local load or nothing>);} */

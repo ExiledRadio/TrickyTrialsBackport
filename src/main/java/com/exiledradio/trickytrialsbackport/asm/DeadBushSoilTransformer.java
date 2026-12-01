@@ -1,5 +1,6 @@
 package com.exiledradio.trickytrialsbackport.asm;
 
+import com.exiledradio.backportcore.asm.AsmUtil;
 import net.minecraft.launchwrapper.IClassTransformer;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.tree.ClassNode;
@@ -29,10 +30,10 @@ public final class DeadBushSoilTransformer implements IClassTransformer {
         if (!TARGET.equals(transformedName) || basicClass == null) {
             return basicClass;
         }
-        ClassNode node = Asm.read(basicClass);
-        MethodNode soil = Asm.method(node, "canSustainBush", "func_185514_i", DESC);
+        ClassNode node = AsmUtil.read(basicClass);
+        MethodNode soil = AsmUtil.method(node, "canSustainBush", "func_185514_i", DESC);
         if (soil == null) {
-            Asm.LOG.warn("P2 dead bush ground: canSustainBush not found in {}; patch skipped.", TARGET);
+            TrickyTrialsCore.LOG.warn("P2 dead bush ground: canSustainBush not found in {}; patch skipped.", TARGET);
             return basicClass;
         }
         InsnList loads = new InsnList();
@@ -40,9 +41,9 @@ public final class DeadBushSoilTransformer implements IClassTransformer {
         InsnList ret = new InsnList();
         ret.add(new InsnNode(Opcodes.ICONST_1));
         ret.add(new InsnNode(Opcodes.IRETURN));
-        Asm.headReturnIf(soil, loads, Asm.FLORA_HOOKS, "deadBushSoil", DESC, ret);
+        AsmUtil.headReturnIf(soil, loads, TrickyTrialsCore.FLORA_HOOKS, "deadBushSoil", DESC, ret);
         applied = true;
-        Asm.LOG.info("P2 dead bush ground: patched {}.", TARGET);
-        return Asm.write(node);
+        TrickyTrialsCore.LOG.info("P2 dead bush ground: patched {}.", TARGET);
+        return AsmUtil.write(node);
     }
 }

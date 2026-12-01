@@ -1,5 +1,6 @@
 package com.exiledradio.trickytrialsbackport.asm;
 
+import com.exiledradio.backportcore.asm.AsmUtil;
 import net.minecraft.launchwrapper.IClassTransformer;
 
 import org.objectweb.asm.Opcodes;
@@ -51,10 +52,10 @@ public final class PaintingItemTransformer implements IClassTransformer {
     }
 
     private static byte[] subItems(byte[] basicClass) {
-        ClassNode node = Asm.read(basicClass);
-        MethodNode use = Asm.method(node, "onItemUse", "func_180614_a", USE_DESC);
-        if (use == null || Asm.method(node, "getSubItems", "func_150895_a", SUB_DESC) != null) {
-            Asm.LOG.warn("P26 painting items: {} is not 1.12.2's (onItemUse missing or getSubItems present); patch skipped.", ITEM);
+        ClassNode node = AsmUtil.read(basicClass);
+        MethodNode use = AsmUtil.method(node, "onItemUse", "func_180614_a", USE_DESC);
+        if (use == null || AsmUtil.method(node, "getSubItems", "func_150895_a", SUB_DESC) != null) {
+            TrickyTrialsCore.LOG.warn("P26 painting items: {} is not 1.12.2's (onItemUse missing or getSubItems present); patch skipped.", ITEM);
             return basicClass;
         }
         String subName = "onItemUse".equals(use.name) ? "getSubItems" : "func_150895_a";
@@ -71,16 +72,16 @@ public final class PaintingItemTransformer implements IClassTransformer {
         m.instructions.add(new InsnNode(Opcodes.RETURN));
         node.methods.add(m);
         appliedSubItems = true;
-        Asm.LOG.info("P26 painting items: patched {}.", ITEM);
-        return Asm.write(node);
+        TrickyTrialsCore.LOG.info("P26 painting items: patched {}.", ITEM);
+        return AsmUtil.write(node);
     }
 
     private static byte[] pick(byte[] basicClass) {
-        ClassNode node = Asm.read(basicClass);
-        MethodNode m = Asm.method(node, "getPickedResult", "getPickedResult",
+        ClassNode node = AsmUtil.read(basicClass);
+        MethodNode m = AsmUtil.method(node, "getPickedResult", "getPickedResult",
                 "(Lnet/minecraft/util/math/RayTraceResult;)L" + STACK + ";");
         if (m == null) {
-            Asm.LOG.warn("P27 painting pick: getPickedResult not found in {}; patch skipped.", ENTITY);
+            TrickyTrialsCore.LOG.warn("P27 painting pick: getPickedResult not found in {}; patch skipped.", ENTITY);
             return basicClass;
         }
         InsnList head = new InsnList();
@@ -96,7 +97,7 @@ public final class PaintingItemTransformer implements IClassTransformer {
         head.add(new InsnNode(Opcodes.POP));
         m.instructions.insert(head);
         appliedPick = true;
-        Asm.LOG.info("P27 painting pick: patched {}.", ENTITY);
-        return Asm.write(node);
+        TrickyTrialsCore.LOG.info("P27 painting pick: patched {}.", ENTITY);
+        return AsmUtil.write(node);
     }
 }

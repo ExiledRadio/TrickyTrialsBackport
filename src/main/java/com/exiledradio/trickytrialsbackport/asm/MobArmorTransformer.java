@@ -1,5 +1,6 @@
 package com.exiledradio.trickytrialsbackport.asm;
 
+import com.exiledradio.backportcore.asm.AsmUtil;
 import net.minecraft.launchwrapper.IClassTransformer;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.tree.ClassNode;
@@ -29,10 +30,10 @@ public final class MobArmorTransformer implements IClassTransformer {
         if (!TARGET.equals(transformedName) || basicClass == null) {
             return basicClass;
         }
-        ClassNode node = Asm.read(basicClass);
-        MethodNode m = Asm.method(node, "setEquipmentBasedOnDifficulty", "func_180481_a", DESC);
+        ClassNode node = AsmUtil.read(basicClass);
+        MethodNode m = AsmUtil.method(node, "setEquipmentBasedOnDifficulty", "func_180481_a", DESC);
         if (m == null) {
-            Asm.LOG.warn("P16 mob armor: setEquipmentBasedOnDifficulty not found in {}; patch skipped.", TARGET);
+            TrickyTrialsCore.LOG.warn("P16 mob armor: setEquipmentBasedOnDifficulty not found in {}; patch skipped.", TARGET);
             return basicClass;
         }
         InsnList loads = new InsnList();
@@ -40,10 +41,10 @@ public final class MobArmorTransformer implements IClassTransformer {
         loads.add(new VarInsnNode(Opcodes.ALOAD, 1));
         InsnList ret = new InsnList();
         ret.add(new InsnNode(Opcodes.RETURN));
-        Asm.headReturnIf(m, loads, HOOKS, "equipArmor",
+        AsmUtil.headReturnIf(m, loads, HOOKS, "equipArmor",
                 "(Lnet/minecraft/entity/EntityLiving;Lnet/minecraft/world/DifficultyInstance;)Z", ret);
         applied = true;
-        Asm.LOG.info("P16 mob armor: patched {}.", TARGET);
-        return Asm.write(node);
+        TrickyTrialsCore.LOG.info("P16 mob armor: patched {}.", TARGET);
+        return AsmUtil.write(node);
     }
 }

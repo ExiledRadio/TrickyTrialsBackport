@@ -1,7 +1,5 @@
 package com.exiledradio.trickytrialsbackport;
 
-import net.minecraftforge.fml.common.FMLCommonHandler;
-
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -15,7 +13,8 @@ import java.util.List;
  * <p>Why: Mojang's classes that Forge does not patch keep ProGuard's stack-map frames, which mark a local TOP once
  * vanilla stops reading it. A patch that loads such a local is a VerifyError only in the real game, and only once the
  * class loads: the dev runs recompile Minecraft with javac and never show it, and some targets (a block, an AI) may
- * never load during a short boot. Without the property this does nothing.
+ * never load during a short boot. Without the property this does nothing. The check itself is
+ * Backport Core's.
  *
  * <p>A transformer added to {@code TrickyTrialsCore} adds its target classes here.
  */
@@ -80,47 +79,9 @@ public final class PatchCheck {
         return Arrays.asList(OPTIONAL);
     }
 
-    /** Runs the check when the property asks for it. */
+    /** Runs the check when the property asks for it (Core's {@code PatchCheck.verifyPatchedClasses}). */
     static void runIfAsked() {
-        if (!Boolean.getBoolean(PROPERTY)) {
-            return;
-        }
-        boolean client = FMLCommonHandler.instance().getSide().isClient();
-        List<String> targets = targets(client);
-        int failed = 0;
-        int loaded = 0;
-        for (String target : targets) {
-            if (load(target)) {
-                loaded++;
-            } else {
-                failed++;
-            }
-        }
-        ClassLoader loader = PatchCheck.class.getClassLoader();
-        for (String target : OPTIONAL) {
-            // Ask for the bytes without loading: an absent mod is not a failure.
-            if (loader.getResource(target.replace('.', '/') + ".class") == null) {
-                continue;
-            }
-            if (load(target)) {
-                loaded++;
-            } else {
-                failed++;
-            }
-        }
-        if (failed == 0) {
-            TrickyTrialsBackport.LOGGER.info("PATCHCHECK ok {} patched classes loaded and verified ({}).", loaded,
-                    client ? "client" : "server");
-        }
-    }
-
-    private static boolean load(String target) {
-        try {
-            Class.forName(target, true, PatchCheck.class.getClassLoader());
-            return true;
-        } catch (Throwable t) {
-            TrickyTrialsBackport.LOGGER.error("PATCHCHECK FAIL {}: {}", target, t.toString().split("\n")[0], t);
-            return false;
-        }
+        com.exiledradio.backportcore.util.PatchCheck.verifyPatchedClasses(TrickyTrialsBackport.MOD_ID, TrickyTrialsBackport.LOGGER,
+                PatchCheck::targets, optionalTargets(), "");
     }
 }
