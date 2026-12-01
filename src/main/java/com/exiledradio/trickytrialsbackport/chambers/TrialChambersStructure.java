@@ -31,9 +31,11 @@ import java.util.function.Consumer;
  *
  * <p>The mapping squeezes 1.21's depth but not the layout, so a tall layout started high can reach y 60 and more,
  * where 1.21's never come near the surface. Where its top would reach the bare terrain's ground (or a sea bed) less
- * than {@value #COVER} blocks over it, the whole layout goes down until it does not ({@link #bury}): flat land
- * near sea level, as Realistic Terrain Generation makes, otherwise showed its top floor in the grass. A layout too tall
- * to go under the ground there at all (a sea bed, or low land over a tall layout) does not start; generation,
+ * than {@value #COVER} blocks over it, or its {@code encapsulate} rock would rise over the ground or a sea bed, the
+ * whole layout goes down until it does not ({@link #bury}): flat land near sea level, as Realistic Terrain Generation
+ * makes, otherwise showed its top floor in the grass, and seas its rock as grassy islands (TT 1.1.6). 1.21's
+ * chambers, at y -40 to -20, never show from the surface. A layout too tall to go under the ground there at all (a sea
+ * bed, or low land over a tall layout) does not start; generation,
  * {@code /locate} and the explorer map all ask {@link #canStartAt}, so they agree.
  *
  * <p>Where a piece still meets open space (a sea bed in a world that keeps 1.21's heights, a cave or an aquifer),
@@ -234,37 +236,38 @@ public final class TrialChambersStructure extends ScatteredStructure {
 
     /**
      * @return how much further down (zero or less) a layout moved by {@code dy} must go for every piece to have
-     *         {@link #COVER} blocks of the bare terrain over it, never below a block over the world's bottom; then 1
-     *         if a piece still reaches the ground there, else 0. {0, 0} where the terrain cannot be predicted
+     *         {@link #COVER} blocks of the bare terrain over it and its whole {@link ChamberShell} under the ground
+     *         (the shell reaches about five blocks past every piece, sideways too: over a sea bed or a slope it built
+     *         a mound, and over a shallow sea an island), never below a block over the world's bottom; then 1 if a
+     *         piece still reaches the ground there or the shell rises over it, else 0. {0, 0} where the terrain cannot
+     *         be predicted
      */
     static int[] bury(World world, List<ChamberPiece> pieces, int dy) {
         TerrainHeights terrain = TerrainHeights.forWorld(world);
         if (terrain == null) {
             return new int[] {0, 0};
         }
-        int down = 0;
         int lowest = Integer.MAX_VALUE;
         for (ChamberPiece p : pieces) {
-            StructureBoundingBox b = p.getBoundingBox();
-            lowest = Math.min(lowest, b.minY + dy);
-            int top = b.maxY + dy;
-            // Every column of the piece.
-            for (int x = b.minX; ; x++) {
-                for (int z = b.minZ; ; z++) {
-                    int ground = terrain.floor(x, z) - 1;
-                    down = Math.max(down, top + COVER - ground);
-                    if (z == b.maxZ) {
-                        break;
-                    }
-                }
-                if (x == b.maxX) {
-                    break;
-                }
-            }
+            lowest = Math.min(lowest, p.getBoundingBox().minY + dy);
         }
-        int extra = -Math.max(0, Math.min(down, lowest - (WorldHeights.minY(world) + 1)));
-        // down - COVER is how far the highest piece top reaches above its ground; moved by extra, at or above is open.
-        return new int[] {extra, down - COVER + extra >= 0 ? 1 : 0};
+        // down: how far to go for COVER over every piece and the whole shell under the ground; open: how far a piece
+        // (at or above the ground) or the shell (above it) still reaches out of it.
+        final int[] need = {0, Integer.MIN_VALUE};
+        ChamberShell.columns(pieces, (x, z, bound) -> bound + dy + COVER <= terrain.floor(x, z) - 1, (x, z, pieceTop, shellTop) -> {
+            int ground = terrain.floor(x, z) - 1;
+            if (pieceTop != Integer.MIN_VALUE) {
+                need[0] = Math.max(need[0], pieceTop + dy + COVER - ground);
+                need[1] = Math.max(need[1], pieceTop + dy + 1 - ground);
+            }
+            if (shellTop != Integer.MIN_VALUE) {
+                // Shell rock at or under the ground replaces nothing; over it, it is a mound in the sea or on the land.
+                need[0] = Math.max(need[0], shellTop + dy - ground);
+                need[1] = Math.max(need[1], shellTop + dy - ground);
+            }
+        });
+        int extra = -Math.max(0, Math.min(need[0], lowest - (WorldHeights.minY(world) + 1)));
+        return new int[] {extra, need[1] + extra > 0 ? 1 : 0};
     }
 
     public static final class Start extends StructureStart {

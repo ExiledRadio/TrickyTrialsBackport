@@ -9,6 +9,8 @@ Needs Backport Core 1.6.0 or newer.
 *   **Fixed: trial spawners with Special Mobs spawned mobs without end.** Special Mobs swaps a spawned mob for a copy, so the spawner saw every spawn fail and tried again each tick: dozens of mobs at once and a trial that never ended. The spawner now follows the copy, and keeps 1.21's limits (3 at once and 6 in all for one player) and its reward.
 # 1.1.5
 *   **Fixed: with Better Animal Models, warm and cold pigs, cows and chickens showed as plain ones or not at all.** Better Animal Models replaces the pig, cow and chicken renderers after this mod, so its one texture took over every variant. Now temperate animals keep Better Animal Models' look and warm and cold ones use 1.21.5's models and textures (its models can't take 1.21.5's textures). The log says so once ("Backport check: Better Animal Models is installed").
+# 1.1.6
+*   Fixed: trial chambers under the sea made rectangular grassy islands, easy to spot on maps. In worlds that start at y 0, the rock that wraps a chamber where it meets water (1.21's encapsulate) reached past the sea bed and sometimes out of the sea. Chambers now sit deep enough that the rock stays under the sea bed and the ground, as in 1.21, where chambers never show from the surface; where a chamber can't go that deep, it isn't generated. Only new chunks change.
 Needs Backport Core 1.5.1 or newer.
 
 # 1.1.2

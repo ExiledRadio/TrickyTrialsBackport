@@ -69,6 +69,7 @@ public final class SelfTestRunner {
             new LookfeelSelfTest(),
             new ChambersSelfTest(),
             new ChamberShellSelfTest(),
+            new ChamberOceanSelfTest(),
             new JigsawDumpSelfTest(),
             new ExplorerMapSelfTest(),
             new TweaksSelfTest(),

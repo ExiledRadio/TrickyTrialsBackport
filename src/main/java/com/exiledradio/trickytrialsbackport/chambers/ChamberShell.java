@@ -131,7 +131,7 @@ public final class ChamberShell {
             }
             int bx = event.getX() << 4;
             int bz = event.getZ() << 4;
-            wrap(pieces, new StructureBoundingBox(bx, 0, bz, bx + 15, 255, bz + 15), 1, 255, false, new Blocks2() {
+            wrap(pieces, new StructureBoundingBox(bx, 0, bz, bx + 15, 255, bz + 15), 1, 255, false, true, new Blocks2() {
                 @Override
                 public IBlockState get(int x, int y, int z) {
                     return primer.getBlockState(x - bx, y, z - bz);
@@ -151,7 +151,7 @@ public final class ChamberShell {
      */
     static void wrap(World world, List<StructureComponent> components, StructureBoundingBox area) {
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
-        wrap(components, area, WorldHeights.minY(world) + 1, WorldHeights.maxYExclusive(world) - 1, WorldHeights.minY(world) < 0, new Blocks2() {
+        wrap(components, area, WorldHeights.minY(world) + 1, WorldHeights.maxYExclusive(world) - 1, WorldHeights.minY(world) < 0, false, new Blocks2() {
             @Override
             public IBlockState get(int x, int y, int z) {
                 return world.getBlockState(p.setPos(x, y, z));
@@ -203,7 +203,14 @@ public final class ChamberShell {
         return Blocks.STONE.getDefaultState();
     }
 
-    static void wrap(List<StructureComponent> components, StructureBoundingBox area, int minY, int maxY, boolean extended, Blocks2 blocks) {
+    /**
+     * @param underGround fill only open space under a column's highest solid block (caves, overhangs), never the sea
+     *        or the air over the ground: in a world that starts at y 0 the layout is buried so its shell is under the
+     *        ground ({@link TrialChambersStructure#bury}), and where the terrain differs from that prediction the
+     *        rock would otherwise stand in the sea as a grassy island, as 1.21's never does
+     */
+    static void wrap(List<StructureComponent> components, StructureBoundingBox area, int minY, int maxY, boolean extended, boolean underGround,
+            Blocks2 blocks) {
         List<int[]> rigids = new ArrayList<int[]>();
         List<int[]> junctions = new ArrayList<int[]>();
         collect(components, area, rigids, junctions);
@@ -225,6 +232,13 @@ public final class ChamberShell {
         IBlockState air = Blocks.AIR.getDefaultState();
         for (int x = area.minX; x <= area.maxX; x++) {
             for (int z = area.minZ; z <= area.maxZ; z++) {
+                int ground = Integer.MAX_VALUE;
+                if (underGround) {
+                    ground = maxY;
+                    while (ground > minY && open(blocks.get(x, ground, z))) {
+                        ground--;
+                    }
+                }
                 for (int y = lowY; y <= highY; y++) {
                     double shell = compute(rigids, junctions, x, y, z);
                     if (shell == 0.0D) {
@@ -236,7 +250,7 @@ public final class ChamberShell {
                     }
                     Material m = s.getMaterial();
                     boolean open = m == Material.AIR || m.isLiquid();
-                    if (open && shell - ROCK > 0.0D) {
+                    if (open && shell - ROCK > 0.0D && y < ground) {
                         blocks.set(x, y, z, rock(extended, y));
                     } else if (!open && ROCK + shell < 0.0D) {
                         blocks.set(x, y, z, air);
@@ -244,6 +258,94 @@ public final class ChamberShell {
                 }
             }
         }
+    }
+
+    /** Told, for each column a layout reaches, how high it reaches there. */
+    public interface ColumnTops {
+        /**
+         * @param pieceTop the highest block of a piece over the column, or {@link Integer#MIN_VALUE}
+         * @param shellTop the highest block the shell would make rock if open space reached it (a piece's own blocks
+         *        included), or {@link Integer#MIN_VALUE}
+         */
+        void column(int x, int z, int pieceTop, int shellTop);
+    }
+
+    /** Lets {@link #columns} skip a column whose reach cannot matter. */
+    public interface ColumnFilter {
+        /** @param bound the highest any piece or shell of the layout could reach over the column */
+        boolean skip(int x, int z, int bound);
+    }
+
+    /**
+     * Every column within the shell's reach of a layout, where it is now: the highest piece block and the highest
+     * block {@link #wrap} would make rock in open space (the sum over {@link #ROCK}).
+     */
+    public static void columns(List<? extends StructureComponent> components, ColumnFilter filter, ColumnTops out) {
+        List<int[]> rigids = new ArrayList<int[]>();
+        List<int[]> junctions = new ArrayList<int[]>();
+        List<int[]> boxes = new ArrayList<int[]>();
+        collect(components, null, rigids, junctions);
+        int minX = Integer.MAX_VALUE, minZ = Integer.MAX_VALUE, maxX = Integer.MIN_VALUE, maxZ = Integer.MIN_VALUE;
+        for (StructureComponent c : components) {
+            StructureBoundingBox b = c.getBoundingBox();
+            boxes.add(new int[] {b.minX, b.minY, b.minZ, b.maxX, b.maxY, b.maxZ});
+            minX = Math.min(minX, b.minX - 12);
+            minZ = Math.min(minZ, b.minZ - 12);
+            maxX = Math.max(maxX, b.maxX + 12);
+            maxZ = Math.max(maxZ, b.maxZ + 12);
+        }
+        if (boxes.isEmpty()) {
+            return;
+        }
+        List<int[]> rr = new ArrayList<int[]>();
+        List<int[]> jj = new ArrayList<int[]>();
+        for (int x = minX; x <= maxX; x++) {
+            for (int z = minZ; z <= maxZ; z++) {
+                rr.clear();
+                jj.clear();
+                int bound = Integer.MIN_VALUE, low = Integer.MAX_VALUE;
+                for (int[] r : rigids) {
+                    // bury() is 0 at 12 blocks or more out on x or z alone.
+                    if (x > r[0] - 12 && x < r[3] + 12 && z > r[2] - 12 && z < r[5] + 12) {
+                        rr.add(r);
+                        bound = Math.max(bound, r[4] + 11);
+                        low = Math.min(low, r[1] - 11);
+                    }
+                }
+                int cx = x >> 4 << 4, cz = z >> 4 << 4;
+                for (int[] j : junctions) {
+                    if (j[0] > cx - 12 && j[2] > cz - 12 && j[0] < cx + 15 + 12 && j[2] < cz + 15 + 12
+                            && Math.abs(x - j[0]) < 12 && Math.abs(z - j[2]) < 12) {
+                        jj.add(j);
+                        bound = Math.max(bound, j[1] + 11);
+                        low = Math.min(low, j[1] - 12);
+                    }
+                }
+                int pieceTop = Integer.MIN_VALUE;
+                for (int[] b : boxes) {
+                    if (x >= b[0] && x <= b[3] && z >= b[2] && z <= b[5]) {
+                        pieceTop = Math.max(pieceTop, b[4]);
+                    }
+                }
+                bound = Math.max(bound, pieceTop);
+                if (bound == Integer.MIN_VALUE || (filter != null && filter.skip(x, z, bound))) {
+                    continue;
+                }
+                int shellTop = pieceTop;
+                for (int y = bound; y > Math.max(low, pieceTop) - 1 && y > shellTop; y--) {
+                    if (compute(rr, jj, x, y, z) - ROCK > 0.0D) {
+                        shellTop = y;
+                        break;
+                    }
+                }
+                out.column(x, z, pieceTop, shellTop);
+            }
+        }
+    }
+
+    private static boolean open(IBlockState s) {
+        Material m = s.getMaterial();
+        return m == Material.AIR || m.isLiquid();
     }
 
     /** 1.21.11's {@code Beardifier.compute} at a block: every rigid piece ENCAPSULATE, then the junctions. */
