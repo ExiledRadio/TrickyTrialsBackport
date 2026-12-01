@@ -33,8 +33,11 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import org.lwjgl.input.Keyboard;
 import org.lwjgl.input.Mouse;
 
+import java.util.Collections;
+import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * The client side of bundles, all through Forge events (no patching).
@@ -45,6 +48,11 @@ import java.util.Map;
  *       its release; the click is played out here and sent to the server. In the creative screen it is
  *       played out here alone, on the player's own inventory slots only, and the inventory sends its
  *       changed slots as every creative click does.</li>
+ *   <li><b>Right-button drags</b>, with Mouse Tweaks only: a right press with a bundle on the cursor is
+ *       taken from Mouse Tweaks (which would put the bundle down in the first empty slot), and each stack
+ *       the mouse passes over while the button is held is packed, as a left click on it would pack it. The
+ *       first slot gets the ordinary right click if it is empty. Without Mouse Tweaks a right press is
+ *       untouched, as before.</li>
  *   <li><b>The wheel</b> over a bundle picks a stack (vanilla's {@code BundleMouseActions} and
  *       {@code ScrollWheelHandler}); moving off the bundle, shift-clicking it, a hotbar key over it, a plain
  *       click on it and closing the screen clear the pick.</li>
@@ -57,6 +65,9 @@ public final class BundleClient {
     /** Releases to swallow, per button, after a press played out as a bundle click. */
     private final boolean[] swallowRelease = new boolean[2];
     private double accumulatedScroll;
+    /** A right-button drag with a bundle on the cursor, taken from Mouse Tweaks: the slots already passed. */
+    private final Set<Slot> dragged = Collections.newSetFromMap(new IdentityHashMap<>());
+    private boolean dragging;
     private GuiContainer lastGui;
     private Slot lastSlot;
 
@@ -116,6 +127,9 @@ public final class BundleClient {
             return;
         }
         if (!Mouse.getEventButtonState()) {
+            if (button == 1) {
+                this.endDrag();
+            }
             if (this.swallowRelease[button]) {
                 this.swallowRelease[button] = false;
                 event.setCanceled(true);
@@ -133,19 +147,64 @@ public final class BundleClient {
             return;
         }
         boolean primary = button == 0;
-        BundleClicks.Outcome outcome = BundleClicks.decide(player.inventory.getItemStack(), slot.getStack(), primary);
-        if (outcome == BundleClicks.Outcome.UNSELECT) {
-            this.unselect(gui, slot);
-        } else if (outcome == BundleClicks.Outcome.BUNDLE) {
-            BundleClicks.click(slot, primary, player);
-            if (gui instanceof GuiContainerCreative) {
-                player.inventoryContainer.detectAndSendChanges();
-            } else {
-                NetworkHandler.channel.sendToServer(new BundleClickMessage(gui.inventorySlots.windowId, slot.slotNumber, primary));
+        ItemStack carried = player.inventory.getItemStack();
+        if (!primary && BundleContents.isBundle(carried) && MouseTweaksCompat.rmbDragOn(gui)) {
+            // Mouse Tweaks' right drag: the press is ours, and Mouse Tweaks never sees it.
+            this.endDrag();
+            this.dragging = true;
+            this.dragged.add(slot);
+            if (BundleClicks.decide(carried, slot.getStack(), false) == BundleClicks.Outcome.BUNDLE) {
+                this.play(gui, slot, false, player);
+            } else if (BundleClicks.dragPacks(carried, slot, player)) {
+                this.play(gui, slot, true, player);
             }
             this.swallowRelease[button] = true;
             event.setCanceled(true);
+            return;
         }
+        BundleClicks.Outcome outcome = BundleClicks.decide(carried, slot.getStack(), primary);
+        if (outcome == BundleClicks.Outcome.UNSELECT) {
+            this.unselect(gui, slot);
+        } else if (outcome == BundleClicks.Outcome.BUNDLE) {
+            this.play(gui, slot, primary, player);
+            this.swallowRelease[button] = true;
+            event.setCanceled(true);
+        }
+    }
+
+    /** Plays a bundle click out here and sends it to the server. */
+    private void play(GuiContainer gui, Slot slot, boolean primary, EntityPlayerSP player) {
+        BundleClicks.click(slot, primary, player);
+        if (gui instanceof GuiContainerCreative) {
+            player.inventoryContainer.detectAndSendChanges();
+        } else {
+            NetworkHandler.channel.sendToServer(new BundleClickMessage(gui.inventorySlots.windowId, slot.slotNumber, primary));
+        }
+    }
+
+    /** Each frame of a right-button drag: packs the stack under the mouse, once per slot. */
+    private void drag(GuiContainer gui, Slot slot) {
+        Minecraft mc = Minecraft.getMinecraft();
+        EntityPlayerSP player = mc.player;
+        if (!this.dragging) {
+            return;
+        }
+        if (player == null || mc.getConnection() == null || !Mouse.isButtonDown(1)
+                || !BundleContents.isBundle(player.inventory.getItemStack())) {
+            this.endDrag();
+            return;
+        }
+        if (slot == null || !takesBundleClicks(gui, slot) || !this.dragged.add(slot)) {
+            return;
+        }
+        if (BundleClicks.dragPacks(player.inventory.getItemStack(), slot, player)) {
+            this.play(gui, slot, true, player);
+        }
+    }
+
+    private void endDrag() {
+        this.dragging = false;
+        this.dragged.clear();
     }
 
     /** Every slot of a server-backed screen; in the creative screen, only the player's own inventory. */
@@ -248,6 +307,7 @@ public final class BundleClient {
         }
         GuiContainer gui = (GuiContainer) event.getGui();
         Slot now = gui.getSlotUnderMouse();
+        this.drag(gui, now);
         if (this.lastSlot != null && this.lastSlot != now && this.lastGui == gui) {
             this.unselect(gui, this.lastSlot);
         }
@@ -266,6 +326,7 @@ public final class BundleClient {
 
     @SubscribeEvent
     public void opened(GuiOpenEvent event) {
+        this.endDrag();
         if (this.lastGui != null && this.lastSlot != null && event.getGui() != this.lastGui) {
             this.unselect(this.lastGui, this.lastSlot);
         }

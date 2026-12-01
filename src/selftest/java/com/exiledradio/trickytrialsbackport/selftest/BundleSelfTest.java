@@ -238,6 +238,31 @@ final class BundleSelfTest implements SelfTest {
         c.eq(4, BundleContents.items(player.inventory.getItemStack()).get(0).getCount(), "takes the 4 planks");
         c.ok(inv.getSlot(1).getStack().isEmpty(), "and the log is used");
 
+        // A right-button drag with Mouse Tweaks: each slot passed over gets a left click, sent the same way.
+        // Cobblestone, pearls and a sword: the bundle fills to one stack's worth and leaves the rest.
+        player.inventory.clear();
+        player.inventory.setItemStack(new ItemStack(bundleItem()));
+        inv.getSlot(9).putStack(new ItemStack(Blocks.COBBLESTONE, 32));
+        inv.getSlot(10).putStack(ItemStack.EMPTY);
+        inv.getSlot(11).putStack(new ItemStack(Items.ENDER_PEARL, 16));
+        inv.getSlot(12).putStack(new ItemStack(Blocks.DIRT, 64));
+        c.ok(BundleClicks.dragPacks(player.inventory.getItemStack(), inv.getSlot(9), player), "a drag packs a stack");
+        c.ok(!BundleClicks.dragPacks(player.inventory.getItemStack(), inv.getSlot(10), player), "a drag passes over an empty slot");
+        c.ok(!BundleClicks.dragPacks(new ItemStack(Blocks.DIRT), inv.getSlot(9), player), "only a bundle drags");
+        for (int i = 9; i <= 12; i++) {
+            if (BundleClicks.dragPacks(player.inventory.getItemStack(), inv.getSlot(i), player)) {
+                c.ok(BundleClickMessage.apply(player, inv.windowId, i, true), "drag over slot " + i);
+            }
+        }
+        c.ok(inv.getSlot(9).getStack().isEmpty(), "the 32 cobblestone went in");
+        c.eq(8, inv.getSlot(11).getStack().getCount(), "8 of 16 pearls went in (half a stack left)");
+        c.eq(64, inv.getSlot(12).getStack().getCount(), "a full bundle takes no dirt");
+        c.eq(Fraction.ONE, BundleContents.weight(player.inventory.getItemStack()), "the bundle is full");
+        inv.getSlot(0).putStack(new ItemStack(Blocks.PLANKS, 4));
+        player.inventory.setItemStack(new ItemStack(bundleItem()));
+        c.ok(!BundleClicks.dragPacks(player.inventory.getItemStack(), inv.getSlot(0), player), "a drag passes over the crafting result");
+        inv.getSlot(0).putStack(ItemStack.EMPTY);
+
         // A wrong window id does nothing.
         c.ok(!BundleClickMessage.apply(player, 99, 9, true), "a click for another window is ignored");
         player.inventory.clear();

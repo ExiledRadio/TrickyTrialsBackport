@@ -1,3 +1,9 @@
+# 1.1.3
+
+*   **Bundles with Mouse Tweaks**: hold right-click with a bundle on the cursor and drag across slots to pack each stack you pass over, up to the bundle's capacity. Empty slots and crafting or furnace results are skipped. Before, Mouse Tweaks put the bundle down in the first empty slot. Without Mouse Tweaks, nothing changes.
+
+Needs Backport Core 1.5.1 or newer.
+
 # 1.1.2
 
 *   **Biome weights**: `biomes.weights` sets how often the pale garden generates (`pale_garden=1` is the default, 2 doubles it, 0 turns it off). Only newly generated chunks change. Caves & Cliffs' 1.18 worlds place it by 1.21.4's climate instead.
