@@ -151,6 +151,11 @@ final class ClientScenes {
             farmAnimals();
             return;
         }
+        // -Pscenes=mobs: the family's other animals and the vanilla ones Better Animal Models replaces, one photo each.
+        if ("mobs".equals(System.getProperty("trickytrialsbackport.scenes"))) {
+            otherMobs();
+            return;
+        }
         copperTorch();
         fallingLeaves();
         spear();
@@ -363,6 +368,52 @@ final class ClientScenes {
                     ok(r != null, kinds[kind] + " " + order[i].name + ": has a renderer");
                 }
                 shot("animals_" + kinds[kind] + ".png");
+                return 5;
+            });
+        }
+    }
+
+    /**
+     * The family's fox, cat, dolphin and bee (when their mods are installed) and vanilla's ocelot and squid, each alone
+     * in a photo with its renderer logged, to check they draw beside a model replacer.
+     */
+    private void otherMobs() {
+        final String[] names = {"villagerbackport:fox", "villagerbackport:cat", "minecraft:ocelot", "updateaquaticbackport:dolphin",
+            "buzzybeesbackport:bee", "minecraft:squid"};
+        for (int n = 0; n < names.length; n++) {
+            final String name = names[n];
+            final int slot = n;
+            final int[] id = new int[1];
+            this.steps.add(() -> {
+                BlockPos origin = this.base.add(60 + slot * 12, 0, 0);
+                id[0] = onServer(() -> {
+                    WorldServer w = serverWorld();
+                    Entity e = net.minecraft.entity.EntityList.createEntityByIDFromName(new ResourceLocation(name), w);
+                    if (!(e instanceof EntityLiving)) {
+                        return -1;
+                    }
+                    e.setLocationAndAngles(origin.getX() + 0.5D, origin.getY() + 0.2D, origin.getZ() + 3.5D, 90.0F, 0.0F);
+                    ((EntityLiving) e).rotationYawHead = 90.0F;
+                    ((EntityLiving) e).renderYawOffset = 90.0F;
+                    ((EntityLiving) e).setNoAI(true);
+                    e.setNoGravity(true);
+                    w.spawnEntity(e);
+                    return e.getEntityId();
+                });
+                look(origin, 0.0F, 15.0F);
+                return 60;
+            });
+            this.steps.add(() -> {
+                if (id[0] < 0) {
+                    TrickyTrialsBackport.LOGGER.info("CLIENT SELFTEST mob {} not installed", name);
+                    return 1;
+                }
+                Entity e = this.mc.world.getEntityByID(id[0]);
+                Render<Entity> r = e == null ? null : this.mc.getRenderManager().getEntityRenderObject(e);
+                TrickyTrialsBackport.LOGGER.info("CLIENT SELFTEST mob {} renderer {} model {}", name,
+                        r == null ? null : r.getClass().getName(), e == null ? null : model(e));
+                ok(e != null && r != null, name + ": on the client with a renderer");
+                shot("mob_" + name.replace(':', '_') + ".png");
                 return 5;
             });
         }
