@@ -84,3 +84,56 @@ and scaled down; the rest are the showcase screenshots of 2026-11-21. Featured i
 24 paintings, 25 settings. 12 is a later close-up of the creaking at its heart tree.
 
 Not shot yet: the spear close-up (`tr10_spears`) and the locator bar.
+
+## Revamp, 2026-12-01 (REVAMP_PLAN R2, R3, R5)
+
+Brighter, closer chamber shots, a hero shot of the trial spawner fight, the test rooms replaced by rooms in use, and
+five GIFs. The drafts were approved on 2026-12-01 and the finals are shot.
+
+* **Where the scenes are built:** a copy of `TrickyTrialsShowcase` at `G:\VBPTest\showcase-ttcore` (Forge 2860, ports
+  25730/25731, the 1.5.1 jar set from `showcase119\mods` plus ShowcaseHelper). Start it with
+  `bash G:\VBPTest\showcase-ttcore\tools\start_server.sh`. New scene scripts in `tools\scenes`: `rv_chamber.py` (hidden
+  lights in the hall, vault room and brewery; the hero; the breeze portrait), `rv_outdoor.py` (bogged and creaking
+  close-ups), `rv_rooms.py` (the cabin in place of the paintings gallery, the workshop). Run `rv_chamber.py` after
+  `tr1`, `tr3` and `tr12`. The world spawn is in the chamber (`-462 22 -228`) and view distance is 7, because
+  generating new chunks near the old spawn crashes C&C 1.2.1 ("kelp plant lost its top").
+* **Finals:** shot with the Backport Showcase shader setup (OptiFine HD U G5, Complementary Reimagined r5.7.1 at its
+  defaults), 1920x1080, FOV 70, from a client joined to the build server (Backport Showcase itself carries mods the
+  server doesn't). Stills: `tools\finals.py`; GIFs: `tools\gifs.py <name>` then `tools\gifmake.py`. Files are in
+  `E:\MincraftModding\Releases\screenshot-scenes\ttcore-review\finals`.
+* **Brightness** is `lumcheck.py`'s mean of the final (the gate is 60). Shaders darken interiors more than the drafts
+  showed, so the cabin, breeze doorway and pale garden got extra hidden light blocks (saved in that world).
+* **Fixed in the scene scripts:** blocks that moved to Backport Core (`backportcore:stripped_*_log`,
+  `backportcore:campfire`) were still named `villagerbackport:`, so the barn posts were missing. The barn's two north
+  chests were two singles: Update Aquatic pairs chests from `ForgeData.UpdateAquaticChestPair` (5 = east, 4 = west),
+  which `setblock` leaves single; `tr4_golem.py` now sets it.
+
+### Stills
+
+| File | Replaces | `/tp` (x y z yaw pitch) | Time | In frame | Brightness |
+| --- | --- | --- | --- | --- | --- |
+| `tt-hero-spawner-fight` | `02-tr-trial-spawner` (featured image) | `/tp @p -461.5 21 -233 180 6` | 6000 | An ominous trial spawner in the hall, two breezes rising, an ominous vault and a vault on chiseled steps behind | 91 |
+| `tt-chamber-hall` | `01` chamber hall | `/tp @p -471.5 29 -229.5 -140 26` | 6000 | The hall from the gallery ledge, every corner lit | 74 |
+| `tt-breeze` | `05` breeze | `/tp @p -456.5 21 -238.5 -90 2` | 6000 | A breeze at the blown-open copper doors, 5 blocks off | 66 |
+| `tt-vault` | `04` vault, keys and mace | `/tp @p -440.5 21.5 -245.6 180 4` (survival, trial key in hand) | 6000 | The vault awake in its grate recess, a key held out to it | 61 |
+| `tt-effects` | `23` effects | `/tp @p -466.5 21 -215.5 90 8` | 6000 | The brewery cell close: Infested zombie, Wind Charged husk, Weaving skeleton in cobwebs, Oozing slime | 61 |
+| `tt-bogged` | `06` bogged | `/tp @p -497.9 62.7 -318.2 118 4` | 2000, clear | Three bogged in the swamp pools, 4 blocks off (feet in water, or the sun burns them), the sheared one with its mushrooms | 115 |
+| `tt-creaking` | `12` pale garden and creaking | `/tp @p -284.5 103 224.5 166 -4` | 12600, clear (dusk) | The creaking at its heart tree, a second behind a trunk | 73 |
+| `tt-cabin-paintings` | `24` paintings (the gallery) | `/tp @p -400.6 64 -238.4 132 8` | 6000 | A spruce cabin: fireplace with a lit campfire, red bed, rugs, a copper lantern; humble, baroque, sunflowers and meditative hung on the walls | 86 |
+| `tt-workshop` | `21` the item overview | `/tp @p -383.5 64.2 -255.5 130 8` | 6000 | A trial explorer's workshop: shelves of keys, sherds, templates and copper, a crafter, bulbs, pots, a jukebox with Creator, copper armor with a mace, a golem statue | 76 |
+| `tt-bundle-tooltip` | `22` bundles (the barrel labels) | survival inventory at GUI scale 4, hovering the orange bundle | 1500 | A bundle's contents in its tooltip, bundles of four colors in the inventory | 62 |
+
+### GIFs
+
+Full first frame, then opaque changed-region frames, one palette, no transparency, under 4 MB. Full 960 px frames
+cost about 15 MB for five seconds, and the shader's grain changes every pixel every frame, so `gifmake.py --still 45`
+holds pixels that moved less than that still. Sizes: breeze fight 691 px 3.1 MB, spawner 672 px 3.3 MB, vault 960 px
+3.7 MB, crafter 960 px 1.5 MB, copper golem 768 px 3.6 MB.
+
+| File | Section | Recipe (`gifs.py`) | What happens |
+| --- | --- | --- | --- |
+| `tt-breeze-fight.gif` | The breeze and the bogged | `breeze5` | A second player (Wanderer) fights a breeze with a mace inside an invisible barrier ring round the spawner; the breeze dodges and fires wind charges back. The camera stays outside the ring at FOV 60 |
+| `tt-trial-spawner.gif` | Trial chambers | `spawner` | A trial spawner wakes, two zombies appear in its flames (held with Slowness so they stay in frame), they are cut down and it pays out |
+| `tt-vault.gif` | Trial chambers | `vault` | A trial key goes into a vault, which ejects its loot |
+| `tt-crafter.gif` | Items and blocks (crafter) | `crafter` | Three redstone pulses: the crafter (facing up) turns a breeze rod into wind charges and pops them out of its top |
+| `tt-copper-golem.gif` | The copper golem | `golem` | The golem takes wheat from a copper chest and carries it to the double chest |
