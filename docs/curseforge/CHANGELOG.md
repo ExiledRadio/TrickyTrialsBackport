@@ -1,3 +1,9 @@
+# 1.1.3
+
+*   **Item My Hold - Reforged**: with it installed, a spear is held in your hand and sways like every other item. Charging and jabbing still use 1.21.11's spear animations.
+
+Needs Backport Core 1.5.1 or newer.
+
 # 1.1.2
 
 *   **Biome weights**: `biomes.weights` sets how often the pale garden generates (`pale_garden=1` is the default, 2 doubles it, 0 turns it off). Only newly generated chunks change. Caves & Cliffs' 1.18 worlds place it by 1.21.4's climate instead.
