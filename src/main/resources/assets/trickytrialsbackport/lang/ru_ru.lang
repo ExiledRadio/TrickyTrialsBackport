@@ -1020,3 +1020,7 @@ subtitles.trickytrialsbackport.item.armor.equip_nautilus=Броня наутил
 subtitles.trickytrialsbackport.item.armor.unequip_nautilus=Броня наутилуса снята
 subtitles.trickytrialsbackport.item.nautilus_saddle_equip=Наутилус осёдлан
 subtitles.trickytrialsbackport.item.nautilus_saddle_underwater_equip=Наутилус осёдлан
+config.trickytrialsbackport.biomes=Биомы
+config.trickytrialsbackport.biomes.tooltip=Как часто генерируются биомы этого мода.
+config.trickytrialsbackport.biomes.weights=Веса
+config.trickytrialsbackport.biomes.weights.tooltip=Как часто генерируется каждый биом, в виде 'biome=number': 1 — по умолчанию, 2 — вдвое чаще, 0.5 — вдвое реже, 0 — отключить. Меняются только чанки, сгенерированные с этого момента; уже сгенерированные чанки сохраняют свои биомы. В мирах 1.18 из Caves & Cliffs он вместо этого размещается по климату 1.21.4.

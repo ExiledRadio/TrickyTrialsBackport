@@ -144,6 +144,8 @@ config.trickytrialsbackport.softBlocks.tooltip=26.3's wool and concrete stairs a
 config.trickytrialsbackport.softBlocks.enabled.tooltip=The wool and concrete shapes, cushions and straw beds. Off, nothing is registered.
 config.trickytrialsbackport.camps.tooltip=26.3's abandoned camps and explorer maps.
 config.trickytrialsbackport.camps.enabled.tooltip=Abandoned camps generate in newly generated chunks.
+config.trickytrialsbackport.biomes.tooltip=How often this mod's biomes generate.
+config.trickytrialsbackport.biomes.weights.tooltip=How often each biome generates, as 'biome=number': 1 is the default, 2 doubles it, 0.5 halves it, 0 turns it off. Only chunks generated from now on change; chunks already generated keep their biomes. Caves & Cliffs' 1.18 worlds place it by 1.21.4's climate instead.
 # --- end config tooltips ---
 
 # --- tuff ---
@@ -1019,3 +1021,5 @@ subtitles.trickytrialsbackport.item.armor.equip_nautilus=Nautilus Armor equips
 subtitles.trickytrialsbackport.item.armor.unequip_nautilus=Nautilus Armor unequips
 subtitles.trickytrialsbackport.item.nautilus_saddle_equip=Saddle equips
 subtitles.trickytrialsbackport.item.nautilus_saddle_underwater_equip=Saddle equips
+config.trickytrialsbackport.biomes=Biomes
+config.trickytrialsbackport.biomes.weights=Weights

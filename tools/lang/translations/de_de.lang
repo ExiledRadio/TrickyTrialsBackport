@@ -282,3 +282,7 @@ config.trickytrialsbackport.mace.littlemaid.tooltip=Kompatibilität mit LittleMa
 config.trickytrialsbackport.mace.littlemaid.enabled.tooltip=Fechter-Dienstmädchen nehmen den Streitkolben wie ein Schwert.
 config.trickytrialsbackport.mace.littlemaid.smashChance.tooltip=Dienstmädchen springen nicht, daher wird ein Streitkolbenschlag eines Dienstmädchens so oft in Prozent zum Schmetterangriff. Ein Dienstmädchen, das wirklich mehr als 1,5 Blöcke fällt, schmettert immer, wie ein Spieler.
 config.trickytrialsbackport.mace.littlemaid.smashHeight.tooltip=Der Fall in Blöcken, aus dem ein zufälliger Schmetterangriff eines Dienstmädchens trifft. 3 gibt 12 Schaden mehr, 8 gibt 22. Dichte gibt wie bei einem Spieler 0,5 pro Block und Stufe dazu.
+config.trickytrialsbackport.biomes=Biome
+config.trickytrialsbackport.biomes.tooltip=Wie oft die Biome dieses Mods generiert werden.
+config.trickytrialsbackport.biomes.weights=Gewichtung
+config.trickytrialsbackport.biomes.weights.tooltip=Wie oft jedes Biom generiert wird, als 'biome=number': 1 ist der Standard, 2 verdoppelt es, 0.5 halbiert es, 0 schaltet es ab. Nur ab jetzt generierte Chunks ändern sich; bereits generierte Chunks behalten ihre Biome. Die 1.18-Welten von Caves & Cliffs platzieren es stattdessen nach dem Klima von 1.21.4.

@@ -1,5 +1,7 @@
 package com.exiledradio.trickytrialsbackport.palegarden;
 
+import com.exiledradio.trickytrialsbackport.BiomeWeights;
+
 import net.minecraft.init.Biomes;
 import net.minecraft.world.biome.Biome;
 import net.minecraft.world.gen.layer.GenLayer;
@@ -24,6 +26,9 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
  * roofed forest under one of them is a pale garden. Roughly one patch in three is pale, so a large roofed
  * forest usually holds a pale garden and small ones often do not; nothing else changes. The terrain is
  * the roofed forest's, so the boundary needs no blending. Chunks already generated keep their biome.
+ *
+ * <p>{@code biomes.weights}' {@code pale_garden} scales the one in {@link #CHANCE} ({@link BiomeWeights#hit}): at 1 the
+ * mask draws exactly what it always did; 0 leaves the pale garden out.
  *
  * <h2>How</h2>
  * Forge's {@link WorldTypeEvent.InitBiomeGens} hands over the two final layers (the 1:4 biome map that
@@ -51,7 +56,7 @@ public final class PaleGardenLayer {
     public static void onInitBiomeGens(WorldTypeEvent.InitBiomeGens event) {
         BiomePaleGarden pale = PaleGardenContent.biome;
         GenLayer[] layers = event.getNewBiomeGens();
-        if (pale == null || layers == null || layers.length < 2) {
+        if (pale == null || layers == null || layers.length < 2 || BiomeWeights.get(BiomeWeights.PALE_GARDEN) <= 0.0D) {
             return;
         }
         long seed = event.getSeed();
@@ -73,8 +78,20 @@ public final class PaleGardenLayer {
 
     /** 1 in {@link #CHANCE} cells pale (1), the rest not (0). */
     static final class Cells extends GenLayer {
+        private final double weight;
+
         Cells(long seed) {
             super(seed);
+            this.weight = BiomeWeights.get(BiomeWeights.PALE_GARDEN);
+        }
+
+        /** One cell's roll, after {@code initChunkSeed}: at weight 1 the one draw it always made. */
+        private boolean roll() {
+            boolean rolled = nextInt(CHANCE) == 0;
+            if (this.weight == 1.0D) {
+                return rolled;
+            }
+            return BiomeWeights.hit(rolled, CHANCE, this.weight, nextInt(1 << 24) / (double) (1 << 24));
         }
 
         @Override
@@ -83,7 +100,7 @@ public final class PaleGardenLayer {
             for (int dz = 0; dz < depth; dz++) {
                 for (int dx = 0; dx < width; dx++) {
                     initChunkSeed(x + dx, z + dz);
-                    out[dx + dz * width] = nextInt(CHANCE) == 0 ? 1 : 0;
+                    out[dx + dz * width] = roll() ? 1 : 0;
                 }
             }
             return out;

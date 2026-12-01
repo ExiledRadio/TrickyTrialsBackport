@@ -282,3 +282,7 @@ config.trickytrialsbackport.mace.littlemaid=LittleMaidMob
 config.trickytrialsbackport.mace.littlemaid.enabled=Enabled
 config.trickytrialsbackport.mace.littlemaid.smashChance=Smash chance
 config.trickytrialsbackport.mace.littlemaid.smashHeight=Smash height
+config.trickytrialsbackport.biomes.tooltip=How often this mod's biomes generate.
+config.trickytrialsbackport.biomes.weights.tooltip=How often each biome generates, as 'biome=number': 1 is the default, 2 doubles it, 0.5 halves it, 0 turns it off. Only chunks generated from now on change; chunks already generated keep their biomes. Caves & Cliffs' 1.18 worlds place it by 1.21.4's climate instead.
+config.trickytrialsbackport.biomes=Biomes
+config.trickytrialsbackport.biomes.weights=Weights
