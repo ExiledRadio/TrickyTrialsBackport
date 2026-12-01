@@ -35,6 +35,7 @@ import net.minecraftforge.client.event.MouseEvent;
 import net.minecraftforge.client.event.RenderSpecificHandEvent;
 import net.minecraftforge.client.model.ModelLoader;
 import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.fml.common.Loader;
 import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.gameevent.TickEvent;
@@ -66,6 +67,11 @@ public final class SpearClient {
     private static long jabStart = Long.MIN_VALUE / 2;
     private static int jabTicks = 1;
     private static long hitFeedback = Long.MIN_VALUE / 2;
+    /**
+     * Item My Hold - Reforged (client only) draws every held item in a visible hand with its own sway. With it
+     * installed an idle spear is left to it, so a spear is held like every other item; charges and jabs stay ours.
+     */
+    private static final boolean ITEM_MY_HOLD = Loader.isModLoaded("itemmyholdreforged");
     /** When each wielder last landed a charge hit (packet 111), for the jolt of its spear in third person. */
     private static final Map<Entity, Long> FEEDBACK = new WeakHashMap<Entity, Long>();
 
@@ -189,27 +195,30 @@ public final class SpearClient {
         if (player == null) {
             return;
         }
-        event.setCanceled(true);
         SpearTier tier = ((ItemSpear) stack.getItem()).getTier();
         EnumHand hand = event.getHand();
+        float partial = event.getPartialTicks();
+        long now = player.world.getTotalWorldTime();
+        boolean charging = player.isHandActive() && player.getActiveHand() == hand;
+        float jab = (now - jabStart + partial) / jabTicks;
+        boolean jabbing = hand == EnumHand.MAIN_HAND && jab >= 0.0F && jab < 1.0F;
+        if (ITEM_MY_HOLD && !charging && !jabbing) {
+            return;
+        }
+        event.setCanceled(true);
         EnumHandSide side = hand == EnumHand.MAIN_HAND ? player.getPrimaryHand() : player.getPrimaryHand().opposite();
         boolean right = side == EnumHandSide.RIGHT;
         int i = right ? 1 : -1;
-        float partial = event.getPartialTicks();
-        long now = player.world.getTotalWorldTime();
 
         GlStateManager.pushMatrix();
-        if (player.isHandActive() && player.getActiveHand() == hand) {
+        if (charging) {
             GlStateManager.translate(i * 0.56F, -0.52F, -0.72F);
             float used = stack.getMaxItemUseDuration() - (player.getItemInUseCount() - partial + 1.0F);
             SpearPoses.firstPersonUse(now - hitFeedback + partial, used, i, tier);
         } else {
             GlStateManager.translate(i * 0.56F, -0.52F + event.getEquipProgress() * -0.6F, -0.72F);
-            if (hand == EnumHand.MAIN_HAND) {
-                float p = (now - jabStart + partial) / jabTicks;
-                if (p >= 0.0F && p < 1.0F) {
-                    SpearPoses.firstPersonAttack(p, i);
-                }
+            if (jabbing) {
+                SpearPoses.firstPersonAttack(jab, i);
             }
         }
         mc.getItemRenderer().renderItemSide(player, stack,
