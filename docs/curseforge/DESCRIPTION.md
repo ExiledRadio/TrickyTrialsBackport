@@ -28,9 +28,9 @@ Modpacks can set trial spawner mobs, their gear, vault loot and keys per chamber
 
 ![A trial key held out to a vault](https://media.forgecdn.net/attachments/2315/474/tt-vault-jpg.jpg)
 
-![A trial spawner wave ending and paying out](https://raw.githubusercontent.com/ExiledRadio/BackportCore/media/gifs/tricky-trials/tt-trial-spawner.gif)
+![A trial spawner wave ending and paying out](https://media.forgecdn.net/attachments/description/1790743/description_0633a761-b988-4ad3-bc8d-2e5fd4434377.gif)
 
-![A trial key going into a vault, which ejects its loot](https://raw.githubusercontent.com/ExiledRadio/BackportCore/media/gifs/tricky-trials/tt-vault.gif)
+![A trial key going into a vault, which ejects its loot](https://media.forgecdn.net/attachments/description/1790743/description_8f141b66-296d-40a8-be00-738f6a7f83a2.gif)
 
 ## The breeze and the bogged
 
@@ -38,7 +38,7 @@ The breeze guards the chambers. It jumps around you, shoots wind charges and bat
 
 ![A breeze at blown-open copper doors](https://media.forgecdn.net/attachments/2315/473/tt-breeze-jpg.jpg)
 
-![A breeze dodging a mace and firing wind charges](https://raw.githubusercontent.com/ExiledRadio/BackportCore/media/gifs/tricky-trials/tt-breeze-fight.gif)
+![A breeze dodging a mace and firing wind charges](https://media.forgecdn.net/attachments/description/1790743/description_9531bb12-1dd1-4e2f-b73d-6ea944470d5a.gif)
 
 The bogged is a mossy skeleton of the swamps and chambers. It shoots poison arrows, and shears take its mushrooms.
 
@@ -54,7 +54,7 @@ The crafter crafts one item per redstone pulse and spits it out the front. Click
 
 ![A crafter in a trial chamber, between candles on copper grates](https://media.forgecdn.net/attachments/2250/456/07-tr-crafter-jpg.jpg)
 
-![A crafter turning a breeze rod into wind charges](https://media.forgecdn.net/attachments/2315/481/tt-crafter-gif.gif)
+![A crafter turning a breeze rod into wind charges](https://media.forgecdn.net/attachments/description/1790743/description_3835afcd-a65c-412f-8860-0ad6debd92bb.gif)
 
 ## Copper and tuff
 
@@ -73,7 +73,7 @@ Put a carved pumpkin on a block of copper to build one. It carries items from co
 
 ![A copper golem carrying wheat between copper chests and barrels](https://media.forgecdn.net/attachments/2250/459/10-tr-copper-golem-jpg.jpg)
 
-![A copper golem carrying wheat to a chest](https://raw.githubusercontent.com/ExiledRadio/BackportCore/media/gifs/tricky-trials/tt-copper-golem.gif)
+![A copper golem carrying wheat to a chest](https://media.forgecdn.net/attachments/description/1790743/description_f9185d70-9d41-4c88-89e5-3668f98d8737.gif)
 
 Copper also makes tools, armor, horse armor, torches, lanterns, bars and chains.
 
