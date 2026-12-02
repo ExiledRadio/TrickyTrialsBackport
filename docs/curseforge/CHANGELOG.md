@@ -13,6 +13,7 @@
 *   Fixed: zombie horses spawned as babies one time in five, and spawn-egg zombie horses came with a zombie rider. As in 1.21.11, zombie horses now never spawn as babies, and only natural spawns get a rider (always, holding an iron spear; the rider is a baby zombie 5% of the time). Zombie horses also spawn in snowy plains now, as in 1.21.11.
 *   The coremod's shared helpers now come from Backport Core 1.6.0 (`AsmUtil`) instead of a copy in this mod. No change in game.
 *   For mod authors: the pale oak wood set, the pale oak boats and the biome weights now use Backport Core's shared code instead of copies of it. Nothing changes in game.
+*   The copper golem's and the creaking's animations now use Backport Core's shared animation code. Nothing changes in game.
 
 Needs Backport Core 1.6.0 or newer.
 

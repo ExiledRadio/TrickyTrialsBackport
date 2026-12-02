@@ -1,9 +1,10 @@
 package com.exiledradio.trickytrialsbackport.coppergolem.client;
 
-import com.exiledradio.trickytrialsbackport.coppergolem.client.anim.AnimationChannel;
-import com.exiledradio.trickytrialsbackport.coppergolem.client.anim.AnimationDefinition;
-import com.exiledradio.trickytrialsbackport.coppergolem.client.anim.Keyframe;
-import com.exiledradio.trickytrialsbackport.coppergolem.client.anim.KeyframeAnimations;
+import com.exiledradio.backportcore.client.anim.AnimationChannel;
+import com.exiledradio.backportcore.client.anim.AnimationDefinition;
+import com.exiledradio.backportcore.client.anim.Keyframe;
+import com.exiledradio.backportcore.client.anim.KeyframeAnimations;
+
 
 /**
  * 1.21.11's {@code CopperGolemAnimation}, keyframe for keyframe (written by {@code tools/coppergolem/animations.py}):

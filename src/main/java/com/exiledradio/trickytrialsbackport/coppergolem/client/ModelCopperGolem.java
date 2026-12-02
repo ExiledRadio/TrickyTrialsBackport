@@ -1,10 +1,10 @@
 package com.exiledradio.trickytrialsbackport.coppergolem.client;
 
+import com.exiledradio.backportcore.client.anim.AnimatedPart;
+import com.exiledradio.backportcore.client.anim.AnimationDefinition;
+import com.exiledradio.backportcore.client.anim.KeyframeAnimations;
+import com.exiledradio.backportcore.client.anim.Vec3f;
 import com.exiledradio.trickytrialsbackport.coppergolem.EntityCopperGolem;
-import com.exiledradio.trickytrialsbackport.coppergolem.client.anim.AnimatedPart;
-import com.exiledradio.trickytrialsbackport.coppergolem.client.anim.AnimationDefinition;
-import com.exiledradio.trickytrialsbackport.coppergolem.client.anim.KeyframeAnimations;
-import com.exiledradio.trickytrialsbackport.coppergolem.client.anim.Vec3f;
 
 import net.minecraft.client.model.ModelBase;
 import net.minecraft.client.renderer.GlStateManager;

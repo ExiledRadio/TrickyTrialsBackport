@@ -1,8 +1,8 @@
 package com.exiledradio.trickytrialsbackport.creaking.client;
 
+import com.exiledradio.backportcore.client.anim.AnimatedPart;
+import com.exiledradio.backportcore.client.anim.PlainPose;
 import com.exiledradio.trickytrialsbackport.creaking.EntityCreaking;
-import com.exiledradio.trickytrialsbackport.creaking.client.anim.AnimatedPart;
-import com.exiledradio.trickytrialsbackport.creaking.client.anim.PartPose;
 
 import net.minecraft.client.model.ModelBase;
 import net.minecraft.entity.Entity;
@@ -72,7 +72,7 @@ public final class ModelCreaking extends ModelBase {
 
     /** A part at the poser's pivot for that name. */
     private AnimatedPart part(String name) {
-        PartPose pose = this.poser.part(name);
+        PlainPose pose = this.poser.part(name);
         AnimatedPart p = new AnimatedPart(this, 0, 0).pose(pose.initX, pose.initY, pose.initZ);
         this.parts.put(name, p);
         return p;
@@ -90,7 +90,7 @@ public final class ModelCreaking extends ModelBase {
                     Integer.MIN_VALUE, Integer.MIN_VALUE, Integer.MIN_VALUE);
         }
         for (Map.Entry<String, AnimatedPart> e : this.parts.entrySet()) {
-            PartPose from = this.poser.part(e.getKey());
+            PlainPose from = this.poser.part(e.getKey());
             AnimatedPart to = e.getValue();
             to.rotationPointX = from.x;
             to.rotationPointY = from.y;
