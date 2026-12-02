@@ -28,11 +28,17 @@ Modpacks can set trial spawner mobs, their gear, vault loot and keys per chamber
 
 ![A trial key held out to a vault](https://media.forgecdn.net/attachments/2315/474/tt-vault-jpg.jpg)
 
+![A trial spawner wave ending and paying out](https://raw.githubusercontent.com/ExiledRadio/BackportCore/media/gifs/tricky-trials/tt-trial-spawner.gif)
+
+![A trial key going into a vault, which ejects its loot](https://raw.githubusercontent.com/ExiledRadio/BackportCore/media/gifs/tricky-trials/tt-vault.gif)
+
 ## The breeze and the bogged
 
 The breeze guards the chambers. It jumps around you, shoots wind charges and bats your arrows back. It drops breeze rods, which make wind charges you can throw yourself: they knock things back, open doors and trapdoors, flip levers and launch you into the air.
 
 ![A breeze at blown-open copper doors](https://media.forgecdn.net/attachments/2315/473/tt-breeze-jpg.jpg)
+
+![A breeze dodging a mace and firing wind charges](https://raw.githubusercontent.com/ExiledRadio/BackportCore/media/gifs/tricky-trials/tt-breeze-fight.gif)
 
 The bogged is a mossy skeleton of the swamps and chambers. It shoots poison arrows, and shears take its mushrooms.
 
@@ -66,6 +72,8 @@ The crafter crafts one item per redstone pulse and spits it out the front. Click
 Put a carved pumpkin on a block of copper to build one. It carries items from copper chests to the chests around it. Left to oxidize all the way, it freezes into a statue.
 
 ![A copper golem carrying wheat between copper chests and barrels](https://media.forgecdn.net/attachments/2250/459/10-tr-copper-golem-jpg.jpg)
+
+![A copper golem carrying wheat to a chest](https://raw.githubusercontent.com/ExiledRadio/BackportCore/media/gifs/tricky-trials/tt-copper-golem.gif)
 
 Copper also makes tools, armor, horse armor, torches, lanterns, bars and chains.
 
