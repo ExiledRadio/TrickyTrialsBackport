@@ -48,6 +48,8 @@ The bogged is a mossy skeleton of the swamps and chambers. It shoots poison arro
 
 A heavy core and a breeze rod make the mace. Hit something after a fall and the damage grows with the drop, your fall is canceled and nearby mobs are knocked away. Three enchantments of its own: Density, Breach and Wind Burst.
 
+![A player falls from 150 blocks with a Density V mace and kills a warden in one hit](https://media.forgecdn.net/attachments/description/1790743/description_2e3ac4f8-e1b4-41a2-b1e7-839acf39166b.gif)
+
 ## The crafter
 
 The crafter crafts one item per redstone pulse and spits it out the front. Click a slot to lock it.
@@ -110,6 +112,8 @@ A dried ghast left in water hatches a ghastling. It grows into a happy ghast tha
 ## Spears and the nautilus
 
 Spears in seven materials: jab for quick hits, hold to charge. Lunge pushes you forward. Mobs carry them too.
+
+![A player readies a netherite spear and jabs a husk](https://media.forgecdn.net/attachments/description/1790743/description_ddb80f9a-1721-4861-b997-d7f6ec56a2d2.gif)
 
 Tame a nautilus with pufferfish and ride it underwater; its rider breathes. Zombie nautiluses roam the oceans. Nautilus armor comes in five tiers.
 
