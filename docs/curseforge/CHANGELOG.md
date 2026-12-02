@@ -1,20 +1,18 @@
 # 1.2.0
 
-*   **Awake creaking hearts glow**: at night an awake creaking heart's orange core slowly brightens and dims and the heart gives off light level 6. Dormant and uprooted hearts stay dark. Not in Minecraft; turn off **Glowing Creaking Hearts** on the Pale Garden settings page for vanilla's still, unlit heart. The heart in a Dynamic Trees - Backport pale oak (1.2.0 or newer) glows too.
-*   Less lag near trial chambers. Mob spawning and the chambers' advancement check no longer go through every trial chamber the world has loaded, and building a chamber and its rock shell does less work per chunk. Worlds generate exactly as before.
-*   Fire near players follows `fire_spread_radius_around_player` (1.21.11's name, Backport Core 1.6.0): any radius, -1 for anywhere, 0 for off.
-*   **Pale gardens where vanilla puts them**: in Default, Biomes O' Plenty and other 1.12 worlds, a dark forest now turns pale garden where 1.21.5's own climate for the seed puts the pale garden: on its higher, inland ground, in vanilla's patches and places. About 4% of dark forest is pale garden now (it was about a third, in patches of 256 blocks laid over the map at random); vanilla makes about 7% of its dark forest pale. A dark forest where vanilla's map has sea, coast, rivers or peaks stays dark forest. The `pale_garden` biome weight still scales it, and 0 turns it off. Only new chunks change. Needs Backport Core 1.6.0's climate.
-*   **Biome weights moved to Backport Core 1.6.0**: how often the pale garden generates is now set in the Biome Weights section of the settings screen's Family page, or in `config/backportcore.cfg` under `biomes.weights` as `trickytrialsbackport:pale_garden`. This mod's own `biomes.weights` is gone: the first start with this version copies your values across, then removes the old key.
-*   **Bundles with Mouse Tweaks**: hold right-click with a bundle on the cursor and drag across slots to pack each stack you pass over, up to the bundle's capacity. Empty slots and crafting or furnace results are skipped. Before, Mouse Tweaks put the bundle down in the first empty slot. Without Mouse Tweaks, nothing changes.
-*   **Item My Hold - Reforged**: with it installed, a spear is held in your hand and sways like every other item. Charging and jabbing still use 1.21.11's spear animations.
-*   **Fixed: trial spawners with Special Mobs spawned mobs without end.** Special Mobs swaps a spawned mob for a copy, so the spawner saw every spawn fail and tried again each tick: dozens of mobs at once and a trial that never ended. The spawner now follows the copy, and keeps 1.21's limits (3 at once and 6 in all for one player) and its reward.
-*   **Fixed: with Better Animal Models, warm and cold pigs, cows and chickens showed as plain ones or not at all.** Better Animal Models replaces the pig, cow and chicken renderers after this mod, so its one texture took over every variant. Now temperate animals keep Better Animal Models' look and warm and cold ones use 1.21.5's models and textures (its models can't take 1.21.5's textures). The log says so once ("Backport check: Better Animal Models is installed").
-*   Fixed: trial chambers under the sea made rectangular grassy islands, easy to spot on maps. In worlds that start at y 0, the rock that wraps a chamber where it meets water (1.21's encapsulate) reached past the sea bed and sometimes out of the sea. Chambers now sit deep enough that the rock stays under the sea bed and the ground, as in 1.21, where chambers never show from the surface; where a chamber can't go that deep, it isn't generated. Only new chunks change.
-*   Fixed: zombie horses spawned as babies one time in five, and spawn-egg zombie horses came with a zombie rider. As in 1.21.11, zombie horses now never spawn as babies, and only natural spawns get a rider (always, holding an iron spear; the rider is a baby zombie 5% of the time). Zombie horses also spawn in snowy plains now, as in 1.21.11.
-*   For mod authors: `CreakingHeartHost.heartLight` gives another mod's heart the same light.
-*   The coremod's shared helpers now come from Backport Core 1.6.0 (`AsmUtil`) instead of a copy in this mod. No change in game.
-*   For mod authors: the pale oak wood set, the pale oak boats and the biome weights now use Backport Core's shared code instead of copies of it. Nothing changes in game.
-*   The copper golem's and the creaking's animations now use Backport Core's shared animation code. Nothing changes in game.
+*   **Pale gardens where vanilla puts them**: a dark forest turns pale garden where 1.21.5's climate for the seed places it. That is about 4% of dark forest; it was about a third, in random patches. Only new chunks change.
+*   **Awake creaking hearts glow** at night, with light level 6. Not in vanilla; turn off Glowing Creaking Hearts on the Pale Garden page. Dynamic Trees - Backport 1.2.0's hearts glow too.
+*   **Bundles with Mouse Tweaks**: hold right-click with a bundle on the cursor and drag across slots to pack them.
+*   **Item My Hold - Reforged**: an idle spear is held in your hand and sways like other items.
+*   Zombie horses never spawn as babies, only natural spawns get a rider, and they also spawn in snowy plains.
+*   Fire near players follows `fire_spread_radius_around_player`: -1 is anywhere, 0 is off.
+*   **Biome weights moved to Backport Core**: the pale garden is set in the Biome Weights section at the bottom of Backport Core's Family page, or `biomes.weights` in `config/backportcore.cfg`. Your old `biomes.weights` values are copied over on first start.
+*   Fixed: trial spawners with Special Mobs spawned mobs without end.
+*   Fixed: with Better Animal Models, warm and cold pigs, cows and chickens showed as plain ones or not at all.
+*   Fixed: trial chambers under the sea made rectangular grassy islands. Only new chunks change.
+*   Less lag near trial chambers.
+*   The jar is now named `Backport-TrickyTrials-1.2.0.jar`. If you install by hand, delete the old `TrickyTrialsBackport-*.jar` first, or Forge stops with a duplicate mod error.
+*   For mod authors: `CreakingHeartHost.heartLight` gives another mod's heart the same light. The coremod helpers, pale oak wood set, boats, biome weights and animations use Backport Core's shared code.
 
 Needs Backport Core 1.6.0 or newer.
 
