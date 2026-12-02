@@ -22,7 +22,8 @@ Other top-level classes:
 
 - `PatchCheck`: the release-jar check behind `tools/release/boot-server.sh`; loads every patched class with
   `-Dtrickytrialsbackport.loadPatched=true`.
-- `BiomeWeights`: the `biomes.weights` setting (how often the pale garden generates).
+- `TrickyTrialsBackport.BIOME_WEIGHTS`: registers this mod's biomes with Backport Core's one `biomes.weights` list and reads
+  them (Core 1.6.0 `worldgen.BiomeWeights`, set on Core's Biome Weights page).
 
 Shared classes in `common/` besides `Content` and `Owners`: `Guis` (the mod's one GUI handler), `WindBurst` and
 `GustMessage` (wind charge bursts, used by breeze, mace and effects), `ItemTrigger` and `ValueTrigger` (advancement

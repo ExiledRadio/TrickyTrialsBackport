@@ -284,7 +284,3 @@ config.trickytrialsbackport.mace.littlemaid.tooltip=Compatibilità con LittleMai
 config.trickytrialsbackport.mace.littlemaid.enabled.tooltip=Le cameriere spadaccine usano la mazza come una spada.
 config.trickytrialsbackport.mace.littlemaid.smashChance.tooltip=Le cameriere non saltano, quindi un colpo di mazza di una cameriera diventa uno schianto con questa percentuale. Una cameriera che cade davvero per più di 1,5 blocchi schianta sempre, come un giocatore.
 config.trickytrialsbackport.mace.littlemaid.smashHeight.tooltip=La caduta, in blocchi, da cui colpisce lo schianto casuale di una cameriera. 3 aggiunge 12 danni, 8 ne aggiunge 22. Densità aggiunge 0,5 per blocco per livello, come per un giocatore.
-config.trickytrialsbackport.biomes=Biomi
-config.trickytrialsbackport.biomes.tooltip=Quanto spesso vengono generati i biomi di questa mod.
-config.trickytrialsbackport.biomes.weights=Pesi
-config.trickytrialsbackport.biomes.weights.tooltip=Quanto spesso viene generato ogni bioma, nel formato 'biome=number': 1 è il valore predefinito, 2 lo raddoppia, 0.5 lo dimezza, 0 lo disattiva. Cambiano solo i chunk generati d'ora in poi; i chunk già generati mantengono i loro biomi. I mondi 1.18 di Caves & Cliffs lo dispongono invece in base al clima della 1.21.4.

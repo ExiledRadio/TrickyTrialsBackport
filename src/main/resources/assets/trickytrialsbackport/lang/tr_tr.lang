@@ -1022,7 +1022,3 @@ subtitles.trickytrialsbackport.item.armor.equip_nautilus=Notilus Zırhı kuşan�
 subtitles.trickytrialsbackport.item.armor.unequip_nautilus=Notilus Zırhı çıkarıldı
 subtitles.trickytrialsbackport.item.nautilus_saddle_equip=Eyer kuşanıldı
 subtitles.trickytrialsbackport.item.nautilus_saddle_underwater_equip=Eyer kuşanıldı
-config.trickytrialsbackport.biomes=Biyomlar
-config.trickytrialsbackport.biomes.tooltip=Bu modun biyomlarının ne sıklıkla oluştuğu.
-config.trickytrialsbackport.biomes.weights=Ağırlıklar
-config.trickytrialsbackport.biomes.weights.tooltip=Her biyomun ne sıklıkla oluştuğu, 'biome=number' biçiminde: 1 varsayılandır, 2 iki katına çıkarır, 0.5 yarıya indirir, 0 kapatır. Yalnızca bundan sonra oluşturulan chunk'lar değişir; önceden oluşturulmuş chunk'lar biyomlarını korur. Caves & Cliffs'in 1.18 dünyaları onu bunun yerine 1.21.4 iklimine göre yerleştirir.

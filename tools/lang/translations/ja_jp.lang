@@ -284,7 +284,3 @@ config.trickytrialsbackport.mace.littlemaid.tooltip=LittleMaidMob（LittleMaidRe
 config.trickytrialsbackport.mace.littlemaid.enabled.tooltip=剣士メイドさんがメイスを剣として使います。
 config.trickytrialsbackport.mace.littlemaid.smashChance.tooltip=メイドさんはジャンプしないため、メイドさんのメイス攻撃がこの確率（パーセント）でスマッシュ攻撃になります。実際に 1.5 ブロック以上落下したメイドさんは、プレイヤーと同じく必ずスマッシュします。
 config.trickytrialsbackport.mace.littlemaid.smashHeight.tooltip=メイドさんの確率スマッシュが何ブロックの落下として当たるか。3 で 12 ダメージ、8 で 22 ダメージ追加。重撃はプレイヤーと同じく 1 ブロック・1 レベルごとに 0.5 追加します。
-config.trickytrialsbackport.biomes=バイオーム
-config.trickytrialsbackport.biomes.tooltip=このModのバイオームが生成される頻度。
-config.trickytrialsbackport.biomes.weights=重み
-config.trickytrialsbackport.biomes.weights.tooltip=各バイオームが生成される頻度を 'biome=number' の形式で指定します。1 がデフォルト、2 で2倍、0.5 で半分、0 でオフになります。変わるのはこれから生成されるチャンクだけで、生成済みのチャンクはバイオームをそのまま保ちます。Caves & Cliffs の1.18ワールドでは、代わりに 1.21.4 の気候で配置されます。

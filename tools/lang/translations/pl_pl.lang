@@ -284,7 +284,3 @@ config.trickytrialsbackport.mace.littlemaid.tooltip=Zgodność z LittleMaidMob (
 config.trickytrialsbackport.mace.littlemaid.enabled.tooltip=Pokojówki szermierki używają buzdyganu jak miecza.
 config.trickytrialsbackport.mace.littlemaid.smashChance.tooltip=Pokojówki nie skaczą, więc uderzenie buzdyganem pokojówki z tą szansą (w procentach) jest miażdżące. Pokojówka, która naprawdę spada z wysokości ponad 1,5 bloku, miażdży zawsze, jak gracz.
 config.trickytrialsbackport.mace.littlemaid.smashHeight.tooltip=Upadek w blokach, z jakiego trafia losowe miażdżenie pokojówki. 3 dodaje 12 obrażeń, 8 dodaje 22. Masywność dodaje 0,5 na blok na poziom, jak u gracza.
-config.trickytrialsbackport.biomes=Biomy
-config.trickytrialsbackport.biomes.tooltip=Jak często generują się biomy tego moda.
-config.trickytrialsbackport.biomes.weights=Wagi
-config.trickytrialsbackport.biomes.weights.tooltip=Jak często generuje się każdy biom, w postaci 'biome=number': 1 to wartość domyślna, 2 ją podwaja, 0.5 zmniejsza o połowę, 0 wyłącza biom. Zmieniają się tylko chunki wygenerowane od teraz; już wygenerowane chunki zachowują swoje biomy. Światy 1.18 z Caves & Cliffs rozmieszczają go zamiast tego według klimatu z 1.21.4.

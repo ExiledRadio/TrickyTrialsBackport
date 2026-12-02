@@ -1022,7 +1022,3 @@ subtitles.trickytrialsbackport.item.armor.equip_nautilus=鹦鹉螺铠：被装�
 subtitles.trickytrialsbackport.item.armor.unequip_nautilus=鹦鹉螺铠：被卸下
 subtitles.trickytrialsbackport.item.nautilus_saddle_equip=鞍：被装备
 subtitles.trickytrialsbackport.item.nautilus_saddle_underwater_equip=鞍：被装备
-config.trickytrialsbackport.biomes=生物群系
-config.trickytrialsbackport.biomes.tooltip=本模组的生物群系生成的频率。
-config.trickytrialsbackport.biomes.weights=权重
-config.trickytrialsbackport.biomes.weights.tooltip=每个生物群系生成的频率，格式为 'biome=number'：1 为默认值，2 加倍，0.5 减半，0 关闭。只有从现在起生成的区块会改变；已生成的区块保留原有的生物群系。Caves & Cliffs 的 1.18 世界改为按 1.21.4 的气候放置它。

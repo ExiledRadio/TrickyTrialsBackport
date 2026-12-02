@@ -284,7 +284,3 @@ config.trickytrialsbackport.mace.littlemaid.tooltip=Compatibilidade com LittleMa
 config.trickytrialsbackport.mace.littlemaid.enabled.tooltip=Empregadas esgrimistas usam a maça como uma espada.
 config.trickytrialsbackport.mace.littlemaid.smashChance.tooltip=Empregadas não pulam, então um golpe de maça de uma empregada esmaga com esta chance, em porcentagem. Uma empregada que cai de verdade mais de 1,5 bloco sempre esmaga, como um jogador.
 config.trickytrialsbackport.mace.littlemaid.smashHeight.tooltip=A queda, em blocos, de que vem o esmagamento aleatório de uma empregada. 3 adiciona 12 de dano, 8 adiciona 22. Densidade adiciona 0,5 por bloco por nível, como para um jogador.
-config.trickytrialsbackport.biomes=Biomas
-config.trickytrialsbackport.biomes.tooltip=Com que frequência os biomas deste mod são gerados.
-config.trickytrialsbackport.biomes.weights=Pesos
-config.trickytrialsbackport.biomes.weights.tooltip=Com que frequência cada bioma é gerado, como 'biome=number': 1 é o padrão, 2 dobra, 0.5 reduz pela metade e 0 desativa. Só mudam os chunks gerados daqui em diante; os chunks já gerados mantêm seus biomas. Os mundos 1.18 do Caves & Cliffs o posicionam, em vez disso, pelo clima da 1.21.4.

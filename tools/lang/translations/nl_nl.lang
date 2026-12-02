@@ -284,7 +284,3 @@ config.trickytrialsbackport.mace.littlemaid.tooltip=Compatibiliteit met LittleMa
 config.trickytrialsbackport.mace.littlemaid.enabled.tooltip=Schermende dienstmeisjes gebruiken de knots als zwaard.
 config.trickytrialsbackport.mace.littlemaid.smashChance.tooltip=Dienstmeisjes springen niet, dus de knotsslag van een dienstmeisje verplettert met deze kans in procenten. Een dienstmeisje dat echt meer dan 1,5 blok valt, verplettert altijd, net als een speler.
 config.trickytrialsbackport.mace.littlemaid.smashHeight.tooltip=De val in blokken waarvan de toevallige verplettering van een dienstmeisje raakt. 3 geeft 12 schade extra, 8 geeft 22. Dichtheid geeft net als bij een speler 0,5 per blok per niveau erbij.
-config.trickytrialsbackport.biomes=Biomen
-config.trickytrialsbackport.biomes.tooltip=Hoe vaak de biomen van deze mod worden gegenereerd.
-config.trickytrialsbackport.biomes.weights=Gewichten
-config.trickytrialsbackport.biomes.weights.tooltip=Hoe vaak elk bioom wordt gegenereerd, als 'biome=number': 1 is de standaard, 2 verdubbelt het, 0.5 halveert het, 0 zet het uit. Alleen chunks die vanaf nu worden gegenereerd veranderen; al gegenereerde chunks houden hun biomen. De 1.18-werelden van Caves & Cliffs plaatsen het in plaats daarvan naar het klimaat van 1.21.4.

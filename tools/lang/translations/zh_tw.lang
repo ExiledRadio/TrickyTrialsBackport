@@ -284,7 +284,3 @@ config.trickytrialsbackport.mace.littlemaid.tooltip=與 LittleMaidMob（LittleMa
 config.trickytrialsbackport.mace.littlemaid.enabled.tooltip=劍士女僕會把重錘當作劍來使用。
 config.trickytrialsbackport.mace.littlemaid.smashChance.tooltip=女僕不會跳躍，因此女僕的重錘攻擊會以此百分比機率成為猛擊。真正下落超過 1.5 格的女僕總會猛擊，與玩家相同。
 config.trickytrialsbackport.mace.littlemaid.smashHeight.tooltip=女僕機率猛擊以多少格下落計算。3 增加 12 點傷害，8 增加 22 點。緻密與玩家相同，每格每級增加 0.5。
-config.trickytrialsbackport.biomes=生態域
-config.trickytrialsbackport.biomes.tooltip=本模組的生態域生成的頻率。
-config.trickytrialsbackport.biomes.weights=權重
-config.trickytrialsbackport.biomes.weights.tooltip=每個生態域生成的頻率，格式為 'biome=number'：1 為預設值，2 加倍，0.5 減半，0 關閉。只有從現在起生成的區塊會改變；已生成的區塊保留原有的生態域。Caves & Cliffs 的 1.18 世界改為依 1.21.4 的氣候放置它。

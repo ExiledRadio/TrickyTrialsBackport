@@ -1022,7 +1022,3 @@ subtitles.trickytrialsbackport.item.armor.equip_nautilus=Zakładanie zbroi łodz
 subtitles.trickytrialsbackport.item.armor.unequip_nautilus=Zdejmowanie zbroi łodzika
 subtitles.trickytrialsbackport.item.nautilus_saddle_equip=Założono siodło
 subtitles.trickytrialsbackport.item.nautilus_saddle_underwater_equip=Założono siodło
-config.trickytrialsbackport.biomes=Biomy
-config.trickytrialsbackport.biomes.tooltip=Jak często generują się biomy tego moda.
-config.trickytrialsbackport.biomes.weights=Wagi
-config.trickytrialsbackport.biomes.weights.tooltip=Jak często generuje się każdy biom, w postaci 'biome=number': 1 to wartość domyślna, 2 ją podwaja, 0.5 zmniejsza o połowę, 0 wyłącza biom. Zmieniają się tylko chunki wygenerowane od teraz; już wygenerowane chunki zachowują swoje biomy. Światy 1.18 z Caves & Cliffs rozmieszczają go zamiast tego według klimatu z 1.21.4.

@@ -284,7 +284,3 @@ config.trickytrialsbackport.mace.littlemaid.tooltip=Совместимость �
 config.trickytrialsbackport.mace.littlemaid.enabled.tooltip=Горничные-фехтовальщицы берут булаву как меч.
 config.trickytrialsbackport.mace.littlemaid.smashChance.tooltip=Горничные не прыгают, поэтому удар булавой горничной становится сокрушающим с этим шансом в процентах. Горничная, которая на самом деле падает больше чем на 1,5 блока, всегда сокрушает, как игрок.
 config.trickytrialsbackport.mace.littlemaid.smashHeight.tooltip=Падение в блоках, с которого бьёт случайное сокрушение горничной. 3 добавляет 12 урона, 8 — 22. Плотность добавляет 0,5 за блок за уровень, как у игрока.
-config.trickytrialsbackport.biomes=Биомы
-config.trickytrialsbackport.biomes.tooltip=Как часто генерируются биомы этого мода.
-config.trickytrialsbackport.biomes.weights=Веса
-config.trickytrialsbackport.biomes.weights.tooltip=Как часто генерируется каждый биом, в виде 'biome=number': 1 — по умолчанию, 2 — вдвое чаще, 0.5 — вдвое реже, 0 — отключить. Меняются только чанки, сгенерированные с этого момента; уже сгенерированные чанки сохраняют свои биомы. В мирах 1.18 из Caves & Cliffs он вместо этого размещается по климату 1.21.4.

@@ -284,7 +284,3 @@ config.trickytrialsbackport.mace.littlemaid.tooltip=Compatibilidad con LittleMai
 config.trickytrialsbackport.mace.littlemaid.enabled.tooltip=Las sirvientas esgrimistas usan la maza como una espada.
 config.trickytrialsbackport.mace.littlemaid.smashChance.tooltip=Las sirvientas no saltan, así que un golpe de maza de una sirvienta es un aplastamiento con este porcentaje. Una sirvienta que cae de verdad más de 1,5 bloques siempre aplasta, como un jugador.
 config.trickytrialsbackport.mace.littlemaid.smashHeight.tooltip=La caída, en bloques, desde la que golpea el aplastamiento al azar de una sirvienta. 3 añade 12 de daño; 8 añade 22. Densidad añade 0,5 por bloque y nivel, como para un jugador.
-config.trickytrialsbackport.biomes=Biomas
-config.trickytrialsbackport.biomes.tooltip=Con qué frecuencia se generan los biomas de este mod.
-config.trickytrialsbackport.biomes.weights=Pesos
-config.trickytrialsbackport.biomes.weights.tooltip=Con qué frecuencia se genera cada bioma, como 'biome=number': 1 es el valor predeterminado, 2 lo duplica, 0.5 lo reduce a la mitad y 0 lo desactiva. Solo cambian los chunks que se generen a partir de ahora; los chunks ya generados conservan sus biomas. Los mundos 1.18 de Caves & Cliffs lo colocan en cambio según el clima de la 1.21.4.

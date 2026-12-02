@@ -1022,7 +1022,3 @@ subtitles.trickytrialsbackport.item.armor.equip_nautilus=Nautilusharnas wordt aa
 subtitles.trickytrialsbackport.item.armor.unequip_nautilus=Nautilusharnas wordt uitgedaan
 subtitles.trickytrialsbackport.item.nautilus_saddle_equip=Zadel wordt opgelegd
 subtitles.trickytrialsbackport.item.nautilus_saddle_underwater_equip=Zadel wordt opgelegd
-config.trickytrialsbackport.biomes=Biomen
-config.trickytrialsbackport.biomes.tooltip=Hoe vaak de biomen van deze mod worden gegenereerd.
-config.trickytrialsbackport.biomes.weights=Gewichten
-config.trickytrialsbackport.biomes.weights.tooltip=Hoe vaak elk bioom wordt gegenereerd, als 'biome=number': 1 is de standaard, 2 verdubbelt het, 0.5 halveert het, 0 zet het uit. Alleen chunks die vanaf nu worden gegenereerd veranderen; al gegenereerde chunks houden hun biomen. De 1.18-werelden van Caves & Cliffs plaatsen het in plaats daarvan naar het klimaat van 1.21.4.
