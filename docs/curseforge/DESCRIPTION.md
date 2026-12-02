@@ -44,7 +44,7 @@ The bogged is a mossy skeleton of the swamps and chambers. It shoots poison arro
 
 A heavy core and a breeze rod make the mace. Hit something after a fall and the damage grows with the drop, your fall is canceled and nearby mobs are knocked away. Three enchantments of its own: Density, Breach and Wind Burst.
 
-![A player falls from 150 blocks with a Density V mace and kills a warden in one hit](https://media.forgecdn.net/attachments/description/1790743/description_2e3ac4f8-e1b4-41a2-b1e7-839acf39166b.gif)
+![A Density V mace smash kills a warden in one hit, then Wind Burst launches the attacker](https://media.forgecdn.net/attachments/description/1790743/description_03bffcce-f853-41ac-91d0-3e53824aa2c5.gif)
 
 ## The crafter
 
