@@ -88,12 +88,17 @@ packet ids 60-64 unused. Branch `tr-palegarden`, dev-server port 25914.
     square offset by 8, as 1.12.2 decorates, so nothing reaches an ungenerated chunk. The fog (`#817770`) is
     blended in on the client by how much of a 5x5 of 4-block cells around the camera is pale garden.
 *   **Placement** (`PaleGardenLayer`): the plan's decision #2 (2026-11-07). 1.21.4 put the pale garden in the
-    dark forest's climate, in the plateau table's temperate, most humid slot. 1.12.2's biome layers have no
-    climate, so a separate mask of patches (cells of 256 blocks, one in three pale, fuzzy-zoomed and
-    smoothed) is laid over the two final biome layers through Forge's `InitBiomeGens`; a roofed forest under
-    a pale patch is a pale garden. The 1:1 mask is the 1:4 mask through vanilla's voronoi zoom with vanilla's
-    seed, so the two maps agree as vanilla's do. Existing chunks keep their biome. `generateBiome` off leaves
-    the biome unregistered.
+    dark forest's climate, in the plateau table's temperate, most humid slot; 1.21.5 to 1.21.11 moved it into the plateau
+    table itself (both weirdness signs). Since 1.2.0 (2026-12-02) each roofed forest cell of the 1:4 biome map reads the
+    seed's continentalness, erosion and weirdness at its quart (Backport Core's `worldgen.climate.ModernClimate`, 1.18 to
+    26.x's noises bit for bit) and becomes pale garden where `OverworldSlots.plateau` says they pick the plateau slot: a
+    roofed forest's temperature and humidity are already that slot's. About 4% of roofed forest (vanilla 1.21.5+: about
+    7% of dark forest plus pale garden; the rest of 1.12's roofed forest stands where vanilla has sea, coast, rivers or
+    peaks). `biomes.weights`' `pale_garden` other than 1 adds a patch mask (cells of 256 blocks, fuzzy-zoomed and
+    smoothed) through `BiomeWeights.hit` with a share of 1 in 24. Before 1.2.0 the mask alone decided, one patch in
+    three. The 1:1 map turns roofed forest pale where the 1:4 map, through vanilla's voronoi zoom with vanilla's seed, is
+    pale, so the two maps agree as vanilla's do. Existing chunks keep their biome. `generateBiome` off leaves the biome
+    unregistered.
 *   **For other terrain**: everything the biome places is in `PaleGardenFeatures` (`vegetation`, `tree`,
     `mossPatch`), with no dependence on how the biome was placed or on the world's height. Caves & Cliffs'
     1.18 terrain (`cc118-all`) can place `trickytrialsbackport:pale_garden` where 1.21.4 does and call
@@ -135,7 +140,8 @@ names, no test classes).
     with a log lying the wrong way, stripped wood counts; a real player breaking a natural heart gets 20-24
     experience, and no heart drops without Silk Touch.
 *   Biome numbers (temperature, downfall, no animals, monsters, the roofed forest's height). The layer: on a
-    map of only roofed forest about a third turns pale, in patches; the block map agrees with the 1:4 map
+    map of only roofed forest a few percent turns pale, in patches, exactly where the climate rule says; seed 12345's
+    vanilla 1.21.5 pale garden quarts are pale and its dark forest quarts are not; the block map agrees with the 1:4 map
     everywhere; a map of plains stays plains.
 *   Decoration of 6 pale garden chunks on flat grass: about 257 pale oak logs a chunk, pale moss on about a
     quarter of the ground, eyeblossoms, a creaking heart.

@@ -1,6 +1,8 @@
 package com.exiledradio.trickytrialsbackport.palegarden;
 
 import com.exiledradio.backportcore.worldgen.BiomeWeights;
+import com.exiledradio.backportcore.worldgen.climate.ModernClimate;
+import com.exiledradio.backportcore.worldgen.climate.OverworldSlots;
 import com.exiledradio.trickytrialsbackport.TrickyTrialsBackport;
 
 import net.minecraft.init.Biomes;
@@ -11,39 +13,58 @@ import net.minecraft.world.gen.layer.GenLayerSmooth;
 import net.minecraft.world.gen.layer.GenLayerVoronoiZoom;
 import net.minecraft.world.gen.layer.GenLayerZoom;
 import net.minecraft.world.gen.layer.IntCache;
-import net.minecraftforge.event.terraingen.WorldTypeEvent;
 import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.terraingen.WorldTypeEvent;
 import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 
+import javax.annotation.Nullable;
+
 /**
- * Places the pale garden on 1.12.2's biome layers: part of every roofed forest becomes pale garden.
+ * Places the pale garden on 1.12.2's biome layers: a roofed forest becomes pale garden where vanilla's own climate
+ * for the seed puts the pale garden instead of the dark forest.
  *
- * <h2>Why this way</h2>
- * 1.21.4 put the pale garden in the dark forest's climate: the plateau table's temperate, most humid slot,
- * which was the dark forest's until then, so pale gardens are dark forest ground on higher land. 1.12.2's
- * biome layers have no climate or plateau to read, so (the user's decision of 2026-11-07, plan "Decisions"
- * #2) a second, independent layer of patches about 256 blocks across is laid over the biome map, and a
- * roofed forest under one of them is a pale garden. Roughly one patch in three is pale, so a large roofed
- * forest usually holds a pale garden and small ones often do not; nothing else changes. The terrain is
- * the roofed forest's, so the boundary needs no blending. Chunks already generated keep their biome.
+ * <h2>Where vanilla puts it</h2>
+ * 1.21.4 put the pale garden in the dark forest's climate: the temperate (band 2), most humid (band 4) cell of
+ * {@code OverworldBiomeBuilder}'s plateau table, where the middle table has the dark forest. 1.21.5 to 1.21.11 (this
+ * mod's newest) put it in the plateau table itself, so it takes that slot at both signs of weirdness (1.21.4 only at
+ * the positive one). Which of the two tables a place reads is decided by continentalness, erosion and weirdness: the
+ * plateau slots are high, inland ground (mid to far inland at erosion band 2, far inland at band 3, and the mid
+ * weirdness slices' far inland at bands 1 and 2). So, in the slot the two biomes share, 1.21.5+ makes about 7% of
+ * dark forest and pale garden pale (6.9 to 7.4% on seeds 42, 12345, 8675309 and -7346534567, at the surface; 1.21.4:
+ * 3.3 to 4.3%).
  *
- * <p>{@code biomes.weights}' {@code pale_garden} scales the one in {@link #CHANCE} ({@link BiomeWeights#hit}): at 1 the
- * mask draws exactly what it always did; 0 leaves the pale garden out.
+ * <h2>How this does it</h2>
+ * 1.12.2's layers already decide where the roofed forest is; its temperature and humidity are those of the dark
+ * forest's slot by definition. So each roofed forest cell of the 1:4 biome map (one quart, as vanilla's biome cells)
+ * reads the seed's own continentalness, erosion and weirdness at that quart through Backport Core's
+ * {@link ModernClimate} (1.18 to 26.x's noises, bit for bit) and becomes pale garden where
+ * {@link OverworldSlots#plateau} says those pick the plateau slot. The patches are vanilla's, at vanilla's places
+ * for the seed (where the 1.12 map has roofed forest there), and the boundary needs no blending because the terrain
+ * is the roofed forest's. About 4% of roofed forest turns pale (3.9 to 4.4% of every cell on those seeds): less than
+ * vanilla's 7%, because part of 1.12's roofed forest stands where vanilla's climate has ocean, coast, rivers or peaks,
+ * and those stay roofed forest. Chunks already generated keep their biome.
  *
- * <h2>How</h2>
- * Forge's {@link WorldTypeEvent.InitBiomeGens} hands over the two final layers (the 1:4 biome map that
- * shapes terrain and the 1:1 map stored in chunks). Each is wrapped by {@link Pale}, which reads the patch
- * mask at the same scale: the 1:1 mask is the 1:4 mask through vanilla's own voronoi zoom with vanilla's
- * seed (10), so both maps agree block for block exactly as vanilla's two layers do.
+ * <p>{@code biomes.weights}' {@code pale_garden} scales it: at 1 exactly vanilla's climate rule; 0 leaves the pale
+ * garden out; below 1 a subset of those cells is pale and above 1 more cells are, both by a separate mask of patches
+ * about 256 blocks across ({@link #patches}, read only when the weight is not 1) through {@link BiomeWeights#hit} with
+ * a share of one in {@link #CHANCE}.
  *
- * <p>Caves &amp; Cliffs' 1.18 terrain places biomes by climate and does not use these layers; it places the
- * pale garden itself where 1.21.4 does and decorates it through {@link PaleGardenFeatures}.
+ * <p>The event hands over the two final layers (the 1:4 biome map that shapes terrain and the 1:1 map stored in
+ * chunks). The 1:4 map gets {@link Pale}; the 1:1 map turns a roofed forest pale where the 1:4 map, through vanilla's
+ * voronoi zoom with vanilla's seed (10), is pale, so both maps agree block for block exactly as vanilla's two layers
+ * do.
+ *
+ * <p>Caves &amp; Cliffs' 1.18 terrain places biomes by climate and does not use these layers; it places the pale
+ * garden itself where 1.21.4 or 1.21.5 does and decorates it through {@link PaleGardenFeatures}.
  */
 public final class PaleGardenLayer {
 
-    /** One mask cell in this many is pale. */
-    static final int CHANCE = 3;
+    /** About one roofed forest cell in this many is pale at weight 1 (measured: 3.9 to 4.4%): {@link BiomeWeights#hit}'s share. */
+    static final int CHANCE = 24;
+
+    /** The patch mask's seed (the old one-in-three mask's, before 1.2.0). */
+    private static final long PATCH_SEED = 73912L;
 
     private PaleGardenLayer() {
     }
@@ -57,42 +78,44 @@ public final class PaleGardenLayer {
     public static void onInitBiomeGens(WorldTypeEvent.InitBiomeGens event) {
         BiomePaleGarden pale = PaleGardenContent.biome;
         GenLayer[] layers = event.getNewBiomeGens();
-        if (pale == null || layers == null || layers.length < 2 || TrickyTrialsBackport.BIOME_WEIGHTS.get("pale_garden") <= 0.0D) {
+        double weight = TrickyTrialsBackport.BIOME_WEIGHTS.get("pale_garden");
+        if (pale == null || layers == null || layers.length < 2 || weight <= 0.0D) {
             return;
         }
         long seed = event.getSeed();
         GenLayer[] out = layers.clone();
-        out[0] = new Pale(layers[0], mask(), pale);
-        out[1] = new Pale(layers[1], new GenLayerVoronoiZoom(10L, mask()), pale);
+        Pale coarse = new Pale(layers[0], ModernClimate.of(seed), weight == 1.0D ? null : patches(), weight, pale);
+        out[0] = coarse;
+        out[1] = new Fine(layers[1], new GenLayerVoronoiZoom(10L,
+                new Pale(layers[0], ModernClimate.of(seed), weight == 1.0D ? null : patches(), weight, pale)), pale);
         out[0].initWorldGenSeed(seed);
         out[1].initWorldGenSeed(seed);
         event.setNewBiomeGens(out);
     }
 
-    /** The patch mask at the biome map's 1:4 scale: cells of 1:256, fuzzy then plain zooms, smoothed. */
-    static GenLayer mask() {
-        GenLayer mask = new Cells(73912L);
+    /**
+     * @return true where vanilla 1.21.5+ would make this roofed forest quart pale garden: the seed's continentalness,
+     *         erosion and weirdness at its corner block pick the plateau slot. {@code v} is scratch, {@link
+     *         ModernClimate#VALUES} long.
+     */
+    static boolean climate(ModernClimate climate, int quartX, int quartZ, double[] v) {
+        climate.sampleTerrain(quartX << 2, quartZ << 2, v);
+        return OverworldSlots.plateau(ModernClimate.quantize(v[ModernClimate.CONTINENTALNESS]),
+                ModernClimate.quantize(v[ModernClimate.EROSION]), ModernClimate.quantize(v[ModernClimate.WEIRDNESS]));
+    }
+
+    /** For a weight other than 1: uniform numbers in [0, 2^24) per cell of 1:256, fuzzy then plain zooms, smoothed. */
+    static GenLayer patches() {
+        GenLayer mask = new Cells(PATCH_SEED);
         mask = new GenLayerFuzzyZoom(2000L, mask);
         mask = GenLayerZoom.magnify(2001L, mask, 5);
         return new GenLayerSmooth(1000L, mask);
     }
 
-    /** 1 in {@link #CHANCE} cells pale (1), the rest not (0). */
+    /** A uniform number in [0, 2^24) per cell. */
     static final class Cells extends GenLayer {
-        private final double weight;
-
         Cells(long seed) {
             super(seed);
-            this.weight = TrickyTrialsBackport.BIOME_WEIGHTS.get("pale_garden");
-        }
-
-        /** One cell's roll, after {@code initChunkSeed}: at weight 1 the one draw it always made. */
-        private boolean roll() {
-            boolean rolled = nextInt(CHANCE) == 0;
-            if (this.weight == 1.0D) {
-                return rolled;
-            }
-            return BiomeWeights.hit(rolled, CHANCE, this.weight, nextInt(1 << 24) / (double) (1 << 24));
         }
 
         @Override
@@ -101,23 +124,28 @@ public final class PaleGardenLayer {
             for (int dz = 0; dz < depth; dz++) {
                 for (int dx = 0; dx < width; dx++) {
                     initChunkSeed(x + dx, z + dz);
-                    out[dx + dz * width] = roll() ? 1 : 0;
+                    out[dx + dz * width] = nextInt(1 << 24);
                 }
             }
             return out;
         }
     }
 
-    /** A roofed forest where the mask is pale becomes the pale garden. */
+    /** The 1:4 map: a roofed forest whose quart's climate is the plateau slot becomes the pale garden. */
     static final class Pale extends GenLayer {
         private final GenLayer biomes;
-        private final GenLayer mask;
+        private final ModernClimate climate;
+        @Nullable
+        private final GenLayer patches;
+        private final double weight;
         private final BiomePaleGarden pale;
 
-        Pale(GenLayer biomes, GenLayer mask, BiomePaleGarden pale) {
+        Pale(GenLayer biomes, ModernClimate climate, @Nullable GenLayer patches, double weight, BiomePaleGarden pale) {
             super(0L);
             this.biomes = biomes;
-            this.mask = mask;
+            this.climate = climate;
+            this.patches = patches;
+            this.weight = weight;
             this.pale = pale;
             this.parent = biomes;
         }
@@ -125,18 +153,80 @@ public final class PaleGardenLayer {
         @Override
         public void initWorldGenSeed(long seed) {
             this.biomes.initWorldGenSeed(seed);
-            this.mask.initWorldGenSeed(seed);
+            if (this.patches != null) {
+                this.patches.initWorldGenSeed(seed);
+            }
         }
 
         @Override
         public int[] getInts(int x, int z, int width, int depth) {
             int[] in = this.biomes.getInts(x, z, width, depth);
-            int[] cells = this.mask.getInts(x, z, width, depth);
             int forest = Biome.getIdForBiome(Biomes.ROOFED_FOREST);
             int paleId = Biome.getIdForBiome(this.pale);
             int[] out = IntCache.getIntCache(width * depth);
+            int[] cells = null;
+            double[] v = new double[ModernClimate.VALUES];
+            for (int dz = 0; dz < depth; dz++) {
+                for (int dx = 0; dx < width; dx++) {
+                    int i = dx + dz * width;
+                    int id = in[i];
+                    if (id == forest) {
+                        boolean hit = climate(this.climate, x + dx, z + dz, v);
+                        if (this.patches != null) {
+                            if (cells == null) {
+                                cells = this.patches.getInts(x, z, width, depth);
+                            }
+                            hit = BiomeWeights.hit(hit, CHANCE, this.weight, cells[i] / (double) (1 << 24));
+                        }
+                        if (hit) {
+                            id = paleId;
+                        }
+                    }
+                    out[i] = id;
+                }
+            }
+            return out;
+        }
+    }
+
+    /** The 1:1 map: a roofed forest becomes the pale garden where the 1:4 map, voronoi-zoomed as vanilla does, is pale. */
+    static final class Fine extends GenLayer {
+        private final GenLayer biomes;
+        private final GenLayer zoomed;
+        private final BiomePaleGarden pale;
+
+        Fine(GenLayer biomes, GenLayer zoomed, BiomePaleGarden pale) {
+            super(0L);
+            this.biomes = biomes;
+            this.zoomed = zoomed;
+            this.pale = pale;
+            this.parent = biomes;
+        }
+
+        @Override
+        public void initWorldGenSeed(long seed) {
+            this.biomes.initWorldGenSeed(seed);
+            this.zoomed.initWorldGenSeed(seed);
+        }
+
+        @Override
+        public int[] getInts(int x, int z, int width, int depth) {
+            int[] in = this.biomes.getInts(x, z, width, depth);
+            int forest = Biome.getIdForBiome(Biomes.ROOFED_FOREST);
+            int paleId = Biome.getIdForBiome(this.pale);
+            int[] out = IntCache.getIntCache(width * depth);
+            int[] zoomed = null;
             for (int i = 0; i < width * depth; i++) {
-                out[i] = in[i] == forest && cells[i] == 1 ? paleId : in[i];
+                int id = in[i];
+                if (id == forest) {
+                    if (zoomed == null) {
+                        zoomed = this.zoomed.getInts(x, z, width, depth);
+                    }
+                    if (zoomed[i] == paleId) {
+                        id = paleId;
+                    }
+                }
+                out[i] = id;
             }
             return out;
         }

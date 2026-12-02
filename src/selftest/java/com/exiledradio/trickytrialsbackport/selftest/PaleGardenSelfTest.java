@@ -520,7 +520,7 @@ public final class PaleGardenSelfTest implements SelfTest {
         c.ok(!pale.getSpawnableList(net.minecraft.entity.EnumCreatureType.MONSTER).isEmpty(), "monsters");
         c.eq(Biomes.ROOFED_FOREST.getBaseHeight(), pale.getBaseHeight(), "the roofed forest's height");
 
-        // The layer: over a map of nothing but roofed forest, about one patch in three is pale, in patches.
+        // The layer: over a map of nothing but roofed forest, a few percent is pale (vanilla's plateau slot), in patches.
         GenLayer all = new GenLayer(0L) {
             @Override
             public int[] getInts(int x, int z, int w, int d) {
@@ -542,22 +542,32 @@ public final class PaleGardenSelfTest implements SelfTest {
                         new GenLayer[] {all, all, all});
         net.minecraftforge.common.MinecraftForge.TERRAIN_GEN_BUS.post(ev);
         GenLayer[] out = ev.getNewBiomeGens();
-        IntCache.resetIntCache();
-        int[] map = out[0].getInts(0, 0, 256, 256).clone();
+        // Sixteen 256-cell tiles spread over 64k blocks: the climate's plateaus are hundreds of cells wide, so one small
+        // square can hold almost none.
         int paleId = Biome.getIdForBiome(pale);
+        int side = 256;
+        int cells = 0;
         int n = 0;
         int edges = 0;
-        for (int i = 0; i < map.length; i++) {
-            if (map[i] == paleId) {
-                n++;
-            }
-            if (i % 256 > 0 && (map[i] == paleId) != (map[i - 1] == paleId)) {
-                edges++;
+        for (int tx = -2; tx < 2; tx++) {
+            for (int tz = -2; tz < 2; tz++) {
+                IntCache.resetIntCache();
+                int[] map = out[0].getInts(tx * 2048, tz * 2048, side, side).clone();
+                // IntCache arrays can be longer than asked for: only the tile's cells.
+                for (int i = 0; i < side * side; i++) {
+                    cells++;
+                    if (map[i] == paleId) {
+                        n++;
+                    }
+                    if (i % side > 0 && (map[i] == paleId) != (map[i - 1] == paleId)) {
+                        edges++;
+                    }
+                }
             }
         }
-        double share = n / (double) map.length;
-        c.ok(share > 0.15D && share < 0.55D, "about a third of a roofed forest is pale (" + share + ")");
-        c.ok(edges < map.length / 20, "pale in patches, not noise (" + edges + " edges)");
+        double share = n / (double) cells;
+        c.ok(share > 0.01D && share < 0.09D, "a few percent of a roofed forest is pale (" + share + ")");
+        c.ok(edges < cells / 20, "pale in patches, not noise (" + edges + " edges)");
         // The block-scale map agrees with the 1:4 one.
         IntCache.resetIntCache();
         int[] fine = out[1].getInts(0, 0, 64, 64).clone();

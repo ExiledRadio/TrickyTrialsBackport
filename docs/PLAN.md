@@ -393,7 +393,8 @@ What is in, what is out and why: `docs/streams/lookfeel.md`; what Core would hav
    y 16-29, so the structure stays within y 1-55. They still need Core's template loader and terrain
    adapters (`CORE_REQUESTS.md` #3).
 2. ~~Pale garden placement~~ **Decided 2026-11-07**: a real biome placed where vanilla places it, in the dark
-   forest's climate (part of the roofed forest's region turns pale garden in new chunks). The dappled forest
+   forest's climate (part of the roofed forest's region turns pale garden in new chunks; since 1.2.0 where the seed's
+   own 1.21.5 climate puts it, through Backport Core's `ModernClimate`). The dappled forest
    (stream 30) follows the same rule: where vanilla puts it, near cold biomes.
 3. ~~26.x~~ **Decided 2026-11-07**: 26.1, 26.2, 26.3 and later 26.x belong here (streams 26-32). **Changed 2026-11-17**:
    they go to their own mod, Game Drops Backport ("game drop" is Mojang's name for these releases; the drop names,
