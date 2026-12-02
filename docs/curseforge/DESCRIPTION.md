@@ -34,7 +34,7 @@ Modpacks can set trial spawner mobs, their gear, vault loot and keys per chamber
 
 The breeze guards the chambers. It jumps around you, shoots wind charges and bats your arrows back. It drops breeze rods, which make wind charges you can throw yourself: they knock things back, open doors and trapdoors, flip levers and launch you into the air.
 
-![A breeze dodging a mace and firing wind charges](https://media.forgecdn.net/attachments/description/1790743/description_9531bb12-1dd1-4e2f-b73d-6ea944470d5a.gif)
+![A breeze dodging a mace and firing wind charges](https://media.forgecdn.net/attachments/description/1790743/description_2735cb03-4f6f-4205-ab89-2a85d04effc7.gif)
 
 The bogged is a mossy skeleton of the swamps and chambers. It shoots poison arrows, and shears take its mushrooms.
 
