@@ -163,6 +163,11 @@ final class ClientScenes {
             zombieHorses();
             return;
         }
+        // -Pscenes=chains: a trial chamber laid out here, its chains checked and photographed, and open-air chains.
+        if ("chains".equals(System.getProperty("trickytrialsbackport.scenes"))) {
+            chains();
+            return;
+        }
         copperTorch();
         heartGlow();
         fallingLeaves();
@@ -831,6 +836,195 @@ final class ClientScenes {
     private int torchParticles;
 
     /** Every facing of the copper torch spawns its green flame (2026-11-21: the flame's layer override crashed). */
+    // ---- chains: a laid-out trial chamber's and open-air ones --------------------------------------------------
+
+    private List<com.exiledradio.trickytrialsbackport.chambers.ChamberPiece> chamber;
+
+    private void chains() {
+        this.steps.add(() -> {
+            onServer(() -> {
+                WorldServer w = serverWorld();
+                for (int r = 0; r < 64 && this.chamber == null; r++) {
+                    for (int cx = -r; cx <= r && this.chamber == null; cx++) {
+                        for (int cz = -r; cz <= r && this.chamber == null; cz++) {
+                            if (Math.max(Math.abs(cx), Math.abs(cz)) != r) {
+                                continue;
+                            }
+                            Random random = com.exiledradio.backportcore.structure.StructureRandoms.start(w.getSeed(), cx, cz);
+                            com.exiledradio.trickytrialsbackport.chambers.ChamberLayout.Stub stub =
+                                    com.exiledradio.trickytrialsbackport.chambers.ChamberLayout.stub(w.getSeed(), cx, cz, random);
+                            if (stub != null) {
+                                this.chamber = com.exiledradio.trickytrialsbackport.chambers.ChamberLayout.assemble(stub, random);
+                            }
+                        }
+                    }
+                }
+                net.minecraft.world.gen.structure.StructureBoundingBox all =
+                        new net.minecraft.world.gen.structure.StructureBoundingBox(this.chamber.get(0).getBoundingBox());
+                for (com.exiledradio.trickytrialsbackport.chambers.ChamberPiece p : this.chamber) {
+                    all.expandTo(p.getBoundingBox());
+                }
+                // Moved to stand on the superflat ground beside the spawn, its middle 40 blocks east.
+                int dx = this.base.getX() + 40 - (all.minX + all.maxX) / 2, dy = this.base.getY() + 1 - all.minY,
+                        dz = this.base.getZ() - (all.minZ + all.maxZ) / 2;
+                for (com.exiledradio.trickytrialsbackport.chambers.ChamberPiece p : this.chamber) {
+                    p.offset(dx, dy, dz);
+                }
+                TrickyTrialsBackport.LOGGER.info("CLIENT SELFTEST chains: a chamber of {} pieces moved by {} {} {}", this.chamber.size(), dx, dy, dz);
+                return null;
+            });
+            return 1;
+        });
+        for (int from = 0; from < 400; from += 8) {
+            final int start = from;
+            this.steps.add(() -> {
+                onServer(() -> {
+                    WorldServer w = serverWorld();
+                    for (int i = start; i < Math.min(start + 8, this.chamber.size()); i++) {
+                        com.exiledradio.trickytrialsbackport.chambers.ChamberPiece p = this.chamber.get(i);
+                        p.addComponentParts(w, new Random(i), p.getBoundingBox());
+                    }
+                    return null;
+                });
+                return start + 8 >= this.chamber.size() ? 1 : 0;
+            });
+        }
+        this.steps.add(() -> {
+            ChamberChains r = onServer(() -> ChamberChains.check(serverWorld(), this.chamber));
+            TrickyTrialsBackport.LOGGER.info("CLIENT SELFTEST chains: {}", r);
+            ok(r.expected == r.vertical && r.broken == 0, "chains: every chamber chain is in place, along y, unbroken: " + r);
+            BlockPos top = r.longTop;
+            if (top == null) {
+                ok(false, "chains: a whole run of chains to photograph");
+                return 1;
+            }
+            this.chainTop = top;
+            this.chainLength = r.longLength;
+            onServer(() -> {
+                serverPlayer().addPotionEffect(new PotionEffect(MobEffects.NIGHT_VISION, 1000000, 0, false, false));
+                serverPlayer().capabilities.isFlying = true;
+                serverPlayer().sendPlayerAbilities();
+                return null;
+            });
+            this.mc.gameSettings.hideGUI = true;
+            return 1;
+        });
+        // Three views of the chamber's longest chain: near, middle, far, each from the first clear side.
+        for (int d : new int[]{3, 6, 10}) {
+            this.steps.add(() -> chainView(this.chainTop, this.chainLength, d));
+            this.steps.add(() -> {
+                shot("chains_chamber_" + d + ".png");
+                return 1;
+            });
+        }
+        // Open air: iron and copper chains, six long, under a stone bar, seen from three distances.
+        this.steps.add(() -> {
+            BlockPos bar = this.base.add(-20, 8, 20);
+            onServer(() -> {
+                WorldServer w = serverWorld();
+                String[] names = {"netherupdatebackport:chain", "backportcore:iron_chain", "trickytrialsbackport:copper_chain",
+                        "trickytrialsbackport:waxed_copper_chain", "backportcore:copper_chain"};
+                int x = 0;
+                for (String n : names) {
+                    net.minecraft.block.Block b = net.minecraft.block.Block.getBlockFromName(n);
+                    if (b == null || b == Blocks.AIR) {
+                        continue;
+                    }
+                    w.setBlockState(bar.add(x, 0, 0), Blocks.STONE.getDefaultState(), 2);
+                    for (int y = 1; y <= 6; y++) {
+                        w.setBlockState(bar.add(x, -y, 0), b.getDefaultState(), 2);
+                    }
+                    TrickyTrialsBackport.LOGGER.info("CLIENT SELFTEST chains: open-air column {} at x+{}: {}", n, x, b.getDefaultState());
+                    x += 2;
+                }
+                return null;
+            });
+            this.openBar = bar;
+            return 10;
+        });
+        for (int d : new int[]{3, 8, 16}) {
+            this.steps.add(() -> look(this.openBar.add(2, -6, -d), 0.0F, d == 3 ? -30.0F : -12.0F) + 20);
+            this.steps.add(() -> {
+                shot("chains_open_" + d + ".png");
+                return 1;
+            });
+        }
+        // The TT page's hall lanterns as tr1_breeze hangs them (grate, four chains, a hanging lantern), once as
+        // rv_chamber's light grid used to leave them (the lowest link replaced by a hidden light block: drawn as nothing,
+        // so air here) and once as the fixed script does.
+        this.steps.add(() -> {
+            BlockPos grate = this.base.add(20, 12, 20);
+            onServer(() -> {
+                WorldServer w = serverWorld();
+                net.minecraft.block.Block grateBlock = net.minecraft.block.Block.getBlockFromName("trickytrialsbackport:waxed_copper_grate");
+                net.minecraft.block.Block chain = net.minecraft.block.Block.getBlockFromName("trickytrialsbackport:waxed_copper_chain");
+                net.minecraft.block.Block lantern = net.minecraft.block.Block.getBlockFromName("trickytrialsbackport:waxed_copper_lantern");
+                for (int x = -2; x <= 6; x++) {
+                    for (int z = -2; z <= 2; z++) {
+                        w.setBlockState(grate.add(x, 0, z), grateBlock.getDefaultState(), 2);
+                    }
+                }
+                for (int i = 0; i < 2; i++) {
+                    BlockPos top = grate.add(i * 4, -1, 0);
+                    for (int y = 0; y < 4; y++) {
+                        w.setBlockState(top.down(y), chain.getDefaultState(), 2);
+                    }
+                    w.setBlockState(top.down(4), lantern.getStateFromMeta(1), 2);
+                    if (i == 1) { // x+4: on the left, seen facing south
+                        w.setBlockState(top.down(3), Blocks.AIR.getDefaultState(), 2);
+                    }
+                }
+                return null;
+            });
+            this.hallGrate = grate;
+            return 10;
+        });
+        this.steps.add(() -> look(this.hallGrate.add(2, -8, -6), 0.0F, -25.0F) + 20);
+        this.steps.add(() -> {
+            shot("chains_hall_old_left_fixed_right.png");
+            for (int i = 0; i < 2; i++) {
+                StringBuilder col = new StringBuilder();
+                for (int y = 0; y <= 5; y++) {
+                    col.append(this.mc.world.getBlockState(this.hallGrate.add(i * 4, -y, 0))).append("; ");
+                }
+                TrickyTrialsBackport.LOGGER.info("CLIENT SELFTEST chains: hall column {} from the grate down: {}", i, col);
+            }
+            return 1;
+        });
+        this.steps.add(() -> {
+            this.mc.gameSettings.hideGUI = false;
+            return 1;
+        });
+    }
+
+    private BlockPos hallGrate;
+    private BlockPos chainTop;
+    private int chainLength;
+    private BlockPos openBar;
+
+    /** Stands the player d blocks from a hanging chain on its first side with room and a clear view, facing it. */
+    private int chainView(BlockPos top, int length, int d) throws Exception {
+        int mid = top.getY() - length / 2;
+        EnumFacing[] sides = {EnumFacing.NORTH, EnumFacing.SOUTH, EnumFacing.EAST, EnumFacing.WEST};
+        for (int dist = d; dist >= 2; dist--) {
+            for (EnumFacing f : sides) {
+                BlockPos feet = new BlockPos(top.getX(), mid - 1, top.getZ()).offset(f, dist);
+                boolean clear = true;
+                for (int k = 1; k <= dist && clear; k++) {
+                    BlockPos eye = new BlockPos(top.getX(), mid, top.getZ()).offset(f, k);
+                    clear = this.mc.world.isAirBlock(eye) && (k < dist || this.mc.world.isAirBlock(eye.down()));
+                }
+                if (clear) {
+                    float yaw = f == EnumFacing.NORTH ? 0.0F : f == EnumFacing.SOUTH ? 180.0F : f == EnumFacing.EAST ? 90.0F : -90.0F;
+                    TrickyTrialsBackport.LOGGER.info("CLIENT SELFTEST chains: view of the chain at {} ({} long) from {} {} away", top, length, f, dist);
+                    return look(feet, yaw, 0.0F) + 25;
+                }
+            }
+        }
+        ok(false, "chains: no clear view of the chain at " + top);
+        return 1;
+    }
+
     private void copperTorch() {
         EnumFacing[] facings = {EnumFacing.UP, EnumFacing.NORTH, EnumFacing.EAST, EnumFacing.WEST, EnumFacing.SOUTH};
         this.steps.add(() -> {

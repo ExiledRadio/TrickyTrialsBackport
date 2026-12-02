@@ -381,6 +381,7 @@ public final class ChambersSelfTest implements SelfTest {
             c.eq(layout.size(), n, "the saved start has the layout's pieces");
         }
         contents(c, world, all, layout);
+        chains(c, world, layout);
         attached(c, world, all);
         vaults(c, world, all);
     }
@@ -572,6 +573,15 @@ public final class ChambersSelfTest implements SelfTest {
      * Every block that hangs on another (buttons, levers, ladders, tripwire hooks, torches) has its support: none
      * floats. A floor button is 1.12.2's facing=up.
      */
+    /** Every chain the templates hang is a chain in the world, along y, and every hanging run of them is unbroken. */
+    private void chains(Check c, WorldServer world, List<ChamberPiece> layout) {
+        ChamberChains r = ChamberChains.check(world, layout);
+        TrickyLog.info("chambers: chains " + r);
+        c.ok(r.expected > 20 && r.columns > 4, "chains to check: " + r.expected + " in " + r.columns + " hanging runs");
+        c.eq(r.expected, r.vertical, "every template chain is a chain along y: " + r);
+        c.eq(0, r.broken, "no hanging chain has a gap: " + r.bad);
+    }
+
     private void attached(Check c, WorldServer world, StructureBoundingBox all) {
         int checked = 0, floating = 0, floorButtons = 0;
         List<String> bad = new ArrayList<String>();
