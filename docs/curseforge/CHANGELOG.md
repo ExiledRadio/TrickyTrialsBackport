@@ -1,7 +1,7 @@
 # 1.2.0
 
 *   **Pale gardens where vanilla puts them**: a dark forest turns pale garden where 1.21.5's climate for the seed places it. That is about 4% of dark forest; it was about a third, in random patches. Only new chunks change.
-*   **Awake creaking hearts glow** at night, with light level 6. Not in vanilla; turn off Glowing Creaking Hearts on the Pale Garden page. Dynamic Trees - Backport 1.2.0's hearts glow too.
+*   **Awake creaking hearts glow** at night, with light level 6. Not in vanilla; turn off Glowing Creaking Hearts on the Pale Garden page.
 *   **Bundles with Mouse Tweaks**: hold right-click with a bundle on the cursor and drag across slots to pack them.
 *   **Item My Hold - Reforged**: an idle spear is held in your hand and sways like other items.
 *   Zombie horses never spawn as babies, only natural spawns get a rider, and they also spawn in snowy plains.
