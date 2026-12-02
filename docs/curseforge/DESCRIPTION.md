@@ -139,6 +139,8 @@ The parched, a desert skeleton, shoots arrows of Weakness. Zombie horses spawn i
 
 You also get the locator bar, which shows where other players are, 1.21's smaller changes to things 1.12.2 already has, and 1.21.11's title screen, menu music and splashes.
 
+![A player sprinting past, his dot moving along the locator bar above the hotbar](https://media.forgecdn.net/attachments/description/1790743/description_015efc7e-928a-4bf1-90cf-388ce5632553.gif)
+
 Every feature can be turned off in Backport Core's settings screen, under Mod Options.
 
 ![Tricky Trials' page in Backport Core's settings screen](https://media.forgecdn.net/attachments/2250/481/25-tr-settings-jpg.jpg)
