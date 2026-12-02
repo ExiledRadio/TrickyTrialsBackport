@@ -13,6 +13,12 @@ import net.minecraft.world.biome.Biome;
 public final class MountsTestAccess {
 
     public static final String RIDER = ZombieHorses.RIDER;
+    public static final String CHECKED = ZombieHorses.CHECKED;
+
+    /** What a natural spawn's {@code CheckSpawn} does when it lets the horse through. */
+    public static void markChecked(EntityLiving horse) {
+        ZombieHorses.markChecked(horse);
+    }
 
     private MountsTestAccess() {
     }
@@ -55,6 +61,10 @@ public final class MountsTestAccess {
 
     public static Biome[] deserts() {
         return MountsContent.deserts();
+    }
+
+    public static boolean trialSpecialSpawn(EntityZombieHorse horse) {
+        return com.exiledradio.trickytrialsbackport.trial.TileEntityTrialSpawner.specialSpawn(horse, horse.world, horse.posX, horse.posY, horse.posZ);
     }
 
     public static Biome[] plains() {

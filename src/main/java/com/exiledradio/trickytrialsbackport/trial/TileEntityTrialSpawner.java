@@ -507,6 +507,24 @@ public class TileEntityTrialSpawner extends TileEntity implements ITickable {
     }
 
     /** Sight from {@code from} to the center of {@code target}: nothing in between, or the target itself. */
+    /** Set while this posts {@code SpecialSpawn}, which has no spawner to name it (1.21.11's {@code TRIAL_SPAWNER}). */
+    private static boolean specialSpawning;
+
+    /** @return true while a trial spawner is asking {@code SpecialSpawn}, so natural-spawn listeners can tell it apart */
+    public static boolean spawning() {
+        return specialSpawning;
+    }
+
+    /** Posts {@code SpecialSpawn} as the trial spawner does (no spawner); public for the self-test. */
+    public static boolean specialSpawn(EntityLiving mob, World world, double x, double y, double z) {
+        specialSpawning = true;
+        try {
+            return ForgeEventFactory.doSpecialSpawn(mob, world, (float) x, (float) y, (float) z, null);
+        } finally {
+            specialSpawning = false;
+        }
+    }
+
     static boolean inLineOfSight(World world, Vec3d center, Vec3d from, BlockPos target) {
         RayTraceResult hit = world.rayTraceBlocks(from, center, false, true, false);
         return hit == null || hit.typeOfHit == RayTraceResult.Type.MISS || target.equals(hit.getBlockPos());
@@ -593,7 +611,7 @@ public class TileEntityTrialSpawner extends TileEntity implements ITickable {
             if (!mob.isNotColliding()) {
                 return false;
             }
-            if (data.onlyId() && !ForgeEventFactory.doSpecialSpawn(mob, world, (float) x, (float) y, (float) z, null)) {
+            if (data.onlyId() && !specialSpawn(mob, world, x, y, z)) {
                 mob.onInitialSpawn(world.getDifficultyForLocation(new BlockPos(mob)), null);
             }
             mob.enablePersistence();

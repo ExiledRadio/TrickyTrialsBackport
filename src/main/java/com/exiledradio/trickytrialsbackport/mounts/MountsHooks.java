@@ -2,6 +2,7 @@ package com.exiledradio.trickytrialsbackport.mounts;
 
 import com.exiledradio.trickytrialsbackport.ModConfig;
 
+import net.minecraft.entity.IEntityLivingData;
 import net.minecraft.entity.passive.AbstractHorse;
 import net.minecraft.entity.passive.EntityZombieHorse;
 import net.minecraft.entity.passive.HorseArmorType;
@@ -47,6 +48,19 @@ public final class MountsHooks {
     /** {@code isArmor(stack)}: any horse armor, as a horse's. */
     public static boolean zombieHorseIsArmor(ItemStack stack) {
         return zombieHorses() && HorseArmorType.isHorseArmor(stack);
+    }
+
+    /**
+     * {@code onInitialSpawn(difficulty, data)}, after 1.12.2's {@code AbstractHorse.onInitialSpawn} has run: that rolls
+     * a baby one time in five on every first spawn (natural, spawn egg, {@code /summon}). 1.21.11's
+     * {@code AgeableMob.finalizeSpawn} makes a baby only from the second mob of a group on, and a zombie horse spawns
+     * alone (1 x 1), so it never makes one: the age goes back to what it was.
+     */
+    public static IEntityLivingData zombieHorseInitialSpawn(EntityZombieHorse horse, int ageBefore, IEntityLivingData data) {
+        if (zombieHorses() && horse.getGrowingAge() != ageBefore) {
+            horse.setGrowingAge(ageBefore);
+        }
+        return data;
     }
 
     /** {@code canDespawn()}: 1.21.11's {@code removeWhenFarAway} is true, and a tamed horse is persistent. */

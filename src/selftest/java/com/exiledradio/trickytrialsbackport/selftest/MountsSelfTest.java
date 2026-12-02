@@ -454,6 +454,8 @@ public final class MountsSelfTest implements SelfTest {
         LivingSpawnEvent.CheckSpawn check = new LivingSpawnEvent.CheckSpawn(h, c.world, (float) h.posX, (float) h.posY, (float) h.posZ, false);
         MinecraftForge.EVENT_BUS.post(check);
         c.eq(Event.Result.ALLOW, check.getResult(), "a natural zombie horse may spawn in the dark");
+        c.ok(h.getEntityData().getBoolean(MountsTestAccess.CHECKED), "let through, it is marked as a natural spawn");
+        h.getEntityData().removeTag(MountsTestAccess.CHECKED);
         c.world.getWorldInfo().setDifficulty(EnumDifficulty.PEACEFUL);
         check = new LivingSpawnEvent.CheckSpawn(h, c.world, (float) h.posX, (float) h.posY, (float) h.posZ, false);
         MinecraftForge.EVENT_BUS.post(check);
@@ -500,6 +502,7 @@ public final class MountsSelfTest implements SelfTest {
     private EntityZombie naturalRider(Check c, BlockPos at) {
         EntityZombieHorse h = new EntityZombieHorse(c.world);
         h.setPosition(at.getX() + 0.5, at.getY(), at.getZ() + 0.5);
+        MountsTestAccess.markChecked(h); // natural spawning's CheckSpawn let it through (tested in spawning())
         LivingSpawnEvent.SpecialSpawn special = new LivingSpawnEvent.SpecialSpawn(h, c.world, (float) h.posX, (float) h.posY, (float) h.posZ, null);
         if (!MinecraftForge.EVENT_BUS.post(special)) {
             h.onInitialSpawn(c.world.getDifficultyForLocation(at), null);
@@ -550,8 +553,7 @@ public final class MountsSelfTest implements SelfTest {
         tick(egg);
         c.ok(!egg.isBeingRidden(), "a spawn-egg zombie horse comes alone");
         egg.setDead();
-        // The rider's chicken jockey roll never leaves a chicken behind or ridden.
-        int chickens = 0;
+        // Whatever the rider's own chicken jockey roll did, it ends on the horse (1.21.11's startRiding drops the chicken).
         for (int i = 0; i < 40; i++) {
             EntityZombieHorse h = horse(c, area.add(4 + (i % 5) * 5, 0, 4 + (i / 5) * 3));
             EntityZombie z = MountsTestAccess.spawnRider(h);
@@ -559,12 +561,68 @@ public final class MountsSelfTest implements SelfTest {
             z.setDead();
             h.setDead();
         }
-        for (Entity e : c.world.loadedEntityList) {
-            if (e instanceof net.minecraft.entity.passive.EntityChicken && !e.isDead && e.getDistanceSq(area) < 64 * 64) {
-                chickens++;
+        rates(c, area);
+    }
+
+    /**
+     * 1.21.11's numbers over many spawns. Natural: a rider every time (ZombieHorse.finalizeSpawn, NATURAL), never a
+     * baby horse (AgeableMob's baby needs a second mob in the group; the group is 1), a baby rider 5% of the time
+     * (Zombie.getSpawnAsBabyOdds). Spawn egg, trial spawner and /summon (onInitialSpawn without the event): no rider
+     * and no baby horse.
+     */
+    private void rates(Check c, BlockPos area) {
+        final int n = 400;
+        int riders = 0;
+        int babyHorses = 0;
+        int babyRiders = 0;
+        for (int i = 0; i < n; i++) {
+            BlockPos at = area.add(2 + (i % 20) * 2, 0, 2 + ((i / 20) % 20) * 2);
+            EntityZombieHorse h = new EntityZombieHorse(c.world);
+            h.setPosition(at.getX() + 0.5, at.getY(), at.getZ() + 0.5);
+            MountsTestAccess.markChecked(h); // natural spawning's CheckSpawn let it through (tested in spawning())
+        LivingSpawnEvent.SpecialSpawn special = new LivingSpawnEvent.SpecialSpawn(h, c.world, (float) h.posX, (float) h.posY, (float) h.posZ, null);
+            if (!MinecraftForge.EVENT_BUS.post(special)) {
+                h.onInitialSpawn(c.world.getDifficultyForLocation(at), null);
+            }
+            c.world.spawnEntity(h);
+            tick(h);
+            babyHorses += h.isChild() ? 1 : 0;
+            Entity rider = h.getControllingPassenger();
+            if (rider instanceof EntityZombie) {
+                riders++;
+                babyRiders += ((EntityZombie) rider).isChild() ? 1 : 0;
+                rider.setDead();
+            }
+            h.setDead();
+        }
+        c.eq(n, riders, "every natural zombie horse has a rider");
+        c.eq(0, babyHorses, "no natural zombie horse is a baby");
+        // 5% of 400 = 20, sd 4.4: 6-38 is beyond 3 sd either way.
+        c.ok(babyRiders >= 6 && babyRiders <= 38, "about 5% of riders are babies: " + babyRiders + " of " + n);
+        com.exiledradio.trickytrialsbackport.TrickyTrialsBackport.LOGGER.info("[selftest] zombie horse rates: riders {}/{}, baby horses {}, baby riders {}", riders, n, babyHorses, babyRiders);
+
+        int eggRiders = 0;
+        int eggBabies = 0;
+        for (int i = 0; i < 200; i++) {
+            BlockPos at = area.add(2 + (i % 20) * 2, 0, 2 + (i / 20) * 2);
+            Entity e = net.minecraft.item.ItemMonsterPlacer.spawnCreature(c.world, new net.minecraft.util.ResourceLocation("zombie_horse"),
+                    at.getX() + 0.5, at.getY(), at.getZ() + 0.5);
+            if (e instanceof EntityZombieHorse) {
+                tick((EntityLiving) e);
+                eggRiders += e.isBeingRidden() ? 1 : 0;
+                eggBabies += ((EntityZombieHorse) e).isChild() ? 1 : 0;
+                e.setDead();
             }
         }
-        c.eq(0, chickens, "no leftover jockey chickens");
+        c.eq(0, eggRiders, "spawn-egg zombie horses come alone (200)");
+        c.eq(0, eggBabies, "spawn-egg zombie horses are adults (200)");
+
+        // The trial spawner posts SpecialSpawn with no spawner, as a natural spawn does: still no rider.
+        EntityZombieHorse t = new EntityZombieHorse(c.world);
+        t.setPosition(area.getX() + 0.5, area.getY(), area.getZ() + 0.5);
+        MountsTestAccess.markChecked(t); // even had CheckSpawn let it through
+        MountsTestAccess.trialSpecialSpawn(t);
+        c.ok(!t.getEntityData().getBoolean(MountsTestAccess.RIDER), "a trial spawner's zombie horse owes no rider");
     }
 
     // ------------------------------------------------------------------ drops
