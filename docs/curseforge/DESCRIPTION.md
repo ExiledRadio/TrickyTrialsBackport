@@ -30,7 +30,7 @@ Modpacks can set trial spawner mobs, their gear, vault loot and keys per chamber
 
 ![A trial spawner wave ending and paying out](https://media.forgecdn.net/attachments/description/1790743/description_0633a761-b988-4ad3-bc8d-2e5fd4434377.gif)
 
-![A trial key going into a vault, which ejects its loot](https://media.forgecdn.net/attachments/description/1790743/description_8f141b66-296d-40a8-be00-738f6a7f83a2.gif)
+![A trial key going into a vault, which ejects its loot](https://media.forgecdn.net/attachments/description/1790743/description_9f15413b-14a8-484e-a744-5f5fcbeeb86e.gif)
 
 ## The breeze and the bogged
 
@@ -54,7 +54,7 @@ The crafter crafts one item per redstone pulse and spits it out the front. Click
 
 ![A crafter in a trial chamber, between candles on copper grates](https://media.forgecdn.net/attachments/2250/456/07-tr-crafter-jpg.jpg)
 
-![A crafter turning a breeze rod into wind charges](https://media.forgecdn.net/attachments/description/1790743/description_3835afcd-a65c-412f-8860-0ad6debd92bb.gif)
+![A crafter fired by a lever turning a breeze rod into wind charges](https://media.forgecdn.net/attachments/description/1790743/description_876662be-abc3-409b-940e-ad118ab394a4.gif)
 
 ## Copper and tuff
 
