@@ -11,10 +11,16 @@ import net.minecraft.world.gen.structure.StructureBoundingBox;
 import net.minecraft.world.gen.structure.StructureComponent;
 import net.minecraft.world.gen.structure.StructureStart;
 
+import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
+
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.IdentityHashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
+import java.util.Set;
 import java.util.WeakHashMap;
 import java.util.function.Consumer;
 
@@ -144,6 +150,63 @@ public final class TrialChambersStructure extends ScatteredStructure {
     @Override
     protected StructureStart getStructureStart(int chunkX, int chunkZ) {
         return new Start(this.world, chunkX, chunkZ);
+    }
+
+    /**
+     * The starts whose box reaches each chunk, for {@link #isInsideStructure}. 1.12.2's walks every start this world
+     * has loaded, for every mob spawn attempt ({@link ChambersContent.Events#potentialSpawns}), which was 3.6% of the
+     * server thread while flying into new chunks (2026-12-01 Spark profile). 1.12.2 never takes a start out of the
+     * map or changes its box once it is in, so new ones are added when the map grows.
+     */
+    private final Long2ObjectOpenHashMap<StructureStart[]> startsByChunk = new Long2ObjectOpenHashMap<StructureStart[]>();
+    private final Set<StructureStart> indexed = Collections.newSetFromMap(new IdentityHashMap<StructureStart, Boolean>());
+
+    private void index() {
+        if (this.indexed.size() == this.structureMap.size()) {
+            return;
+        }
+        for (StructureStart start : this.structureMap.values()) {
+            if (!this.indexed.add(start)) {
+                continue;
+            }
+            StructureBoundingBox b = start.getBoundingBox();
+            if (b == null) {
+                continue;
+            }
+            for (int cx = b.minX >> 4; cx <= b.maxX >> 4; cx++) {
+                for (int cz = b.minZ >> 4; cz <= b.maxZ >> 4; cz++) {
+                    long key = ChunkPos.asLong(cx, cz);
+                    StructureStart[] here = this.startsByChunk.get(key);
+                    StructureStart[] grown = here == null ? new StructureStart[1] : Arrays.copyOf(here, here.length + 1);
+                    grown[grown.length - 1] = start;
+                    this.startsByChunk.put(key, grown);
+                }
+            }
+        }
+    }
+
+    /** 1.12.2's {@code MapGenStructure.isInsideStructure}, from the starts whose box reaches the position's chunk. */
+    @Override
+    public synchronized boolean isInsideStructure(BlockPos pos) {
+        if (this.world == null) {
+            return false;
+        }
+        initializeStructureData(this.world);
+        index();
+        StructureStart[] here = this.startsByChunk.get(ChunkPos.asLong(pos.getX() >> 4, pos.getZ() >> 4));
+        if (here == null) {
+            return false;
+        }
+        for (StructureStart start : here) {
+            if (start.isSizeableStructure() && start.getBoundingBox().isVecInside(pos)) {
+                for (StructureComponent c : start.getComponents()) {
+                    if (c.getBoundingBox().isVecInside(pos)) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
     }
 
     /** The pieces of the chambers starting in this chunk, at this world's heights. Loads nothing. */
