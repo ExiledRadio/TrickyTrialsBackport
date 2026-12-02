@@ -26,8 +26,6 @@ Modpacks can set trial spawner mobs, their gear, vault loot and keys per chamber
 
 ![Beds in a chamber's sleeping room](https://media.forgecdn.net/attachments/2250/452/03-tr-chamber-beds-jpg.jpg)
 
-![A trial key held out to a vault](https://media.forgecdn.net/attachments/2315/474/tt-vault-jpg.jpg)
-
 ![A trial spawner wave ending and paying out](https://media.forgecdn.net/attachments/description/1790743/description_0633a761-b988-4ad3-bc8d-2e5fd4434377.gif)
 
 ![A trial key going into a vault, which ejects its loot](https://media.forgecdn.net/attachments/description/1790743/description_9f15413b-14a8-484e-a744-5f5fcbeeb86e.gif)
@@ -35,8 +33,6 @@ Modpacks can set trial spawner mobs, their gear, vault loot and keys per chamber
 ## The breeze and the bogged
 
 The breeze guards the chambers. It jumps around you, shoots wind charges and bats your arrows back. It drops breeze rods, which make wind charges you can throw yourself: they knock things back, open doors and trapdoors, flip levers and launch you into the air.
-
-![A breeze at blown-open copper doors](https://media.forgecdn.net/attachments/2315/473/tt-breeze-jpg.jpg)
 
 ![A breeze dodging a mace and firing wind charges](https://media.forgecdn.net/attachments/description/1790743/description_9531bb12-1dd1-4e2f-b73d-6ea944470d5a.gif)
 
@@ -54,8 +50,6 @@ A heavy core and a breeze rod make the mace. Hit something after a fall and the 
 
 The crafter crafts one item per redstone pulse and spits it out the front. Click a slot to lock it.
 
-![A crafter in a trial chamber, between candles on copper grates](https://media.forgecdn.net/attachments/2250/456/07-tr-crafter-jpg.jpg)
-
 ![A crafter fired by a lever turning a breeze rod into wind charges](https://media.forgecdn.net/attachments/description/1790743/description_876662be-abc3-409b-940e-ad118ab394a4.gif)
 
 ## Copper and tuff
@@ -72,8 +66,6 @@ The crafter crafts one item per redstone pulse and spits it out the front. Click
 ## The copper golem
 
 Put a carved pumpkin on a block of copper to build one. It carries items from copper chests to the chests around it. Left to oxidize all the way, it freezes into a statue.
-
-![A copper golem carrying wheat between copper chests and barrels](https://media.forgecdn.net/attachments/2250/459/10-tr-copper-golem-jpg.jpg)
 
 ![A copper golem carrying wheat to a chest](https://media.forgecdn.net/attachments/description/1790743/description_f9185d70-9d41-4c88-89e5-3668f98d8737.gif)
 
