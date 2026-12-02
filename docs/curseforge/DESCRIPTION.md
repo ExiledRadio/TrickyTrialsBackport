@@ -169,8 +169,6 @@ Every feature can be turned off in Backport Core's settings screen, under Mod Op
 
 **[Game Drops Backport](https://www.curseforge.com/minecraft/mc-mods/game-drops-backport)**: leaf litter grows under its poplars, note blocks on copper play its trumpet, its explorer maps lead to trial chambers, and paintings show their names. Its menu screens replace this mod's 1.21.11 ones.
 
-**LittleMaidMob** (LittleMaidReengaged): fencer maids fight with the mace. Maids don't jump, so a set share of their hits smash as if from a fall (25% from 3 blocks by default).
-
 **OptiFine**: works, shaders included.
 
 **Fluidlogged API** (optional): copper grates and trapdoors, copper chests and statues, tuff, resin and copper stairs and slabs, shelves, the heavy core and the dried ghast hold water. Without it they stay dry and everything else works.

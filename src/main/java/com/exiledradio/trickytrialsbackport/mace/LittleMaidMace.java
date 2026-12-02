@@ -1,6 +1,5 @@
 package com.exiledradio.trickytrialsbackport.mace;
 
-import com.exiledradio.trickytrialsbackport.ModConfig;
 import com.exiledradio.trickytrialsbackport.TrickyTrialsBackport;
 import com.exiledradio.trickytrialsbackport.common.Content;
 import com.exiledradio.trickytrialsbackport.common.WindBurst;
@@ -19,6 +18,10 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
 import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.common.config.ConfigCategory;
+import net.minecraftforge.common.config.ConfigManager;
+import net.minecraftforge.common.config.Configuration;
+import net.minecraftforge.common.config.Property;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.fml.common.Loader;
 import net.minecraftforge.fml.common.eventhandler.EventPriority;
@@ -68,12 +71,29 @@ public final class LittleMaidMace {
     /** Maids whose current hit smashes, and whether the fall was made up. */
     private static final Map<EntityLivingBase, Boolean> SMASHING = new WeakHashMap<EntityLivingBase, Boolean>();
 
+    /** The file category; the same keys the earlier {@code @Config} fields wrote, so their values carry over. */
+    static final String CATEGORY = "mace" + Configuration.CATEGORY_SPLITTER + "littlemaid";
+
+    /** {@code mace.littlemaid.enabled}: fencer maids take the mace. Read at load complete. */
+    public static boolean enabled = true;
+    /** {@code mace.littlemaid.smashChance}: percent of a maid's mace hits that smash. */
+    public static int smashChance = 25;
+    /** {@code mace.littlemaid.smashHeight}: the fall, in blocks, a chance smash hits as. */
+    public static double smashHeight = 3.0;
+
     private LittleMaidMace() {
     }
 
-    /** Load complete: LittleMaidReengaged has registered its mode triggers by now. */
+    /**
+     * Load complete: reads the settings, then, with LittleMaidReengaged installed, joins the mace to its triggers.
+     *
+     * <p>The settings live in trickytrialsbackport.cfg but not in {@code ModConfig}: a compat for one mod that few
+     * packs use stays off Backport Core's settings screen (which lists {@code @Config} fields) and is edited in the
+     * file only. They are kept in Forge's own Configuration for the file, so its saves keep them.
+     */
     public static void install() {
-        if (!Loader.isModLoaded(MOD_ID) || MaceContent.mace == null || !ModConfig.mace.littleMaid.enabled) {
+        readConfig();
+        if (!Loader.isModLoaded(MOD_ID) || MaceContent.mace == null || !enabled) {
             return;
         }
         for (String name : MAID_CLASSES) {
@@ -110,6 +130,40 @@ public final class LittleMaidMace {
             TrickyTrialsBackport.LOGGER.info("LittleMaidReengaged: fencer maids take the mace ({}).", trigger);
         }
         MinecraftForge.EVENT_BUS.register(new LittleMaidMace.Events());
+    }
+
+    static void readConfig() {
+        Configuration cfg = forgeConfiguration();
+        if (cfg == null) {
+            TrickyTrialsBackport.LOGGER.warn("LittleMaidMob compat: trickytrialsbackport.cfg not found through Forge; using the defaults.");
+            return;
+        }
+        ConfigCategory cat = cfg.getCategory(CATEGORY);
+        cat.setComment("LittleMaidMob (LittleMaidReengaged) compat. Does nothing without it installed. Edited in this file only.");
+        Property p = cfg.get(CATEGORY, "enabled", true, "Fencer maids take the mace as a sword. Needs a restart.");
+        p.setRequiresMcRestart(true);
+        enabled = p.getBoolean();
+        p = cfg.get(CATEGORY, "smashChance", 25, "Maids do not jump, so a maid's mace hit smashes this often, in percent.\n"
+                + "A maid that really falls more than 1.5 blocks always smashes, as a player does. Needs a restart.", 0, 100);
+        smashChance = Math.max(0, Math.min(100, p.getInt()));
+        p = cfg.get(CATEGORY, "smashHeight", 3.0, "The fall a maid's chance smash hits as, in blocks. 3 adds 12 damage, 8 adds 22.\n"
+                + "Density adds 0.5 per block per level, as for a player. Needs a restart.", 2.0, 64.0);
+        smashHeight = Math.max(2.0, Math.min(64.0, p.getDouble()));
+        // Always: Forge reloads the file without its comments and writes it again at start, so ours go back in here.
+        cfg.save();
+    }
+
+    /** Forge's own Configuration for this mod's {@code @Config} file (package-private in ConfigManager). */
+    @Nullable
+    private static Configuration forgeConfiguration() {
+        try {
+            Method m = ConfigManager.class.getDeclaredMethod("getConfiguration", String.class, String.class);
+            m.setAccessible(true);
+            return (Configuration) m.invoke(null, TrickyTrialsBackport.MOD_ID, TrickyTrialsBackport.MOD_ID);
+        } catch (ReflectiveOperationException | RuntimeException e) {
+            TrickyTrialsBackport.LOGGER.warn("LittleMaidMob compat: cannot reach Forge's configuration", e);
+            return null;
+        }
     }
 
     /** @return which trigger list took the mace, or one that already had it */
@@ -200,11 +254,11 @@ public final class LittleMaidMace {
             }
             boolean made = false;
             if (!ItemMace.canSmash(maid)) {
-                int chance = ModConfig.mace.littleMaid.smashChance;
+                int chance = smashChance;
                 if (chance <= 0 || maid.getRNG().nextInt(100) >= chance) {
                     return;
                 }
-                maid.fallDistance = (float) Math.max(ModConfig.mace.littleMaid.smashHeight, ItemMace.SMASH_FALL + 0.01);
+                maid.fallDistance = (float) Math.max(smashHeight, ItemMace.SMASH_FALL + 0.01);
                 made = true;
             }
             synchronized (SMASHING) {

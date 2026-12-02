@@ -21,12 +21,11 @@ Needs Backport Core 1.6.0 or newer.
 
 *   **Biome weights**: `biomes.weights` sets how often the pale garden generates (`pale_garden=1` is the default, 2 doubles it, 0 turns it off). Only newly generated chunks change. Caves & Cliffs' 1.18 worlds place it by 1.21.4's climate instead.
 *   **Trial chambers for modpacks**: packs can add trial spawner configs and loot tables in 1.21's format under `config/trickytrialsbackport/trials/`, and a new `chambers.json` decides which configs a chamber's spawners use and what its vaults give and take, per biome or dimension. Mobs can be any mod's, with NBT and gear from equipment loot tables. Loot tables gain `set_data`, `set_nbt` and `set_name` for 1.12.2 items. Every file is checked at server start and problems are logged by file and field; a broken file no longer stops a spawner. Mods get the same through `TrialChambersApi` and four events. Guide: docs/TRIAL_CHAMBERS_MODPACKS.md.
-*   **LittleMaidMob compat**: with LittleMaidReengaged, a mace in a maid's hand slot makes her a fencer, like a sword. Maids don't jump, so 25% of her mace hits smash as if from a 3-block fall (+12 damage, Density adds to it), with the smash sound and knockback, which never reaches her master or other maids. A maid that really falls smashes as a player does. Settings under Mace: Smash Chance and Smash Height.
+*   LittleMaidMob: fencer maids use the mace (config file only).
 *   Fixed: in third person the spear stayed upright while charging. It now lowers to point forward like a lance, sways, and comes back up when the charge runs out, as in 1.21.11. A jab also thrusts the spear itself, and a charge hit jolts it.
 *   A player holding a spear holds it in the spear pose, upright with the arm forward, as in 1.21.11.
 *   Fixed: with Nether Update Backport installed, generating the Nether near a nether fossil crashed the game (so players couldn't enter the Nether) unless the happy ghast was turned off.
 *   With Dynamic Trees - Backport: where Dynamic Trees refuses a tree's spot (its soil, no room), worldgen leaves it empty, as Dynamic Trees' own worldgen does, instead of placing a static pale oak there.
-*   LittleMaidMob: if a maid's friend-or-foe check fails, her mace smashes spare everything but hostile mobs, and the log says so once.
 
 Needs Backport Core 1.5.1 or newer.
 

@@ -1297,11 +1297,66 @@ final class ClientScenes {
             if (this.settings != null) {
                 ok(this.mc.currentScreen == this.settings, "settings: it stays open and draws: " + this.mc.currentScreen);
                 shot("settings.png");
+                searchSettings("mace");
+            }
+            return 10;
+        });
+        // The LittleMaidMob compat is edited in the .cfg file only: searching finds the mace's settings but none of it.
+        this.steps.add(() -> {
+            if (this.settings != null) {
+                shot("settings-search-mace.png");
+                searchSettings("littlemaid");
+            }
+            return 10;
+        });
+        this.steps.add(() -> {
+            if (this.settings != null) {
+                shot("settings-search-littlemaid.png");
+                ok(!settingsMention("littlemaid") && !settingsMention("smash"), "settings: no LittleMaidMob entry on the screen");
             }
             this.mc.displayGuiScreen(null);
             return 5;
         });
     }
+    /** Types a query into Backport Core's settings search box, as the player would. */
+    private void searchSettings(String query) {
+        try {
+            java.lang.reflect.Field f = this.settings.getClass().getDeclaredField("search");
+            f.setAccessible(true);
+            net.minecraft.client.gui.GuiTextField box = (net.minecraft.client.gui.GuiTextField) f.get(this.settings);
+            box.setText("");
+            box.setFocused(true);
+            java.lang.reflect.Method key = GuiScreen.class.getDeclaredMethod("keyTyped", char.class, int.class);
+            key.setAccessible(true);
+            key.invoke(this.settings, '\b', org.lwjgl.input.Keyboard.KEY_BACK);
+            for (char ch : query.toCharArray()) {
+                key.invoke(this.settings, ch, 0);
+            }
+        } catch (ReflectiveOperationException | RuntimeException e) {
+            ok(false, "settings: search for " + query + ": " + e);
+        }
+    }
+
+    /** @return whether any setting or group on this mod's settings page has {@code word} in its path, name or key */
+    private static boolean settingsMention(String word) {
+        com.exiledradio.backportcore.settings.SettingsModel.Page page =
+                com.exiledradio.backportcore.settings.BackportSettings.page(TrickyTrialsBackport.MOD_ID);
+        if (page == null) {
+            return true;
+        }
+        for (com.exiledradio.backportcore.settings.SettingsModel.Group g : page.groups) {
+            if (g.path.toLowerCase().contains(word) || String.valueOf(g.langKey).toLowerCase().contains(word)) {
+                return true;
+            }
+        }
+        for (com.exiledradio.backportcore.settings.SettingsModel.Entry e : page.entries) {
+            if (e.id.toLowerCase().contains(word) || e.name.toLowerCase().contains(word)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     // ---- the locator bar's player heads (locatorBar.playerHeads, off by default) ---------------------------------
 
     private static final UUID NEAR_HEAD = UUID.fromString("0f6e1a2b-0000-4000-8000-00000000a001");
