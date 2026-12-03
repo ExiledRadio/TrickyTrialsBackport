@@ -74,8 +74,9 @@ public final class LookAndFeel {
 
         Presentation.version("1.21.9");
 
+        // Core 1.7.0: the faces are Core's own copy (look/<version>/), byte for byte the ones this mod shipped.
         Presentation.version("1.21.11")
-                .panorama(ID + ":textures/gui/title/background/panorama_")
+                .panorama("backportcore:look/1.21.11/textures/gui/title/background/panorama_")
                 .panoramaOverlay(new ResourceLocation(ID, "textures/gui/title/background/panorama_overlay.png"));
     }
 

@@ -1,75 +1,75 @@
 {
   "block.tuff.break": {
     "sounds": [
-      "trickytrialsbackport:block/tuff/break1",
-      "trickytrialsbackport:block/tuff/break2",
-      "trickytrialsbackport:block/tuff/break3",
-      "trickytrialsbackport:block/tuff/break4"
+      "backportcore:modern/block/tuff/break1",
+      "backportcore:modern/block/tuff/break2",
+      "backportcore:modern/block/tuff/break3",
+      "backportcore:modern/block/tuff/break4"
     ],
     "subtitle": "subtitles.block.generic.break"
   },
   "block.tuff.step": {
     "sounds": [
-      "trickytrialsbackport:block/tuff/step1",
-      "trickytrialsbackport:block/tuff/step2",
-      "trickytrialsbackport:block/tuff/step3",
-      "trickytrialsbackport:block/tuff/step4",
-      "trickytrialsbackport:block/tuff/step5",
-      "trickytrialsbackport:block/tuff/step6"
+      "backportcore:modern/block/tuff/step1",
+      "backportcore:modern/block/tuff/step2",
+      "backportcore:modern/block/tuff/step3",
+      "backportcore:modern/block/tuff/step4",
+      "backportcore:modern/block/tuff/step5",
+      "backportcore:modern/block/tuff/step6"
     ],
     "subtitle": "subtitles.block.generic.footsteps"
   },
   "block.tuff.place": {
     "sounds": [
-      "trickytrialsbackport:block/tuff/break1",
-      "trickytrialsbackport:block/tuff/break2",
-      "trickytrialsbackport:block/tuff/break3",
-      "trickytrialsbackport:block/tuff/break4"
+      "backportcore:modern/block/tuff/break1",
+      "backportcore:modern/block/tuff/break2",
+      "backportcore:modern/block/tuff/break3",
+      "backportcore:modern/block/tuff/break4"
     ],
     "subtitle": "subtitles.block.generic.place"
   },
   "block.tuff.hit": {
     "sounds": [
-      "trickytrialsbackport:block/tuff/step1",
-      "trickytrialsbackport:block/tuff/step2",
-      "trickytrialsbackport:block/tuff/step3",
-      "trickytrialsbackport:block/tuff/step4",
-      "trickytrialsbackport:block/tuff/step5",
-      "trickytrialsbackport:block/tuff/step6"
+      "backportcore:modern/block/tuff/step1",
+      "backportcore:modern/block/tuff/step2",
+      "backportcore:modern/block/tuff/step3",
+      "backportcore:modern/block/tuff/step4",
+      "backportcore:modern/block/tuff/step5",
+      "backportcore:modern/block/tuff/step6"
     ],
     "subtitle": "subtitles.block.generic.hit"
   },
   "block.tuff.fall": {
     "sounds": [
-      "trickytrialsbackport:block/tuff/step1",
-      "trickytrialsbackport:block/tuff/step2",
-      "trickytrialsbackport:block/tuff/step3",
-      "trickytrialsbackport:block/tuff/step4",
-      "trickytrialsbackport:block/tuff/step5",
-      "trickytrialsbackport:block/tuff/step6"
+      "backportcore:modern/block/tuff/step1",
+      "backportcore:modern/block/tuff/step2",
+      "backportcore:modern/block/tuff/step3",
+      "backportcore:modern/block/tuff/step4",
+      "backportcore:modern/block/tuff/step5",
+      "backportcore:modern/block/tuff/step6"
     ],
     "subtitle": "subtitles.trickytrialsbackport.block.generic.fall"
   },
   "block.polished_tuff.break": {
     "sounds": [
       {
-        "name": "trickytrialsbackport:block/tuff/break1",
+        "name": "backportcore:modern/block/tuff/break1",
         "pitch": 1.2
       },
       {
-        "name": "trickytrialsbackport:block/tuff/break2",
+        "name": "backportcore:modern/block/tuff/break2",
         "pitch": 1.2
       },
       {
-        "name": "trickytrialsbackport:block/tuff/break3",
+        "name": "backportcore:modern/block/tuff/break3",
         "pitch": 1.2
       },
       {
-        "name": "trickytrialsbackport:block/tuff/break4",
+        "name": "backportcore:modern/block/tuff/break4",
         "pitch": 1.2
       },
       {
-        "name": "trickytrialsbackport:block/tuff/break5",
+        "name": "backportcore:modern/block/tuff/break5",
         "pitch": 1.2
       }
     ],
@@ -78,27 +78,27 @@
   "block.polished_tuff.step": {
     "sounds": [
       {
-        "name": "trickytrialsbackport:block/tuff/step1",
+        "name": "backportcore:modern/block/tuff/step1",
         "pitch": 1.2
       },
       {
-        "name": "trickytrialsbackport:block/tuff/step2",
+        "name": "backportcore:modern/block/tuff/step2",
         "pitch": 1.2
       },
       {
-        "name": "trickytrialsbackport:block/tuff/step3",
+        "name": "backportcore:modern/block/tuff/step3",
         "pitch": 1.2
       },
       {
-        "name": "trickytrialsbackport:block/tuff/step4",
+        "name": "backportcore:modern/block/tuff/step4",
         "pitch": 1.2
       },
       {
-        "name": "trickytrialsbackport:block/tuff/step5",
+        "name": "backportcore:modern/block/tuff/step5",
         "pitch": 1.2
       },
       {
-        "name": "trickytrialsbackport:block/tuff/step6",
+        "name": "backportcore:modern/block/tuff/step6",
         "pitch": 1.2
       }
     ],
@@ -107,23 +107,23 @@
   "block.polished_tuff.place": {
     "sounds": [
       {
-        "name": "trickytrialsbackport:block/tuff/break1",
+        "name": "backportcore:modern/block/tuff/break1",
         "pitch": 1.2
       },
       {
-        "name": "trickytrialsbackport:block/tuff/break2",
+        "name": "backportcore:modern/block/tuff/break2",
         "pitch": 1.2
       },
       {
-        "name": "trickytrialsbackport:block/tuff/break3",
+        "name": "backportcore:modern/block/tuff/break3",
         "pitch": 1.2
       },
       {
-        "name": "trickytrialsbackport:block/tuff/break4",
+        "name": "backportcore:modern/block/tuff/break4",
         "pitch": 1.2
       },
       {
-        "name": "trickytrialsbackport:block/tuff/break5",
+        "name": "backportcore:modern/block/tuff/break5",
         "pitch": 1.2
       }
     ],
@@ -132,27 +132,27 @@
   "block.polished_tuff.hit": {
     "sounds": [
       {
-        "name": "trickytrialsbackport:block/tuff/step1",
+        "name": "backportcore:modern/block/tuff/step1",
         "pitch": 1.2
       },
       {
-        "name": "trickytrialsbackport:block/tuff/step2",
+        "name": "backportcore:modern/block/tuff/step2",
         "pitch": 1.2
       },
       {
-        "name": "trickytrialsbackport:block/tuff/step3",
+        "name": "backportcore:modern/block/tuff/step3",
         "pitch": 1.2
       },
       {
-        "name": "trickytrialsbackport:block/tuff/step4",
+        "name": "backportcore:modern/block/tuff/step4",
         "pitch": 1.2
       },
       {
-        "name": "trickytrialsbackport:block/tuff/step5",
+        "name": "backportcore:modern/block/tuff/step5",
         "pitch": 1.2
       },
       {
-        "name": "trickytrialsbackport:block/tuff/step6",
+        "name": "backportcore:modern/block/tuff/step6",
         "pitch": 1.2
       }
     ],
@@ -161,27 +161,27 @@
   "block.polished_tuff.fall": {
     "sounds": [
       {
-        "name": "trickytrialsbackport:block/tuff/step1",
+        "name": "backportcore:modern/block/tuff/step1",
         "pitch": 1.2
       },
       {
-        "name": "trickytrialsbackport:block/tuff/step2",
+        "name": "backportcore:modern/block/tuff/step2",
         "pitch": 1.2
       },
       {
-        "name": "trickytrialsbackport:block/tuff/step3",
+        "name": "backportcore:modern/block/tuff/step3",
         "pitch": 1.2
       },
       {
-        "name": "trickytrialsbackport:block/tuff/step4",
+        "name": "backportcore:modern/block/tuff/step4",
         "pitch": 1.2
       },
       {
-        "name": "trickytrialsbackport:block/tuff/step5",
+        "name": "backportcore:modern/block/tuff/step5",
         "pitch": 1.2
       },
       {
-        "name": "trickytrialsbackport:block/tuff/step6",
+        "name": "backportcore:modern/block/tuff/step6",
         "pitch": 1.2
       }
     ],
@@ -189,54 +189,54 @@
   },
   "block.tuff_bricks.break": {
     "sounds": [
-      "trickytrialsbackport:block/tuff_bricks/place1",
-      "trickytrialsbackport:block/tuff_bricks/place2",
-      "trickytrialsbackport:block/tuff_bricks/place3",
-      "trickytrialsbackport:block/tuff_bricks/place4",
-      "trickytrialsbackport:block/tuff_bricks/place5"
+      "backportcore:modern/block/tuff_bricks/place1",
+      "backportcore:modern/block/tuff_bricks/place2",
+      "backportcore:modern/block/tuff_bricks/place3",
+      "backportcore:modern/block/tuff_bricks/place4",
+      "backportcore:modern/block/tuff_bricks/place5"
     ],
     "subtitle": "subtitles.block.generic.break"
   },
   "block.tuff_bricks.step": {
     "sounds": [
-      "trickytrialsbackport:block/tuff_bricks/step1",
-      "trickytrialsbackport:block/tuff_bricks/step2",
-      "trickytrialsbackport:block/tuff_bricks/step3",
-      "trickytrialsbackport:block/tuff_bricks/step4",
-      "trickytrialsbackport:block/tuff_bricks/step5",
-      "trickytrialsbackport:block/tuff_bricks/step6"
+      "backportcore:modern/block/tuff_bricks/step1",
+      "backportcore:modern/block/tuff_bricks/step2",
+      "backportcore:modern/block/tuff_bricks/step3",
+      "backportcore:modern/block/tuff_bricks/step4",
+      "backportcore:modern/block/tuff_bricks/step5",
+      "backportcore:modern/block/tuff_bricks/step6"
     ],
     "subtitle": "subtitles.block.generic.footsteps"
   },
   "block.tuff_bricks.place": {
     "sounds": [
-      "trickytrialsbackport:block/tuff_bricks/place1",
-      "trickytrialsbackport:block/tuff_bricks/place2",
-      "trickytrialsbackport:block/tuff_bricks/place3",
-      "trickytrialsbackport:block/tuff_bricks/place4",
-      "trickytrialsbackport:block/tuff_bricks/place5"
+      "backportcore:modern/block/tuff_bricks/place1",
+      "backportcore:modern/block/tuff_bricks/place2",
+      "backportcore:modern/block/tuff_bricks/place3",
+      "backportcore:modern/block/tuff_bricks/place4",
+      "backportcore:modern/block/tuff_bricks/place5"
     ],
     "subtitle": "subtitles.block.generic.place"
   },
   "block.tuff_bricks.hit": {
     "sounds": [
-      "trickytrialsbackport:block/tuff_bricks/step1",
-      "trickytrialsbackport:block/tuff_bricks/step2",
-      "trickytrialsbackport:block/tuff_bricks/step3",
-      "trickytrialsbackport:block/tuff_bricks/step4",
-      "trickytrialsbackport:block/tuff_bricks/step5",
-      "trickytrialsbackport:block/tuff_bricks/step6"
+      "backportcore:modern/block/tuff_bricks/step1",
+      "backportcore:modern/block/tuff_bricks/step2",
+      "backportcore:modern/block/tuff_bricks/step3",
+      "backportcore:modern/block/tuff_bricks/step4",
+      "backportcore:modern/block/tuff_bricks/step5",
+      "backportcore:modern/block/tuff_bricks/step6"
     ],
     "subtitle": "subtitles.block.generic.hit"
   },
   "block.tuff_bricks.fall": {
     "sounds": [
-      "trickytrialsbackport:block/tuff_bricks/step1",
-      "trickytrialsbackport:block/tuff_bricks/step2",
-      "trickytrialsbackport:block/tuff_bricks/step3",
-      "trickytrialsbackport:block/tuff_bricks/step4",
-      "trickytrialsbackport:block/tuff_bricks/step5",
-      "trickytrialsbackport:block/tuff_bricks/step6"
+      "backportcore:modern/block/tuff_bricks/step1",
+      "backportcore:modern/block/tuff_bricks/step2",
+      "backportcore:modern/block/tuff_bricks/step3",
+      "backportcore:modern/block/tuff_bricks/step4",
+      "backportcore:modern/block/tuff_bricks/step5",
+      "backportcore:modern/block/tuff_bricks/step6"
     ],
     "subtitle": "subtitles.trickytrialsbackport.block.generic.fall"
   },
@@ -405,7 +405,7 @@
   },
   "entity.wind_charge.throw": {
     "sounds": [
-      "trickytrialsbackport:random/bow"
+      "backportcore:shared/random/bow"
     ],
     "subtitle": "subtitles.trickytrialsbackport.entity.wind_charge.throw"
   },
@@ -431,46 +431,46 @@
   },
   "block.heavy_core.break": {
     "sounds": [
-      "trickytrialsbackport:block/heavy_core/break1",
-      "trickytrialsbackport:block/heavy_core/break2",
-      "trickytrialsbackport:block/heavy_core/break3",
-      "trickytrialsbackport:block/heavy_core/break4"
+      "backportcore:modern/block/heavy_core/break1",
+      "backportcore:modern/block/heavy_core/break2",
+      "backportcore:modern/block/heavy_core/break3",
+      "backportcore:modern/block/heavy_core/break4"
     ],
     "subtitle": "subtitles.block.generic.break"
   },
   "block.heavy_core.fall": {
     "sounds": [
-      "trickytrialsbackport:block/heavy_core/step1",
-      "trickytrialsbackport:block/heavy_core/step2",
-      "trickytrialsbackport:block/heavy_core/step3",
-      "trickytrialsbackport:block/heavy_core/step4"
+      "backportcore:modern/block/heavy_core/step1",
+      "backportcore:modern/block/heavy_core/step2",
+      "backportcore:modern/block/heavy_core/step3",
+      "backportcore:modern/block/heavy_core/step4"
     ],
     "subtitle": "subtitles.trickytrialsbackport.block.generic.fall"
   },
   "block.heavy_core.hit": {
     "sounds": [
-      "trickytrialsbackport:block/heavy_core/step1",
-      "trickytrialsbackport:block/heavy_core/step2",
-      "trickytrialsbackport:block/heavy_core/step3",
-      "trickytrialsbackport:block/heavy_core/step4"
+      "backportcore:modern/block/heavy_core/step1",
+      "backportcore:modern/block/heavy_core/step2",
+      "backportcore:modern/block/heavy_core/step3",
+      "backportcore:modern/block/heavy_core/step4"
     ],
     "subtitle": "subtitles.block.generic.hit"
   },
   "block.heavy_core.place": {
     "sounds": [
-      "trickytrialsbackport:block/heavy_core/break1",
-      "trickytrialsbackport:block/heavy_core/break2",
-      "trickytrialsbackport:block/heavy_core/break3",
-      "trickytrialsbackport:block/heavy_core/break4"
+      "backportcore:modern/block/heavy_core/break1",
+      "backportcore:modern/block/heavy_core/break2",
+      "backportcore:modern/block/heavy_core/break3",
+      "backportcore:modern/block/heavy_core/break4"
     ],
     "subtitle": "subtitles.block.generic.place"
   },
   "block.heavy_core.step": {
     "sounds": [
-      "trickytrialsbackport:block/heavy_core/step1",
-      "trickytrialsbackport:block/heavy_core/step2",
-      "trickytrialsbackport:block/heavy_core/step3",
-      "trickytrialsbackport:block/heavy_core/step4"
+      "backportcore:modern/block/heavy_core/step1",
+      "backportcore:modern/block/heavy_core/step2",
+      "backportcore:modern/block/heavy_core/step3",
+      "backportcore:modern/block/heavy_core/step4"
     ],
     "subtitle": "subtitles.block.generic.footsteps"
   },
@@ -537,52 +537,52 @@
   },
   "block.copper.break": {
     "sounds": [
-      "trickytrialsbackport:block/copper/break1",
-      "trickytrialsbackport:block/copper/break2",
-      "trickytrialsbackport:block/copper/break3",
-      "trickytrialsbackport:block/copper/break4"
+      "backportcore:modern/block/copper/break1",
+      "backportcore:modern/block/copper/break2",
+      "backportcore:modern/block/copper/break3",
+      "backportcore:modern/block/copper/break4"
     ],
     "subtitle": "subtitles.block.generic.break"
   },
   "block.copper.step": {
     "sounds": [
-      "trickytrialsbackport:block/copper/step1",
-      "trickytrialsbackport:block/copper/step2",
-      "trickytrialsbackport:block/copper/step3",
-      "trickytrialsbackport:block/copper/step4",
-      "trickytrialsbackport:block/copper/step5",
-      "trickytrialsbackport:block/copper/step6"
+      "backportcore:modern/block/copper/step1",
+      "backportcore:modern/block/copper/step2",
+      "backportcore:modern/block/copper/step3",
+      "backportcore:modern/block/copper/step4",
+      "backportcore:modern/block/copper/step5",
+      "backportcore:modern/block/copper/step6"
     ],
     "subtitle": "subtitles.block.generic.footsteps"
   },
   "block.copper.place": {
     "sounds": [
-      "trickytrialsbackport:block/copper/break1",
-      "trickytrialsbackport:block/copper/break2",
-      "trickytrialsbackport:block/copper/break3",
-      "trickytrialsbackport:block/copper/break4"
+      "backportcore:modern/block/copper/break1",
+      "backportcore:modern/block/copper/break2",
+      "backportcore:modern/block/copper/break3",
+      "backportcore:modern/block/copper/break4"
     ],
     "subtitle": "subtitles.block.generic.place"
   },
   "block.copper.hit": {
     "sounds": [
-      "trickytrialsbackport:block/copper/step1",
-      "trickytrialsbackport:block/copper/step2",
-      "trickytrialsbackport:block/copper/step3",
-      "trickytrialsbackport:block/copper/step4",
-      "trickytrialsbackport:block/copper/step5",
-      "trickytrialsbackport:block/copper/step6"
+      "backportcore:modern/block/copper/step1",
+      "backportcore:modern/block/copper/step2",
+      "backportcore:modern/block/copper/step3",
+      "backportcore:modern/block/copper/step4",
+      "backportcore:modern/block/copper/step5",
+      "backportcore:modern/block/copper/step6"
     ],
     "subtitle": "subtitles.block.generic.hit"
   },
   "block.copper.fall": {
     "sounds": [
-      "trickytrialsbackport:block/copper/step1",
-      "trickytrialsbackport:block/copper/step2",
-      "trickytrialsbackport:block/copper/step3",
-      "trickytrialsbackport:block/copper/step4",
-      "trickytrialsbackport:block/copper/step5",
-      "trickytrialsbackport:block/copper/step6"
+      "backportcore:modern/block/copper/step1",
+      "backportcore:modern/block/copper/step2",
+      "backportcore:modern/block/copper/step3",
+      "backportcore:modern/block/copper/step4",
+      "backportcore:modern/block/copper/step5",
+      "backportcore:modern/block/copper/step6"
     ],
     "subtitle": "subtitles.trickytrialsbackport.block.generic.fall"
   },
@@ -658,56 +658,56 @@
   },
   "block.copper_grate.break": {
     "sounds": [
-      "trickytrialsbackport:block/copper_grate/break1",
-      "trickytrialsbackport:block/copper_grate/break2",
-      "trickytrialsbackport:block/copper_grate/break3",
-      "trickytrialsbackport:block/copper_grate/break4"
+      "backportcore:modern/block/copper_grate/break1",
+      "backportcore:modern/block/copper_grate/break2",
+      "backportcore:modern/block/copper_grate/break3",
+      "backportcore:modern/block/copper_grate/break4"
     ],
     "subtitle": "subtitles.block.generic.break"
   },
   "block.copper_grate.step": {
     "sounds": [
-      "trickytrialsbackport:block/copper_grate/step1",
-      "trickytrialsbackport:block/copper_grate/step2",
-      "trickytrialsbackport:block/copper_grate/step3",
-      "trickytrialsbackport:block/copper_grate/step4",
-      "trickytrialsbackport:block/copper_grate/step5",
-      "trickytrialsbackport:block/copper_grate/step6"
+      "backportcore:modern/block/copper_grate/step1",
+      "backportcore:modern/block/copper_grate/step2",
+      "backportcore:modern/block/copper_grate/step3",
+      "backportcore:modern/block/copper_grate/step4",
+      "backportcore:modern/block/copper_grate/step5",
+      "backportcore:modern/block/copper_grate/step6"
     ],
     "subtitle": "subtitles.block.generic.footsteps"
   },
   "block.copper_grate.place": {
     "sounds": [
-      "trickytrialsbackport:block/copper_grate/break1",
+      "backportcore:modern/block/copper_grate/break1",
       {
-        "name": "trickytrialsbackport:block/copper_grate/break1",
+        "name": "backportcore:modern/block/copper_grate/break1",
         "pitch": 0.95
       },
-      "trickytrialsbackport:block/copper_grate/break2",
-      "trickytrialsbackport:block/copper_grate/break3",
-      "trickytrialsbackport:block/copper_grate/break4"
+      "backportcore:modern/block/copper_grate/break2",
+      "backportcore:modern/block/copper_grate/break3",
+      "backportcore:modern/block/copper_grate/break4"
     ],
     "subtitle": "subtitles.block.generic.place"
   },
   "block.copper_grate.hit": {
     "sounds": [
-      "trickytrialsbackport:block/copper_grate/step1",
-      "trickytrialsbackport:block/copper_grate/step2",
-      "trickytrialsbackport:block/copper_grate/step3",
-      "trickytrialsbackport:block/copper_grate/step4",
-      "trickytrialsbackport:block/copper_grate/step5",
-      "trickytrialsbackport:block/copper_grate/step6"
+      "backportcore:modern/block/copper_grate/step1",
+      "backportcore:modern/block/copper_grate/step2",
+      "backportcore:modern/block/copper_grate/step3",
+      "backportcore:modern/block/copper_grate/step4",
+      "backportcore:modern/block/copper_grate/step5",
+      "backportcore:modern/block/copper_grate/step6"
     ],
     "subtitle": "subtitles.block.generic.hit"
   },
   "block.copper_grate.fall": {
     "sounds": [
-      "trickytrialsbackport:block/copper_grate/step1",
-      "trickytrialsbackport:block/copper_grate/step2",
-      "trickytrialsbackport:block/copper_grate/step3",
-      "trickytrialsbackport:block/copper_grate/step4",
-      "trickytrialsbackport:block/copper_grate/step5",
-      "trickytrialsbackport:block/copper_grate/step6"
+      "backportcore:modern/block/copper_grate/step1",
+      "backportcore:modern/block/copper_grate/step2",
+      "backportcore:modern/block/copper_grate/step3",
+      "backportcore:modern/block/copper_grate/step4",
+      "backportcore:modern/block/copper_grate/step5",
+      "backportcore:modern/block/copper_grate/step6"
     ],
     "subtitle": "subtitles.trickytrialsbackport.block.generic.fall"
   },
@@ -1234,65 +1234,40 @@
     "subtitle": "subtitles.block.generic.place"
   },
   "music_disc.creator": {
-    "sounds": [
-      {
-        "name": "trickytrialsbackport:records/creator",
-        "stream": true
-      }
-    ]
+    "sounds": []
   },
   "music_disc.creator_music_box": {
-    "sounds": [
-      {
-        "name": "trickytrialsbackport:records/creator_music_box",
-        "stream": true
-      }
-    ]
+    "sounds": []
   },
   "music_disc.precipice": {
-    "sounds": [
-      {
-        "name": "trickytrialsbackport:records/precipice",
-        "stream": true
-      }
-    ]
+    "sounds": []
   },
   "music_disc.tears": {
-    "sounds": [
-      {
-        "name": "trickytrialsbackport:records/tears",
-        "stream": true
-      }
-    ]
+    "sounds": []
   },
   "music_disc.lava_chicken": {
-    "sounds": [
-      {
-        "name": "trickytrialsbackport:records/lava_chicken",
-        "stream": true
-      }
-    ]
+    "sounds": []
   },
   "block.moss.break": {
     "sounds": [
       {
-        "name": "trickytrialsbackport:block/moss/break1",
+        "name": "backportcore:modern/block/moss/break1",
         "volume": 0.95
       },
       {
-        "name": "trickytrialsbackport:block/moss/break2",
+        "name": "backportcore:modern/block/moss/break2",
         "volume": 0.93
       },
       {
-        "name": "trickytrialsbackport:block/moss/break3",
+        "name": "backportcore:modern/block/moss/break3",
         "volume": 0.93
       },
       {
-        "name": "trickytrialsbackport:block/moss/break4",
+        "name": "backportcore:modern/block/moss/break4",
         "volume": 0.93
       },
       {
-        "name": "trickytrialsbackport:block/moss/break5",
+        "name": "backportcore:modern/block/moss/break5",
         "volume": 0.93
       }
     ],
@@ -1300,35 +1275,35 @@
   },
   "block.moss.step": {
     "sounds": [
-      "trickytrialsbackport:block/moss/step1",
-      "trickytrialsbackport:block/moss/step2",
-      "trickytrialsbackport:block/moss/step3",
-      "trickytrialsbackport:block/moss/step4",
-      "trickytrialsbackport:block/moss/step5",
-      "trickytrialsbackport:block/moss/step6"
+      "backportcore:modern/block/moss/step1",
+      "backportcore:modern/block/moss/step2",
+      "backportcore:modern/block/moss/step3",
+      "backportcore:modern/block/moss/step4",
+      "backportcore:modern/block/moss/step5",
+      "backportcore:modern/block/moss/step6"
     ],
     "subtitle": "subtitles.block.generic.footsteps"
   },
   "block.moss.place": {
     "sounds": [
       {
-        "name": "trickytrialsbackport:block/moss/break1",
+        "name": "backportcore:modern/block/moss/break1",
         "volume": 0.93
       },
       {
-        "name": "trickytrialsbackport:block/moss/break2",
+        "name": "backportcore:modern/block/moss/break2",
         "volume": 0.93
       },
       {
-        "name": "trickytrialsbackport:block/moss/break3",
+        "name": "backportcore:modern/block/moss/break3",
         "volume": 0.93
       },
       {
-        "name": "trickytrialsbackport:block/moss/break4",
+        "name": "backportcore:modern/block/moss/break4",
         "volume": 0.93
       },
       {
-        "name": "trickytrialsbackport:block/moss/break5",
+        "name": "backportcore:modern/block/moss/break5",
         "volume": 0.93
       }
     ],
@@ -1336,50 +1311,50 @@
   },
   "block.moss.hit": {
     "sounds": [
-      "trickytrialsbackport:block/moss/step1",
-      "trickytrialsbackport:block/moss/step2",
-      "trickytrialsbackport:block/moss/step3",
-      "trickytrialsbackport:block/moss/step4",
-      "trickytrialsbackport:block/moss/step5",
-      "trickytrialsbackport:block/moss/step6"
+      "backportcore:modern/block/moss/step1",
+      "backportcore:modern/block/moss/step2",
+      "backportcore:modern/block/moss/step3",
+      "backportcore:modern/block/moss/step4",
+      "backportcore:modern/block/moss/step5",
+      "backportcore:modern/block/moss/step6"
     ],
     "subtitle": "subtitles.block.generic.hit"
   },
   "block.moss.fall": {
     "sounds": [
-      "trickytrialsbackport:block/moss/step1",
-      "trickytrialsbackport:block/moss/step2",
-      "trickytrialsbackport:block/moss/step3",
-      "trickytrialsbackport:block/moss/step4",
-      "trickytrialsbackport:block/moss/step5",
-      "trickytrialsbackport:block/moss/step6"
+      "backportcore:modern/block/moss/step1",
+      "backportcore:modern/block/moss/step2",
+      "backportcore:modern/block/moss/step3",
+      "backportcore:modern/block/moss/step4",
+      "backportcore:modern/block/moss/step5",
+      "backportcore:modern/block/moss/step6"
     ],
     "subtitle": "subtitles.trickytrialsbackport.block.generic.fall"
   },
   "block.moss_carpet.break": {
     "sounds": [
       {
-        "name": "trickytrialsbackport:block/moss/break1",
+        "name": "backportcore:modern/block/moss/break1",
         "pitch": 1.1,
         "volume": 0.9
       },
       {
-        "name": "trickytrialsbackport:block/moss/break2",
+        "name": "backportcore:modern/block/moss/break2",
         "pitch": 1.1,
         "volume": 0.9
       },
       {
-        "name": "trickytrialsbackport:block/moss/break3",
+        "name": "backportcore:modern/block/moss/break3",
         "pitch": 1.1,
         "volume": 0.9
       },
       {
-        "name": "trickytrialsbackport:block/moss/break4",
+        "name": "backportcore:modern/block/moss/break4",
         "pitch": 1.1,
         "volume": 0.9
       },
       {
-        "name": "trickytrialsbackport:block/moss/break5",
+        "name": "backportcore:modern/block/moss/break5",
         "pitch": 1.1,
         "volume": 0.9
       }
@@ -1389,32 +1364,32 @@
   "block.moss_carpet.step": {
     "sounds": [
       {
-        "name": "trickytrialsbackport:block/moss/step1",
+        "name": "backportcore:modern/block/moss/step1",
         "pitch": 1.1,
         "volume": 0.9
       },
       {
-        "name": "trickytrialsbackport:block/moss/step2",
+        "name": "backportcore:modern/block/moss/step2",
         "pitch": 1.1,
         "volume": 0.9
       },
       {
-        "name": "trickytrialsbackport:block/moss/step3",
+        "name": "backportcore:modern/block/moss/step3",
         "pitch": 1.1,
         "volume": 0.9
       },
       {
-        "name": "trickytrialsbackport:block/moss/step4",
+        "name": "backportcore:modern/block/moss/step4",
         "pitch": 1.1,
         "volume": 0.9
       },
       {
-        "name": "trickytrialsbackport:block/moss/step5",
+        "name": "backportcore:modern/block/moss/step5",
         "pitch": 1.1,
         "volume": 0.9
       },
       {
-        "name": "trickytrialsbackport:block/moss/step6",
+        "name": "backportcore:modern/block/moss/step6",
         "pitch": 1.1,
         "volume": 0.9
       }
@@ -1424,27 +1399,27 @@
   "block.moss_carpet.place": {
     "sounds": [
       {
-        "name": "trickytrialsbackport:block/moss/break1",
+        "name": "backportcore:modern/block/moss/break1",
         "pitch": 1.1,
         "volume": 0.9
       },
       {
-        "name": "trickytrialsbackport:block/moss/break2",
+        "name": "backportcore:modern/block/moss/break2",
         "pitch": 1.1,
         "volume": 0.9
       },
       {
-        "name": "trickytrialsbackport:block/moss/break3",
+        "name": "backportcore:modern/block/moss/break3",
         "pitch": 1.1,
         "volume": 0.9
       },
       {
-        "name": "trickytrialsbackport:block/moss/break4",
+        "name": "backportcore:modern/block/moss/break4",
         "pitch": 1.1,
         "volume": 0.9
       },
       {
-        "name": "trickytrialsbackport:block/moss/break5",
+        "name": "backportcore:modern/block/moss/break5",
         "pitch": 1.1,
         "volume": 0.9
       }
@@ -1454,32 +1429,32 @@
   "block.moss_carpet.hit": {
     "sounds": [
       {
-        "name": "trickytrialsbackport:block/moss/step1",
+        "name": "backportcore:modern/block/moss/step1",
         "pitch": 1.1,
         "volume": 0.9
       },
       {
-        "name": "trickytrialsbackport:block/moss/step2",
+        "name": "backportcore:modern/block/moss/step2",
         "pitch": 1.1,
         "volume": 0.9
       },
       {
-        "name": "trickytrialsbackport:block/moss/step3",
+        "name": "backportcore:modern/block/moss/step3",
         "pitch": 1.1,
         "volume": 0.9
       },
       {
-        "name": "trickytrialsbackport:block/moss/step4",
+        "name": "backportcore:modern/block/moss/step4",
         "pitch": 1.1,
         "volume": 0.9
       },
       {
-        "name": "trickytrialsbackport:block/moss/step5",
+        "name": "backportcore:modern/block/moss/step5",
         "pitch": 1.1,
         "volume": 0.9
       },
       {
-        "name": "trickytrialsbackport:block/moss/step6",
+        "name": "backportcore:modern/block/moss/step6",
         "pitch": 1.1,
         "volume": 0.9
       }
@@ -1489,32 +1464,32 @@
   "block.moss_carpet.fall": {
     "sounds": [
       {
-        "name": "trickytrialsbackport:block/moss/step1",
+        "name": "backportcore:modern/block/moss/step1",
         "pitch": 1.1,
         "volume": 0.9
       },
       {
-        "name": "trickytrialsbackport:block/moss/step2",
+        "name": "backportcore:modern/block/moss/step2",
         "pitch": 1.1,
         "volume": 0.9
       },
       {
-        "name": "trickytrialsbackport:block/moss/step3",
+        "name": "backportcore:modern/block/moss/step3",
         "pitch": 1.1,
         "volume": 0.9
       },
       {
-        "name": "trickytrialsbackport:block/moss/step4",
+        "name": "backportcore:modern/block/moss/step4",
         "pitch": 1.1,
         "volume": 0.9
       },
       {
-        "name": "trickytrialsbackport:block/moss/step5",
+        "name": "backportcore:modern/block/moss/step5",
         "pitch": 1.1,
         "volume": 0.9
       },
       {
-        "name": "trickytrialsbackport:block/moss/step6",
+        "name": "backportcore:modern/block/moss/step6",
         "pitch": 1.1,
         "volume": 0.9
       }
@@ -1638,38 +1613,38 @@
   "item.axe.strip": {
     "sounds": [
       {
-        "name": "trickytrialsbackport:item/axe/strip1",
+        "name": "backportcore:shared/item/axe/strip1",
         "volume": 0.9
       },
       {
-        "name": "trickytrialsbackport:item/axe/strip1",
+        "name": "backportcore:shared/item/axe/strip1",
         "pitch": 0.85,
         "volume": 0.9
       },
       {
-        "name": "trickytrialsbackport:item/axe/strip2",
+        "name": "backportcore:shared/item/axe/strip2",
         "volume": 0.9
       },
       {
-        "name": "trickytrialsbackport:item/axe/strip2",
+        "name": "backportcore:shared/item/axe/strip2",
         "pitch": 0.85,
         "volume": 0.9
       },
       {
-        "name": "trickytrialsbackport:item/axe/strip3",
+        "name": "backportcore:shared/item/axe/strip3",
         "volume": 0.9
       },
       {
-        "name": "trickytrialsbackport:item/axe/strip3",
+        "name": "backportcore:shared/item/axe/strip3",
         "pitch": 0.85,
         "volume": 0.9
       },
       {
-        "name": "trickytrialsbackport:item/axe/strip4",
+        "name": "backportcore:shared/item/axe/strip4",
         "volume": 0.9
       },
       {
-        "name": "trickytrialsbackport:item/axe/strip4",
+        "name": "backportcore:shared/item/axe/strip4",
         "pitch": 0.85,
         "volume": 0.9
       }
@@ -1830,21 +1805,21 @@
   },
   "block.resin.break": {
     "sounds": [
-      "trickytrialsbackport:block/resin/resin_break1",
-      "trickytrialsbackport:block/resin/resin_break2",
-      "trickytrialsbackport:block/resin/resin_break3",
-      "trickytrialsbackport:block/resin/resin_break4",
-      "trickytrialsbackport:block/resin/resin_break5"
+      "backportcore:modern/block/resin/resin_break1",
+      "backportcore:modern/block/resin/resin_break2",
+      "backportcore:modern/block/resin/resin_break3",
+      "backportcore:modern/block/resin/resin_break4",
+      "backportcore:modern/block/resin/resin_break5"
     ],
     "subtitle": "subtitles.block.generic.break"
   },
   "block.resin.step": {
     "sounds": [
-      "trickytrialsbackport:block/resin/resin_step1",
-      "trickytrialsbackport:block/resin/resin_step2",
-      "trickytrialsbackport:block/resin/resin_step3",
-      "trickytrialsbackport:block/resin/resin_step4",
-      "trickytrialsbackport:block/resin/resin_step5"
+      "backportcore:modern/block/resin/resin_step1",
+      "backportcore:modern/block/resin/resin_step2",
+      "backportcore:modern/block/resin/resin_step3",
+      "backportcore:modern/block/resin/resin_step4",
+      "backportcore:modern/block/resin/resin_step5"
     ],
     "subtitle": "subtitles.block.generic.footsteps"
   },
@@ -1859,76 +1834,76 @@
   },
   "block.resin.fall": {
     "sounds": [
-      "trickytrialsbackport:block/resin/resin_fall"
+      "backportcore:modern/block/resin/resin_fall"
     ],
     "subtitle": "subtitles.trickytrialsbackport.block.generic.fall"
   },
   "block.resin_bricks.break": {
     "sounds": [
-      "trickytrialsbackport:block/resin_bricks/resin_brick_break"
+      "backportcore:modern/block/resin_bricks/resin_brick_break"
     ],
     "subtitle": "subtitles.block.generic.break"
   },
   "block.resin_bricks.step": {
     "sounds": [
-      "trickytrialsbackport:block/resin_bricks/resin_brick_step1",
-      "trickytrialsbackport:block/resin_bricks/resin_brick_step2",
-      "trickytrialsbackport:block/resin_bricks/resin_brick_step3",
-      "trickytrialsbackport:block/resin_bricks/resin_brick_step4",
-      "trickytrialsbackport:block/resin_bricks/resin_brick_step5"
+      "backportcore:modern/block/resin_bricks/resin_brick_step1",
+      "backportcore:modern/block/resin_bricks/resin_brick_step2",
+      "backportcore:modern/block/resin_bricks/resin_brick_step3",
+      "backportcore:modern/block/resin_bricks/resin_brick_step4",
+      "backportcore:modern/block/resin_bricks/resin_brick_step5"
     ],
     "subtitle": "subtitles.block.generic.footsteps"
   },
   "block.resin_bricks.place": {
     "sounds": [
-      "trickytrialsbackport:block/resin_bricks/resin_brick_place1",
-      "trickytrialsbackport:block/resin_bricks/resin_brick_place2",
-      "trickytrialsbackport:block/resin_bricks/resin_brick_place3",
-      "trickytrialsbackport:block/resin_bricks/resin_brick_place4",
-      "trickytrialsbackport:block/resin_bricks/resin_brick_place5"
+      "backportcore:modern/block/resin_bricks/resin_brick_place1",
+      "backportcore:modern/block/resin_bricks/resin_brick_place2",
+      "backportcore:modern/block/resin_bricks/resin_brick_place3",
+      "backportcore:modern/block/resin_bricks/resin_brick_place4",
+      "backportcore:modern/block/resin_bricks/resin_brick_place5"
     ],
     "subtitle": "subtitles.block.generic.place"
   },
   "block.resin_bricks.hit": {
     "sounds": [
-      "trickytrialsbackport:block/resin_bricks/resin_brick_hit1",
-      "trickytrialsbackport:block/resin_bricks/resin_brick_hit2",
-      "trickytrialsbackport:block/resin_bricks/resin_brick_hit3",
-      "trickytrialsbackport:block/resin_bricks/resin_brick_hit4",
-      "trickytrialsbackport:block/resin_bricks/resin_brick_hit5"
+      "backportcore:modern/block/resin_bricks/resin_brick_hit1",
+      "backportcore:modern/block/resin_bricks/resin_brick_hit2",
+      "backportcore:modern/block/resin_bricks/resin_brick_hit3",
+      "backportcore:modern/block/resin_bricks/resin_brick_hit4",
+      "backportcore:modern/block/resin_bricks/resin_brick_hit5"
     ],
     "subtitle": "subtitles.block.generic.hit"
   },
   "block.resin_bricks.fall": {
     "sounds": [
-      "trickytrialsbackport:block/resin_bricks/resin_brick_fall"
+      "backportcore:modern/block/resin_bricks/resin_brick_fall"
     ],
     "subtitle": "subtitles.trickytrialsbackport.block.generic.fall"
   },
   "block.pink_petals.break": {
     "sounds": [
       {
-        "name": "trickytrialsbackport:block/cherry_leaves/break1",
+        "name": "backportcore:modern/block/cherry_leaves/break1",
         "pitch": 1.2,
         "volume": 0.8
       },
       {
-        "name": "trickytrialsbackport:block/cherry_leaves/break2",
+        "name": "backportcore:modern/block/cherry_leaves/break2",
         "pitch": 1.2,
         "volume": 0.8
       },
       {
-        "name": "trickytrialsbackport:block/cherry_leaves/break3",
+        "name": "backportcore:modern/block/cherry_leaves/break3",
         "pitch": 1.2,
         "volume": 0.8
       },
       {
-        "name": "trickytrialsbackport:block/cherry_leaves/break4",
+        "name": "backportcore:modern/block/cherry_leaves/break4",
         "pitch": 1.2,
         "volume": 0.8
       },
       {
-        "name": "trickytrialsbackport:block/cherry_leaves/break5",
+        "name": "backportcore:modern/block/cherry_leaves/break5",
         "pitch": 1.2,
         "volume": 0.8
       }
@@ -1938,27 +1913,27 @@
   "block.pink_petals.step": {
     "sounds": [
       {
-        "name": "trickytrialsbackport:block/cherry_leaves/step1",
+        "name": "backportcore:modern/block/cherry_leaves/step1",
         "pitch": 1.2,
         "volume": 0.8
       },
       {
-        "name": "trickytrialsbackport:block/cherry_leaves/step2",
+        "name": "backportcore:modern/block/cherry_leaves/step2",
         "pitch": 1.2,
         "volume": 0.8
       },
       {
-        "name": "trickytrialsbackport:block/cherry_leaves/step3",
+        "name": "backportcore:modern/block/cherry_leaves/step3",
         "pitch": 1.2,
         "volume": 0.8
       },
       {
-        "name": "trickytrialsbackport:block/cherry_leaves/step4",
+        "name": "backportcore:modern/block/cherry_leaves/step4",
         "pitch": 1.2,
         "volume": 0.8
       },
       {
-        "name": "trickytrialsbackport:block/cherry_leaves/step5",
+        "name": "backportcore:modern/block/cherry_leaves/step5",
         "pitch": 1.2,
         "volume": 0.8
       }
@@ -1968,27 +1943,27 @@
   "block.pink_petals.place": {
     "sounds": [
       {
-        "name": "trickytrialsbackport:block/cherry_leaves/break1",
+        "name": "backportcore:modern/block/cherry_leaves/break1",
         "pitch": 1.2,
         "volume": 0.8
       },
       {
-        "name": "trickytrialsbackport:block/cherry_leaves/break2",
+        "name": "backportcore:modern/block/cherry_leaves/break2",
         "pitch": 1.2,
         "volume": 0.8
       },
       {
-        "name": "trickytrialsbackport:block/cherry_leaves/break3",
+        "name": "backportcore:modern/block/cherry_leaves/break3",
         "pitch": 1.2,
         "volume": 0.8
       },
       {
-        "name": "trickytrialsbackport:block/cherry_leaves/break4",
+        "name": "backportcore:modern/block/cherry_leaves/break4",
         "pitch": 1.2,
         "volume": 0.8
       },
       {
-        "name": "trickytrialsbackport:block/cherry_leaves/break5",
+        "name": "backportcore:modern/block/cherry_leaves/break5",
         "pitch": 1.2,
         "volume": 0.8
       }
@@ -1998,27 +1973,27 @@
   "block.pink_petals.hit": {
     "sounds": [
       {
-        "name": "trickytrialsbackport:block/cherry_leaves/step1",
+        "name": "backportcore:modern/block/cherry_leaves/step1",
         "pitch": 1.2,
         "volume": 0.8
       },
       {
-        "name": "trickytrialsbackport:block/cherry_leaves/step2",
+        "name": "backportcore:modern/block/cherry_leaves/step2",
         "pitch": 1.2,
         "volume": 0.8
       },
       {
-        "name": "trickytrialsbackport:block/cherry_leaves/step3",
+        "name": "backportcore:modern/block/cherry_leaves/step3",
         "pitch": 1.2,
         "volume": 0.8
       },
       {
-        "name": "trickytrialsbackport:block/cherry_leaves/step4",
+        "name": "backportcore:modern/block/cherry_leaves/step4",
         "pitch": 1.2,
         "volume": 0.8
       },
       {
-        "name": "trickytrialsbackport:block/cherry_leaves/step5",
+        "name": "backportcore:modern/block/cherry_leaves/step5",
         "pitch": 1.2,
         "volume": 0.8
       }
@@ -2028,27 +2003,27 @@
   "block.pink_petals.fall": {
     "sounds": [
       {
-        "name": "trickytrialsbackport:block/cherry_leaves/step1",
+        "name": "backportcore:modern/block/cherry_leaves/step1",
         "pitch": 1.2,
         "volume": 0.8
       },
       {
-        "name": "trickytrialsbackport:block/cherry_leaves/step2",
+        "name": "backportcore:modern/block/cherry_leaves/step2",
         "pitch": 1.2,
         "volume": 0.8
       },
       {
-        "name": "trickytrialsbackport:block/cherry_leaves/step3",
+        "name": "backportcore:modern/block/cherry_leaves/step3",
         "pitch": 1.2,
         "volume": 0.8
       },
       {
-        "name": "trickytrialsbackport:block/cherry_leaves/step4",
+        "name": "backportcore:modern/block/cherry_leaves/step4",
         "pitch": 1.2,
         "volume": 0.8
       },
       {
-        "name": "trickytrialsbackport:block/cherry_leaves/step5",
+        "name": "backportcore:modern/block/cherry_leaves/step5",
         "pitch": 1.2,
         "volume": 0.8
       }
@@ -2057,73 +2032,73 @@
   },
   "block.leaf_litter.break": {
     "sounds": [
-      "trickytrialsbackport:block/leaf_litter/break1",
-      "trickytrialsbackport:block/leaf_litter/break2",
-      "trickytrialsbackport:block/leaf_litter/break3",
-      "trickytrialsbackport:block/leaf_litter/break4",
-      "trickytrialsbackport:block/leaf_litter/break5"
+      "backportcore:modern/block/leaf_litter/break1",
+      "backportcore:modern/block/leaf_litter/break2",
+      "backportcore:modern/block/leaf_litter/break3",
+      "backportcore:modern/block/leaf_litter/break4",
+      "backportcore:modern/block/leaf_litter/break5"
     ],
     "subtitle": "subtitles.block.generic.break"
   },
   "block.leaf_litter.step": {
     "sounds": [
-      "trickytrialsbackport:block/leaf_litter/step1",
-      "trickytrialsbackport:block/leaf_litter/step2",
-      "trickytrialsbackport:block/leaf_litter/step3",
-      "trickytrialsbackport:block/leaf_litter/step4",
-      "trickytrialsbackport:block/leaf_litter/step5",
-      "trickytrialsbackport:block/leaf_litter/step6"
+      "backportcore:modern/block/leaf_litter/step1",
+      "backportcore:modern/block/leaf_litter/step2",
+      "backportcore:modern/block/leaf_litter/step3",
+      "backportcore:modern/block/leaf_litter/step4",
+      "backportcore:modern/block/leaf_litter/step5",
+      "backportcore:modern/block/leaf_litter/step6"
     ],
     "subtitle": "subtitles.block.generic.footsteps"
   },
   "block.leaf_litter.place": {
     "sounds": [
-      "trickytrialsbackport:block/leaf_litter/place1",
-      "trickytrialsbackport:block/leaf_litter/place2",
-      "trickytrialsbackport:block/leaf_litter/place3",
-      "trickytrialsbackport:block/leaf_litter/place4",
-      "trickytrialsbackport:block/leaf_litter/place5"
+      "backportcore:modern/block/leaf_litter/place1",
+      "backportcore:modern/block/leaf_litter/place2",
+      "backportcore:modern/block/leaf_litter/place3",
+      "backportcore:modern/block/leaf_litter/place4",
+      "backportcore:modern/block/leaf_litter/place5"
     ],
     "subtitle": "subtitles.block.generic.place"
   },
   "block.leaf_litter.hit": {
     "sounds": [
-      "trickytrialsbackport:block/leaf_litter/step1",
-      "trickytrialsbackport:block/leaf_litter/step2",
-      "trickytrialsbackport:block/leaf_litter/step3",
-      "trickytrialsbackport:block/leaf_litter/step4",
-      "trickytrialsbackport:block/leaf_litter/step5",
-      "trickytrialsbackport:block/leaf_litter/step6"
+      "backportcore:modern/block/leaf_litter/step1",
+      "backportcore:modern/block/leaf_litter/step2",
+      "backportcore:modern/block/leaf_litter/step3",
+      "backportcore:modern/block/leaf_litter/step4",
+      "backportcore:modern/block/leaf_litter/step5",
+      "backportcore:modern/block/leaf_litter/step6"
     ],
     "subtitle": "subtitles.block.generic.hit"
   },
   "block.leaf_litter.fall": {
     "sounds": [
-      "trickytrialsbackport:block/leaf_litter/step1",
-      "trickytrialsbackport:block/leaf_litter/step2",
-      "trickytrialsbackport:block/leaf_litter/step3",
-      "trickytrialsbackport:block/leaf_litter/step4",
-      "trickytrialsbackport:block/leaf_litter/step5",
-      "trickytrialsbackport:block/leaf_litter/step6"
+      "backportcore:modern/block/leaf_litter/step1",
+      "backportcore:modern/block/leaf_litter/step2",
+      "backportcore:modern/block/leaf_litter/step3",
+      "backportcore:modern/block/leaf_litter/step4",
+      "backportcore:modern/block/leaf_litter/step5",
+      "backportcore:modern/block/leaf_litter/step6"
     ],
     "subtitle": "subtitles.trickytrialsbackport.block.generic.fall"
   },
   "block.cactus_flower.break": {
     "sounds": [
-      "trickytrialsbackport:block/cactus_flower/break1",
-      "trickytrialsbackport:block/cactus_flower/break2",
-      "trickytrialsbackport:block/cactus_flower/break3",
-      "trickytrialsbackport:block/cactus_flower/break4",
-      "trickytrialsbackport:block/cactus_flower/break5"
+      "backportcore:modern/block/cactus_flower/break1",
+      "backportcore:modern/block/cactus_flower/break2",
+      "backportcore:modern/block/cactus_flower/break3",
+      "backportcore:modern/block/cactus_flower/break4",
+      "backportcore:modern/block/cactus_flower/break5"
     ],
     "subtitle": "subtitles.block.generic.break"
   },
   "block.cactus_flower.place": {
     "sounds": [
-      "trickytrialsbackport:block/cactus_flower/place1",
-      "trickytrialsbackport:block/cactus_flower/place2",
-      "trickytrialsbackport:block/cactus_flower/place3",
-      "trickytrialsbackport:block/cactus_flower/place4"
+      "backportcore:modern/block/cactus_flower/place1",
+      "backportcore:modern/block/cactus_flower/place2",
+      "backportcore:modern/block/cactus_flower/place3",
+      "backportcore:modern/block/cactus_flower/place4"
     ],
     "subtitle": "subtitles.block.generic.place"
   },
@@ -2947,19 +2922,19 @@
   "block.chain.break": {
     "sounds": [
       {
-        "name": "trickytrialsbackport:block/chain/break1",
+        "name": "backportcore:modern/block/chain/break1",
         "volume": 0.5
       },
       {
-        "name": "trickytrialsbackport:block/chain/break2",
+        "name": "backportcore:modern/block/chain/break2",
         "volume": 0.5
       },
       {
-        "name": "trickytrialsbackport:block/chain/break3",
+        "name": "backportcore:modern/block/chain/break3",
         "volume": 0.5
       },
       {
-        "name": "trickytrialsbackport:block/chain/break4",
+        "name": "backportcore:modern/block/chain/break4",
         "volume": 0.5
       }
     ],
@@ -2967,53 +2942,53 @@
   },
   "block.lantern.break": {
     "sounds": [
-      "trickytrialsbackport:block/lantern/break1",
-      "trickytrialsbackport:block/lantern/break2",
-      "trickytrialsbackport:block/lantern/break3",
-      "trickytrialsbackport:block/lantern/break4",
-      "trickytrialsbackport:block/lantern/break5",
-      "trickytrialsbackport:block/lantern/break6"
+      "backportcore:modern/block/lantern/break1",
+      "backportcore:modern/block/lantern/break2",
+      "backportcore:modern/block/lantern/break3",
+      "backportcore:modern/block/lantern/break4",
+      "backportcore:modern/block/lantern/break5",
+      "backportcore:modern/block/lantern/break6"
     ],
     "subtitle": "subtitles.block.generic.break"
   },
   "block.chain.step": {
     "sounds": [
-      "trickytrialsbackport:block/chain/step1",
-      "trickytrialsbackport:block/chain/step2",
-      "trickytrialsbackport:block/chain/step3",
-      "trickytrialsbackport:block/chain/step4",
-      "trickytrialsbackport:block/chain/step5",
-      "trickytrialsbackport:block/chain/step6"
+      "backportcore:modern/block/chain/step1",
+      "backportcore:modern/block/chain/step2",
+      "backportcore:modern/block/chain/step3",
+      "backportcore:modern/block/chain/step4",
+      "backportcore:modern/block/chain/step5",
+      "backportcore:modern/block/chain/step6"
     ],
     "subtitle": "subtitles.block.generic.footsteps"
   },
   "block.lantern.step": {
     "sounds": [
-      "trickytrialsbackport:block/lantern/break1",
-      "trickytrialsbackport:block/lantern/break2",
-      "trickytrialsbackport:block/lantern/break3",
-      "trickytrialsbackport:block/lantern/break4",
-      "trickytrialsbackport:block/lantern/break5",
-      "trickytrialsbackport:block/lantern/break6"
+      "backportcore:modern/block/lantern/break1",
+      "backportcore:modern/block/lantern/break2",
+      "backportcore:modern/block/lantern/break3",
+      "backportcore:modern/block/lantern/break4",
+      "backportcore:modern/block/lantern/break5",
+      "backportcore:modern/block/lantern/break6"
     ],
     "subtitle": "subtitles.block.generic.footsteps"
   },
   "block.chain.place": {
     "sounds": [
       {
-        "name": "trickytrialsbackport:block/chain/break1",
+        "name": "backportcore:modern/block/chain/break1",
         "volume": 0.5
       },
       {
-        "name": "trickytrialsbackport:block/chain/break2",
+        "name": "backportcore:modern/block/chain/break2",
         "volume": 0.5
       },
       {
-        "name": "trickytrialsbackport:block/chain/break3",
+        "name": "backportcore:modern/block/chain/break3",
         "volume": 0.5
       },
       {
-        "name": "trickytrialsbackport:block/chain/break4",
+        "name": "backportcore:modern/block/chain/break4",
         "volume": 0.5
       }
     ],
@@ -3022,27 +2997,27 @@
   "block.lantern.place": {
     "sounds": [
       {
-        "name": "trickytrialsbackport:block/lantern/place1",
+        "name": "backportcore:modern/block/lantern/place1",
         "pitch": 1.1
       },
       {
-        "name": "trickytrialsbackport:block/lantern/place2",
+        "name": "backportcore:modern/block/lantern/place2",
         "pitch": 1.1
       },
       {
-        "name": "trickytrialsbackport:block/lantern/place3",
+        "name": "backportcore:modern/block/lantern/place3",
         "pitch": 1.1
       },
       {
-        "name": "trickytrialsbackport:block/lantern/place4",
+        "name": "backportcore:modern/block/lantern/place4",
         "pitch": 1.1
       },
       {
-        "name": "trickytrialsbackport:block/lantern/place5",
+        "name": "backportcore:modern/block/lantern/place5",
         "pitch": 1.1
       },
       {
-        "name": "trickytrialsbackport:block/lantern/place6",
+        "name": "backportcore:modern/block/lantern/place6",
         "pitch": 1.1
       }
     ],
@@ -3051,27 +3026,27 @@
   "block.chain.hit": {
     "sounds": [
       {
-        "name": "trickytrialsbackport:block/chain/step1",
+        "name": "backportcore:modern/block/chain/step1",
         "volume": 0.8
       },
       {
-        "name": "trickytrialsbackport:block/chain/step2",
+        "name": "backportcore:modern/block/chain/step2",
         "volume": 0.8
       },
       {
-        "name": "trickytrialsbackport:block/chain/step3",
+        "name": "backportcore:modern/block/chain/step3",
         "volume": 0.8
       },
       {
-        "name": "trickytrialsbackport:block/chain/step4",
+        "name": "backportcore:modern/block/chain/step4",
         "volume": 0.8
       },
       {
-        "name": "trickytrialsbackport:block/chain/step5",
+        "name": "backportcore:modern/block/chain/step5",
         "volume": 0.8
       },
       {
-        "name": "trickytrialsbackport:block/chain/step6",
+        "name": "backportcore:modern/block/chain/step6",
         "volume": 0.8
       }
     ],
@@ -3079,34 +3054,34 @@
   },
   "block.lantern.hit": {
     "sounds": [
-      "trickytrialsbackport:block/lantern/place1",
-      "trickytrialsbackport:block/lantern/place2",
-      "trickytrialsbackport:block/lantern/place3",
-      "trickytrialsbackport:block/lantern/place4",
-      "trickytrialsbackport:block/lantern/place5",
-      "trickytrialsbackport:block/lantern/place6"
+      "backportcore:modern/block/lantern/place1",
+      "backportcore:modern/block/lantern/place2",
+      "backportcore:modern/block/lantern/place3",
+      "backportcore:modern/block/lantern/place4",
+      "backportcore:modern/block/lantern/place5",
+      "backportcore:modern/block/lantern/place6"
     ],
     "subtitle": "subtitles.block.generic.hit"
   },
   "block.chain.fall": {
     "sounds": [
-      "trickytrialsbackport:block/chain/step1",
-      "trickytrialsbackport:block/chain/step2",
-      "trickytrialsbackport:block/chain/step3",
-      "trickytrialsbackport:block/chain/step4",
-      "trickytrialsbackport:block/chain/step5",
-      "trickytrialsbackport:block/chain/step6"
+      "backportcore:modern/block/chain/step1",
+      "backportcore:modern/block/chain/step2",
+      "backportcore:modern/block/chain/step3",
+      "backportcore:modern/block/chain/step4",
+      "backportcore:modern/block/chain/step5",
+      "backportcore:modern/block/chain/step6"
     ],
     "subtitle": "subtitles.trickytrialsbackport.block.generic.fall"
   },
   "block.lantern.fall": {
     "sounds": [
-      "trickytrialsbackport:block/lantern/break1",
-      "trickytrialsbackport:block/lantern/break2",
-      "trickytrialsbackport:block/lantern/break3",
-      "trickytrialsbackport:block/lantern/break4",
-      "trickytrialsbackport:block/lantern/break5",
-      "trickytrialsbackport:block/lantern/break6"
+      "backportcore:modern/block/lantern/break1",
+      "backportcore:modern/block/lantern/break2",
+      "backportcore:modern/block/lantern/break3",
+      "backportcore:modern/block/lantern/break4",
+      "backportcore:modern/block/lantern/break5",
+      "backportcore:modern/block/lantern/break6"
     ],
     "subtitle": "subtitles.trickytrialsbackport.block.generic.fall"
   },
@@ -3136,80 +3111,80 @@
   },
   "block.shelf.place_item": {
     "sounds": [
-      "trickytrialsbackport:block/shelf/place_item1",
-      "trickytrialsbackport:block/shelf/place_item2",
-      "trickytrialsbackport:block/shelf/place_item3",
-      "trickytrialsbackport:block/shelf/place_item4"
+      "backportcore:modern/block/shelf/place_item1",
+      "backportcore:modern/block/shelf/place_item2",
+      "backportcore:modern/block/shelf/place_item3",
+      "backportcore:modern/block/shelf/place_item4"
     ],
     "subtitle": "subtitles.trickytrialsbackport.block.shelf.place_item"
   },
   "block.shelf.single_swap": {
     "sounds": [
-      "trickytrialsbackport:block/shelf/single_swap1",
-      "trickytrialsbackport:block/shelf/single_swap2",
-      "trickytrialsbackport:block/shelf/single_swap3",
-      "trickytrialsbackport:block/shelf/single_swap4"
+      "backportcore:modern/block/shelf/single_swap1",
+      "backportcore:modern/block/shelf/single_swap2",
+      "backportcore:modern/block/shelf/single_swap3",
+      "backportcore:modern/block/shelf/single_swap4"
     ],
     "subtitle": "subtitles.trickytrialsbackport.block.shelf.single_swap"
   },
   "block.shelf.take_item": {
     "sounds": [
-      "trickytrialsbackport:block/shelf/single_swap1",
-      "trickytrialsbackport:block/shelf/single_swap2",
-      "trickytrialsbackport:block/shelf/single_swap3",
-      "trickytrialsbackport:block/shelf/single_swap4"
+      "backportcore:modern/block/shelf/single_swap1",
+      "backportcore:modern/block/shelf/single_swap2",
+      "backportcore:modern/block/shelf/single_swap3",
+      "backportcore:modern/block/shelf/single_swap4"
     ],
     "subtitle": "subtitles.trickytrialsbackport.block.shelf.take_item"
   },
   "block.shelf.break": {
     "sounds": [
-      "trickytrialsbackport:block/chiseled_bookshelf/break1",
-      "trickytrialsbackport:block/chiseled_bookshelf/break2",
-      "trickytrialsbackport:block/chiseled_bookshelf/break3",
-      "trickytrialsbackport:block/chiseled_bookshelf/break4",
-      "trickytrialsbackport:block/chiseled_bookshelf/break5",
-      "trickytrialsbackport:block/chiseled_bookshelf/break6"
+      "backportcore:modern/block/chiseled_bookshelf/break1",
+      "backportcore:modern/block/chiseled_bookshelf/break2",
+      "backportcore:modern/block/chiseled_bookshelf/break3",
+      "backportcore:modern/block/chiseled_bookshelf/break4",
+      "backportcore:modern/block/chiseled_bookshelf/break5",
+      "backportcore:modern/block/chiseled_bookshelf/break6"
     ],
     "subtitle": "subtitles.block.generic.break"
   },
   "block.shelf.step": {
     "sounds": [
-      "trickytrialsbackport:block/chiseled_bookshelf/step1",
-      "trickytrialsbackport:block/chiseled_bookshelf/step2",
-      "trickytrialsbackport:block/chiseled_bookshelf/step3",
-      "trickytrialsbackport:block/chiseled_bookshelf/step4",
-      "trickytrialsbackport:block/chiseled_bookshelf/step5"
+      "backportcore:modern/block/chiseled_bookshelf/step1",
+      "backportcore:modern/block/chiseled_bookshelf/step2",
+      "backportcore:modern/block/chiseled_bookshelf/step3",
+      "backportcore:modern/block/chiseled_bookshelf/step4",
+      "backportcore:modern/block/chiseled_bookshelf/step5"
     ],
     "subtitle": "subtitles.block.generic.footsteps"
   },
   "block.shelf.place": {
     "sounds": [
-      "trickytrialsbackport:block/chiseled_bookshelf/break1",
-      "trickytrialsbackport:block/chiseled_bookshelf/break2",
-      "trickytrialsbackport:block/chiseled_bookshelf/break3",
-      "trickytrialsbackport:block/chiseled_bookshelf/break4",
-      "trickytrialsbackport:block/chiseled_bookshelf/break5",
-      "trickytrialsbackport:block/chiseled_bookshelf/break6"
+      "backportcore:modern/block/chiseled_bookshelf/break1",
+      "backportcore:modern/block/chiseled_bookshelf/break2",
+      "backportcore:modern/block/chiseled_bookshelf/break3",
+      "backportcore:modern/block/chiseled_bookshelf/break4",
+      "backportcore:modern/block/chiseled_bookshelf/break5",
+      "backportcore:modern/block/chiseled_bookshelf/break6"
     ],
     "subtitle": "subtitles.block.generic.place"
   },
   "block.shelf.hit": {
     "sounds": [
-      "trickytrialsbackport:block/chiseled_bookshelf/step1",
-      "trickytrialsbackport:block/chiseled_bookshelf/step2",
-      "trickytrialsbackport:block/chiseled_bookshelf/step3",
-      "trickytrialsbackport:block/chiseled_bookshelf/step4",
-      "trickytrialsbackport:block/chiseled_bookshelf/step5"
+      "backportcore:modern/block/chiseled_bookshelf/step1",
+      "backportcore:modern/block/chiseled_bookshelf/step2",
+      "backportcore:modern/block/chiseled_bookshelf/step3",
+      "backportcore:modern/block/chiseled_bookshelf/step4",
+      "backportcore:modern/block/chiseled_bookshelf/step5"
     ],
     "subtitle": "subtitles.block.generic.hit"
   },
   "block.shelf.fall": {
     "sounds": [
-      "trickytrialsbackport:block/chiseled_bookshelf/step1",
-      "trickytrialsbackport:block/chiseled_bookshelf/step2",
-      "trickytrialsbackport:block/chiseled_bookshelf/step3",
-      "trickytrialsbackport:block/chiseled_bookshelf/step4",
-      "trickytrialsbackport:block/chiseled_bookshelf/step5"
+      "backportcore:modern/block/chiseled_bookshelf/step1",
+      "backportcore:modern/block/chiseled_bookshelf/step2",
+      "backportcore:modern/block/chiseled_bookshelf/step3",
+      "backportcore:modern/block/chiseled_bookshelf/step4",
+      "backportcore:modern/block/chiseled_bookshelf/step5"
     ],
     "subtitle": "subtitles.trickytrialsbackport.block.generic.fall"
   },
@@ -3541,15 +3516,15 @@
     "sounds": [
       {
         "attenuation_distance": 12,
-        "name": "trickytrialsbackport:block/copper_chest/copper_chest_open1"
+        "name": "backportcore:modern/block/copper_chest/copper_chest_open1"
       },
       {
         "attenuation_distance": 12,
-        "name": "trickytrialsbackport:block/copper_chest/copper_chest_open2"
+        "name": "backportcore:modern/block/copper_chest/copper_chest_open2"
       },
       {
         "attenuation_distance": 12,
-        "name": "trickytrialsbackport:block/copper_chest/copper_chest_open3"
+        "name": "backportcore:modern/block/copper_chest/copper_chest_open3"
       }
     ],
     "subtitle": "subtitles.trickytrialsbackport.block.copper_chest.open"
@@ -3558,15 +3533,15 @@
     "sounds": [
       {
         "attenuation_distance": 12,
-        "name": "trickytrialsbackport:block/copper_chest/copper_chest_close1"
+        "name": "backportcore:modern/block/copper_chest/copper_chest_close1"
       },
       {
         "attenuation_distance": 12,
-        "name": "trickytrialsbackport:block/copper_chest/copper_chest_close2"
+        "name": "backportcore:modern/block/copper_chest/copper_chest_close2"
       },
       {
         "attenuation_distance": 12,
-        "name": "trickytrialsbackport:block/copper_chest/copper_chest_close3"
+        "name": "backportcore:modern/block/copper_chest/copper_chest_close3"
       }
     ],
     "subtitle": "subtitles.trickytrialsbackport.block.copper_chest.close"
@@ -3575,15 +3550,15 @@
     "sounds": [
       {
         "attenuation_distance": 12,
-        "name": "trickytrialsbackport:block/copper_chest/copper_chest_weathered_open1"
+        "name": "backportcore:modern/block/copper_chest/copper_chest_weathered_open1"
       },
       {
         "attenuation_distance": 12,
-        "name": "trickytrialsbackport:block/copper_chest/copper_chest_weathered_open2"
+        "name": "backportcore:modern/block/copper_chest/copper_chest_weathered_open2"
       },
       {
         "attenuation_distance": 12,
-        "name": "trickytrialsbackport:block/copper_chest/copper_chest_weathered_open3"
+        "name": "backportcore:modern/block/copper_chest/copper_chest_weathered_open3"
       }
     ],
     "subtitle": "subtitles.trickytrialsbackport.block.copper_chest.open"
@@ -3592,15 +3567,15 @@
     "sounds": [
       {
         "attenuation_distance": 12,
-        "name": "trickytrialsbackport:block/copper_chest/copper_chest_weathered_close1"
+        "name": "backportcore:modern/block/copper_chest/copper_chest_weathered_close1"
       },
       {
         "attenuation_distance": 12,
-        "name": "trickytrialsbackport:block/copper_chest/copper_chest_weathered_close2"
+        "name": "backportcore:modern/block/copper_chest/copper_chest_weathered_close2"
       },
       {
         "attenuation_distance": 12,
-        "name": "trickytrialsbackport:block/copper_chest/copper_chest_weathered_close3"
+        "name": "backportcore:modern/block/copper_chest/copper_chest_weathered_close3"
       }
     ],
     "subtitle": "subtitles.trickytrialsbackport.block.copper_chest.close"
@@ -3609,15 +3584,15 @@
     "sounds": [
       {
         "attenuation_distance": 12,
-        "name": "trickytrialsbackport:block/copper_chest/copper_chest_oxidized_open1"
+        "name": "backportcore:modern/block/copper_chest/copper_chest_oxidized_open1"
       },
       {
         "attenuation_distance": 12,
-        "name": "trickytrialsbackport:block/copper_chest/copper_chest_oxidized_open2"
+        "name": "backportcore:modern/block/copper_chest/copper_chest_oxidized_open2"
       },
       {
         "attenuation_distance": 12,
-        "name": "trickytrialsbackport:block/copper_chest/copper_chest_oxidized_open3"
+        "name": "backportcore:modern/block/copper_chest/copper_chest_oxidized_open3"
       }
     ],
     "subtitle": "subtitles.trickytrialsbackport.block.copper_chest.open"
@@ -3626,15 +3601,15 @@
     "sounds": [
       {
         "attenuation_distance": 12,
-        "name": "trickytrialsbackport:block/copper_chest/copper_chest_oxidized_close1"
+        "name": "backportcore:modern/block/copper_chest/copper_chest_oxidized_close1"
       },
       {
         "attenuation_distance": 12,
-        "name": "trickytrialsbackport:block/copper_chest/copper_chest_oxidized_close2"
+        "name": "backportcore:modern/block/copper_chest/copper_chest_oxidized_close2"
       },
       {
         "attenuation_distance": 12,
-        "name": "trickytrialsbackport:block/copper_chest/copper_chest_oxidized_close3"
+        "name": "backportcore:modern/block/copper_chest/copper_chest_oxidized_close3"
       }
     ],
     "subtitle": "subtitles.trickytrialsbackport.block.copper_chest.close"
