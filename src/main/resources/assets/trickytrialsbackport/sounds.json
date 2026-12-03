@@ -1234,19 +1234,44 @@
     "subtitle": "subtitles.block.generic.place"
   },
   "music_disc.creator": {
-    "sounds": []
+    "sounds": [
+      {
+        "name": "trickytrialsbackport:records/creator",
+        "stream": true
+      }
+    ]
   },
   "music_disc.creator_music_box": {
-    "sounds": []
+    "sounds": [
+      {
+        "name": "trickytrialsbackport:records/creator_music_box",
+        "stream": true
+      }
+    ]
   },
   "music_disc.precipice": {
-    "sounds": []
+    "sounds": [
+      {
+        "name": "trickytrialsbackport:records/precipice",
+        "stream": true
+      }
+    ]
   },
   "music_disc.tears": {
-    "sounds": []
+    "sounds": [
+      {
+        "name": "trickytrialsbackport:records/tears",
+        "stream": true
+      }
+    ]
   },
   "music_disc.lava_chicken": {
-    "sounds": []
+    "sounds": [
+      {
+        "name": "trickytrialsbackport:records/lava_chicken",
+        "stream": true
+      }
+    ]
   },
   "block.moss.break": {
     "sounds": [
