@@ -1,3 +1,10 @@
+# 1.3.0
+
+*   Music moved to Backport Music (`backportmusic`, optional): the tracks under `sounds/music/` and `sounds/records/` and their `sounds.json` entries ship there at the same paths. Every music and disc sound event is still registered and listed here (vanilla tracks kept; otherwise an empty list), so without Backport Music they are silent and never missing.
+*   Title panorama faces (1.21.11) come from Backport Core's identical copies (`backportcore:look/<version>/`); the overlay stays this mod's.
+*   188 sound files identical to another backport's now come from Backport Core (`backportcore:shared/...` or Core's own copy); sound event names unchanged.
+*   Requires Backport Core 1.7.0 or later.
+
 # 1.2.1
 
 *   Item My Hold - Reforged: `mace.client.MaceClient` gives the mace an iron sword's first-person transform (its own

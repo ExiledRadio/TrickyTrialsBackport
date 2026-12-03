@@ -1,3 +1,9 @@
+# 1.3.0
+
+*   **Music moved to Backport Music**, a separate optional download. Without it this mod works the same, but its music and music discs are silent. The jar is much smaller.
+*   Sound effects and title panoramas shared with other backports now come from Backport Core, so the jar is smaller. Nothing sounds or looks different.
+*   Needs Backport Core 1.7.0 or later.
+
 # 1.2.1
 
 *   Fixed: with Item My Hold - Reforged, a spear you were only holding was a long stretched shaft running across the screen. It is held like a sword now, and returns to your hand smoothly after a right-click charge. Left-click attacks use Hold My Items' own swing; the right-click charge keeps the spear's animation.
