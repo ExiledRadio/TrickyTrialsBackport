@@ -72,6 +72,13 @@ public final class SpearClient {
      * installed an idle spear is left to it, so a spear is held like every other item; charges and jabs stay ours.
      */
     private static final boolean ITEM_MY_HOLD = Loader.isModLoaded("itemmyholdreforged");
+    /**
+     * True while this class draws the spear in first person itself (charge and jab). Otherwise, with Item My Hold -
+     * Reforged installed, it draws the spear and gives it its own tool pose, which the long in-hand model's 1.21
+     * offsets (made for the plain hand) turn into a huge stretched shaft; the icon with vanilla's handheld
+     * transform (like a sword) is held instead.
+     */
+    static boolean ownRender;
     /** When each wielder last landed a charge hit (packet 111), for the jolt of its spear in third person. */
     private static final Map<Entity, Long> FEEDBACK = new WeakHashMap<Entity, Long>();
 
@@ -221,9 +228,14 @@ public final class SpearClient {
                 SpearPoses.firstPersonAttack(jab, i);
             }
         }
-        mc.getItemRenderer().renderItemSide(player, stack,
-                right ? ItemCameraTransforms.TransformType.FIRST_PERSON_RIGHT_HAND : ItemCameraTransforms.TransformType.FIRST_PERSON_LEFT_HAND,
-                !right);
+        ownRender = true;
+        try {
+            mc.getItemRenderer().renderItemSide(player, stack,
+                    right ? ItemCameraTransforms.TransformType.FIRST_PERSON_RIGHT_HAND : ItemCameraTransforms.TransformType.FIRST_PERSON_LEFT_HAND,
+                    !right);
+        } finally {
+            ownRender = false;
+        }
         GlStateManager.popMatrix();
     }
 
@@ -240,7 +252,8 @@ public final class SpearClient {
         for (ItemSpear spear : SpearContent.spears().values()) {
             String name = spear.getTier().itemName;
             ModelLoader.registerItemVariants(spear, new ResourceLocation(TrickyTrialsBackport.MOD_ID, name),
-                    new ResourceLocation(TrickyTrialsBackport.MOD_ID, name + "_in_hand"));
+                    new ResourceLocation(TrickyTrialsBackport.MOD_ID, name + "_in_hand"),
+                    new ResourceLocation(TrickyTrialsBackport.MOD_ID, name + "_handheld"));
         }
     }
 
@@ -255,7 +268,7 @@ public final class SpearClient {
                 TrickyTrialsBackport.LOGGER.warn("Spear model {} is incomplete; it is held as its icon.", name);
                 continue;
             }
-            registry.putObject(inventory(name), new ByPerspective(icon, new SeamlessHeldModel(held)));
+            registry.putObject(inventory(name), new ByPerspective(icon, new SeamlessHeldModel(held), registry.getObject(inventory(name + "_handheld"))));
         }
     }
 
@@ -263,10 +276,19 @@ public final class SpearClient {
     static final class ByPerspective implements IBakedModel {
         final IBakedModel icon;
         final IBakedModel held;
+        /** The icon with vanilla's handheld transforms, for Item My Hold - Reforged's first person; may be null. */
+        @Nullable
+        final IBakedModel handheld;
 
-        ByPerspective(IBakedModel icon, IBakedModel held) {
+        ByPerspective(IBakedModel icon, IBakedModel held, @Nullable IBakedModel handheld) {
             this.icon = icon;
             this.held = held;
+            this.handheld = handheld;
+        }
+
+        static boolean firstPerson(ItemCameraTransforms.TransformType type) {
+            return type == ItemCameraTransforms.TransformType.FIRST_PERSON_RIGHT_HAND
+                    || type == ItemCameraTransforms.TransformType.FIRST_PERSON_LEFT_HAND;
         }
 
         static boolean flat(ItemCameraTransforms.TransformType type) {
@@ -276,6 +298,9 @@ public final class SpearClient {
 
         @Override
         public Pair<? extends IBakedModel, Matrix4f> handlePerspective(ItemCameraTransforms.TransformType type) {
+            if (ITEM_MY_HOLD && !ownRender && this.handheld != null && firstPerson(type)) {
+                return this.handheld.handlePerspective(type);
+            }
             return (flat(type) ? this.icon : this.held).handlePerspective(type);
         }
 
