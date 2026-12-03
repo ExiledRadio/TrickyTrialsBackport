@@ -1,5 +1,6 @@
 # 1.3.0
 
+*   Fixed: trial chambers broke through the ground and the sea in worlds with Caves & Cliffs' extended height (y -64 to 319), including Default, Biomes O' Plenty, RTG and OTG. They now start at 1.21's heights (y -40 to -20) and are moved down if a tall layout would still show, or refused if it cannot be buried (`WorldHeights.minY`, `TrialChambersStructure.bury` / `exposed`). In a world that starts at y 0 they no longer start in an ocean, river or other water biome (Forge's `OCEAN` / `RIVER` / `WATER` types), and a layout that would still show is refused. Encapsulate rock is placed under the ground only, so the sea and the map stay unchanged. Self-test `chamberheights`.
 *   Music now uses Mojang's current vanilla audio files, about half the size, same tracks.
 *   Title panorama faces (1.21.11) come from Backport Core's identical copies (`backportcore:look/<version>/`); the overlay stays this mod's.
 *   188 sound files identical to another backport's now come from Backport Core (`backportcore:shared/...` or Core's own copy); sound event names unchanged.

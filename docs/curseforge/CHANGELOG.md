@@ -1,5 +1,6 @@
 # 1.3.0
 
+*   Fixed: trial chambers stuck out of the ground and the sea in worlds with Caves & Cliffs' extended height, including Default, Biomes O' Plenty, RTG and OTG. They now sit underground as in 1.21. In a world without that height they no longer start in oceans or rivers, and are skipped if they cannot be hidden. Only new chunks change.
 *   Music now uses Mojang's current vanilla audio files, about half the size, same tracks.
 *   Sound effects and title panoramas shared with other backports now come from Backport Core, so the jar is smaller. Nothing sounds or looks different.
 *   Needs Backport Core 1.7.0 or later.

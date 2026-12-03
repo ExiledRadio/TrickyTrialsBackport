@@ -35,7 +35,7 @@ import java.util.Map;
  */
 public final class ChamberHeightsSelfTest implements SelfTest {
 
-    static final int RADIUS = 3000;
+    static final int RADIUS = Integer.getInteger("trickytrialsbackport.chamberheights.radius", 3000);
 
     @Override
     public String name() {
@@ -54,7 +54,7 @@ public final class ChamberHeightsSelfTest implements SelfTest {
         boolean extended = TrialChambersStructure.extended(world);
         int sp = s.placement().spacing();
         int r = RADIUS / 16 / sp + 1;
-        int candidates = 0, biomeOk = 0, water = 0, tooHigh = 0, movedDown = 0, starts = 0, badPlan = 0, nearWater = 0;
+        int candidates = 0, biomeOk = 0, water = 0, tooHigh = 0, movedDown = 0, oldRule = 0, starts = 0, badPlan = 0, nearWater = 0;
         int lowest = Integer.MAX_VALUE, highest = Integer.MIN_VALUE, minCover = Integer.MAX_VALUE;
         List<ChunkPos> wetStarts = new ArrayList<ChunkPos>();
         List<ChunkPos> dryStarts = new ArrayList<ChunkPos>();
@@ -66,16 +66,19 @@ public final class ChamberHeightsSelfTest implements SelfTest {
                     continue;
                 }
                 candidates++;
+                long q0 = System.nanoTime();
                 if (!TrialChambersStructure.biomeAllows(world, cp.x, cp.z)) {
                     continue;
                 }
                 biomeOk++;
+                // 1.2.x's rule in a 0-255 world with known terrain: the start is kept unless it reaches the ground.
+                boolean exposedHere = TrialChambersStructure.exposed(world, cp.x, cp.z);
+                oldRule += extended || !exposedHere ? 1 : 0;
                 if (TrialChambersStructure.watery(world, cp.x, cp.z)) {
                     water++;
-                } else if (TrialChambersStructure.exposed(world, cp.x, cp.z)) {
+                } else if (exposedHere) {
                     tooHigh++;
                 }
-                long q0 = System.nanoTime();
                 boolean startsHere = s.startsAt(world, cp.x, cp.z);
                 long q = System.nanoTime() - q0;
                 decide += q;
@@ -96,7 +99,9 @@ public final class ChamberHeightsSelfTest implements SelfTest {
                         n[0] += pieceTop >= ground ? 1 : 0;
                         n[3] = Math.min(n[3], ground - pieceTop);
                     }
-                    if (shellTop != Integer.MIN_VALUE && shellTop > ground) {
+                    if (shellTop != Integer.MIN_VALUE && shellTop > ground && !extended) {
+                        // In a world that goes below 0 the shell is under the ground only (a 1.18 cave mouth's
+                        // floor is deep, and no rock is put in the open air over it); counted where it is planned.
                         n[1]++;
                     }
                     n[2] += th.isWater(x, z) ? 1 : 0;
@@ -121,7 +126,7 @@ public final class ChamberHeightsSelfTest implements SelfTest {
         }
         ChambersSelfTest.TrickyLog.info("chamberheights: seed " + world.getSeed() + ", " + world.getWorldType().getName() + (extended ? " (extended, min y "
                 + WorldHeights.minY(world) + ")" : " (0-255)") + ": " + candidates + " grid candidates within " + RADIUS + " blocks, " + biomeOk
-                + " biome-valid, " + water + " refused for water, " + tooHigh + " refused as they would show, " + starts + " starts, " + movedDown + " of them moved down under the ground (" + (biomeOk == 0 ? 0 : (100 * (biomeOk - starts) / biomeOk))
+                + " biome-valid, " + water + " refused for water, " + tooHigh + " refused as they would show, " + starts + " starts (" + oldRule + " under 1.2's rules), " + movedDown + " of them moved down under the ground (" + (biomeOk == 0 ? 0 : (100 * (biomeOk - starts) / biomeOk))
                 + "% of biome-valid refused), " + nearWater + " with a sea or lake over part of them; pieces y " + lowest + ".." + highest
                 + ", least ground over a piece " + minCover + ", deciding the starts took " + decide / 1000000 + " ms (slowest " + slowest / 1000000 + " ms; whole check " + (System.nanoTime() - t0) / 1000000 + " ms)" + "; " + badPlan + " that would show");
         c.ok(starts > 0, "some trial chambers start within " + RADIUS + " blocks");
