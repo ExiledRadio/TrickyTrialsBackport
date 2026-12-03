@@ -213,11 +213,15 @@ public final class SpearClient {
         long now = player.world.getTotalWorldTime();
         boolean charging = player.isHandActive() && player.getActiveHand() == hand;
         float jab = (now - jabStart + partial) / jabTicks;
-        boolean jabbing = hand == EnumHand.MAIN_HAND && jab >= 0.0F && jab < 1.0F;
-        if (ITEM_MY_HOLD && !charging && !jabbing) {
+        // With Item My Hold - Reforged a left-click attack is its own swing (the swing the click starts), as before
+        // this mod's hold was fixed: only a right-click charge is drawn here, and eased back from afterwards.
+        boolean jabbing = !ITEM_MY_HOLD && hand == EnumHand.MAIN_HAND && jab >= 0.0F && jab < 1.0F;
+        if (ITEM_MY_HOLD && !charging) {
             return;
         }
-        ownEnd[hand == EnumHand.MAIN_HAND ? 0 : 1] = now + partial;
+        if (charging) {
+            ownEnd[hand == EnumHand.MAIN_HAND ? 0 : 1] = now + partial;
+        }
         event.setCanceled(true);
         EnumHandSide side = hand == EnumHand.MAIN_HAND ? player.getPrimaryHand() : player.getPrimaryHand().opposite();
         boolean right = side == EnumHandSide.RIGHT;

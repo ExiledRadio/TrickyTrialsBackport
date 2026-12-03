@@ -2,7 +2,7 @@
 
 *   Item My Hold - Reforged: `mace.client.MaceClient` gives the mace an iron sword's first-person transform (its own
     display, scale 0.9 and centered, was made for the plain hand). `SpearClient.beginReturn`/`endReturn` ease Item My
-    Hold's pose in from a pointed-out offset over 7 ticks after a charge or jab.
+    Hold's pose in from a pointed-out offset over 7 ticks after a right-click charge (a left-click jab is left to Item My Hold's own swing).
 *   Item My Hold - Reforged: outside our own charge and jab drawing, a spear in first person uses the icon with
     vanilla's `item/handheld` transform (new `<tier>_spear_handheld` models, `SpearClient.ByPerspective`). The long
     `_in_hand` model's 1.21 offsets on top of Item My Hold's tool pose were the stretched shaft.
