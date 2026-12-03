@@ -79,6 +79,11 @@ public final class SpearClient {
      * transform (like a sword) is held instead.
      */
     static boolean ownRender;
+    /** World time (with the partial tick) each hand's spear was last drawn by this class: charging or jabbing. */
+    private static final float[] ownEnd = {-1000.0F, -1000.0F};
+    /** Ticks Item My Hold's pose eases in from the pointed-out spear after a charge or jab. */
+    private static final float RETURN_TICKS = 7.0F;
+    private static boolean offsetPushed;
     /** When each wielder last landed a charge hit (packet 111), for the jolt of its spear in third person. */
     private static final Map<Entity, Long> FEEDBACK = new WeakHashMap<Entity, Long>();
 
@@ -212,6 +217,7 @@ public final class SpearClient {
         if (ITEM_MY_HOLD && !charging && !jabbing) {
             return;
         }
+        ownEnd[hand == EnumHand.MAIN_HAND ? 0 : 1] = now + partial;
         event.setCanceled(true);
         EnumHandSide side = hand == EnumHand.MAIN_HAND ? player.getPrimaryHand() : player.getPrimaryHand().opposite();
         boolean right = side == EnumHandSide.RIGHT;
@@ -237,6 +243,50 @@ public final class SpearClient {
             ownRender = false;
         }
         GlStateManager.popMatrix();
+    }
+
+    /**
+     * Item My Hold - Reforged draws the idle spear, with its hand, from its own pose, so the moment a charge or jab
+     * ended the hand and spear jumped from the pointed-out pose to its resting one. For {@link #RETURN_TICKS} after,
+     * an offset (forward, up, tilted: the pointed spear) eases to nothing around its drawing: pushed here, before
+     * its handler, and popped by {@link #endReturn}, after it.
+     */
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public void beginReturn(RenderSpecificHandEvent event) {
+        offsetPushed = false;
+        if (!ITEM_MY_HOLD || !(event.getItemStack().getItem() instanceof ItemSpear)) {
+            return;
+        }
+        EntityPlayerSP player = Minecraft.getMinecraft().player;
+        if (player == null) {
+            return;
+        }
+        EnumHand hand = event.getHand();
+        boolean main = hand == EnumHand.MAIN_HAND;
+        if (player.isHandActive() && player.getActiveHand() == hand) {
+            return;
+        }
+        float now = player.world.getTotalWorldTime() + event.getPartialTicks();
+        float t = (now - ownEnd[main ? 0 : 1]) / RETURN_TICKS;
+        if (t < 0.0F || t >= 1.0F) {
+            return;
+        }
+        float k = 1.0F - t;
+        k = k * k * (3.0F - 2.0F * k);
+        EnumHandSide side = main ? player.getPrimaryHand() : player.getPrimaryHand().opposite();
+        int i = side == EnumHandSide.RIGHT ? 1 : -1;
+        GlStateManager.pushMatrix();
+        offsetPushed = true;
+        GlStateManager.translate(-0.15F * i * k, 0.12F * k, -0.55F * k);
+        GlStateManager.rotate(-25.0F * k, 1.0F, 0.0F, 0.0F);
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = true)
+    public void endReturn(RenderSpecificHandEvent event) {
+        if (offsetPushed) {
+            offsetPushed = false;
+            GlStateManager.popMatrix();
+        }
     }
 
     // ------------------------------------------------------------------------------------------
@@ -291,28 +341,6 @@ public final class SpearClient {
                     || type == ItemCameraTransforms.TransformType.FIRST_PERSON_LEFT_HAND;
         }
 
-        /**
-         * The original Hold My Items poses a spear (use action SPEAR, the trident) apart from the other weapons: the
-         * weapon pose turns the item 70 degrees about X, the spear's 90, and shifts it 0.3 of a block toward the
-         * hand's off side. Item My Hold - Reforged's 1.12.2 pose has no spear case and gives it the weapon pose, so
-         * the difference (Rz(-45l) Rx(20) Rz(45l), then the shift, inside its Rz(45l)) goes on the model's matrix.
-         */
-        static Matrix4f withSpearPose(Matrix4f base, ItemCameraTransforms.TransformType type) {
-            float l = type == ItemCameraTransforms.TransformType.FIRST_PERSON_LEFT_HAND ? -1.0F : 1.0F;
-            Matrix4f extra = new Matrix4f();
-            extra.rotZ((float) Math.toRadians(-45.0F * l));
-            Matrix4f t = new Matrix4f();
-            t.rotX((float) Math.toRadians(20.0F));
-            extra.mul(t);
-            t.rotZ((float) Math.toRadians(45.0F * l));
-            extra.mul(t);
-            t.setIdentity();
-            t.setTranslation(new javax.vecmath.Vector3f(-0.3F * l, 0.0F, 0.0F));
-            extra.mul(t);
-            extra.mul(base);
-            return extra;
-        }
-
         static boolean flat(ItemCameraTransforms.TransformType type) {
             return type == ItemCameraTransforms.TransformType.GUI || type == ItemCameraTransforms.TransformType.GROUND
                     || type == ItemCameraTransforms.TransformType.FIXED;
@@ -321,8 +349,7 @@ public final class SpearClient {
         @Override
         public Pair<? extends IBakedModel, Matrix4f> handlePerspective(ItemCameraTransforms.TransformType type) {
             if (ITEM_MY_HOLD && !ownRender && this.handheld != null && firstPerson(type)) {
-                Pair<? extends IBakedModel, Matrix4f> base = this.handheld.handlePerspective(type);
-                return Pair.of(base.getLeft(), withSpearPose(base.getRight(), type));
+                return this.handheld.handlePerspective(type);
             }
             return (flat(type) ? this.icon : this.held).handlePerspective(type);
         }
