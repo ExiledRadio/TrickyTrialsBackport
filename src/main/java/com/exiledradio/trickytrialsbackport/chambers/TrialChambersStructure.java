@@ -357,6 +357,29 @@ public final class TrialChambersStructure extends ScatteredStructure {
     /** Blocks of ground kept over every piece of a layout moved to this world's heights. */
     public static final int COVER = 6;
 
+    /** {@link #bury}'s coarse grid in a world that goes below y 0, and how far under its lowest corner a column is surely covered. */
+    static final int COARSE = 8;
+    static final int COARSE_MARGIN = 16;
+
+    /** @return the lowest floor at the corners of the {@link #COARSE} grid cell holding (x, z) */
+    private static int coarseFloor(TerrainHeights terrain, Map<Long, Integer> cache, int x, int z) {
+        int gx = Math.floorDiv(x, COARSE) * COARSE;
+        int gz = Math.floorDiv(z, COARSE) * COARSE;
+        int low = Integer.MAX_VALUE;
+        for (int i = 0; i <= COARSE; i += COARSE) {
+            for (int j = 0; j <= COARSE; j += COARSE) {
+                long key = ((long) (gx + i) << 32) ^ ((gz + j) & 0xFFFFFFFFL);
+                Integer f = cache.get(key);
+                if (f == null) {
+                    f = terrain.floor(gx + i, gz + j);
+                    cache.put(key, f);
+                }
+                low = Math.min(low, f);
+            }
+        }
+        return low;
+    }
+
     /** Where the terrain cannot be predicted, how far under the sea's surface the ground is assumed to be. */
     static final int UNKNOWN_GROUND_BELOW_SEA = 8;
 
@@ -380,8 +403,19 @@ public final class TrialChambersStructure extends ScatteredStructure {
         // down: how far to go for COVER over every piece and the whole shell under the ground; open: how far a piece
         // (at or above the ground) or the shell (above it) still reaches out of it.
         final int[] need = {0, Integer.MIN_VALUE};
-        ChamberShell.columns(pieces, (x, z, bound) -> bound + dy + COVER <= (terrain == null ? unknownGround : terrain.floor(x, z) - 1),
-                (x, z, pieceTop, shellTop) -> {
+        // In a world that goes below y 0 the chambers are mostly far under the ground, and a 1.18 terrain's every
+        // column is costly to sample: a column well under the lowest of its 8-block grid cell's corners is skipped
+        // unsampled, the rest are sampled one by one.
+        final Map<Long, Integer> coarse = new java.util.HashMap<Long, Integer>();
+        ChamberShell.columns(pieces, (x, z, bound) -> {
+            if (terrain == null) {
+                return bound + dy + COVER <= unknownGround;
+            }
+            if (extended && bound + dy + COVER <= coarseFloor(terrain, coarse, x, z) - 1 - COARSE_MARGIN) {
+                return true;
+            }
+            return bound + dy + COVER <= terrain.floor(x, z) - 1;
+        }, (x, z, pieceTop, shellTop) -> {
             int ground = terrain == null ? unknownGround : terrain.floor(x, z) - 1;
             if (pieceTop != Integer.MIN_VALUE) {
                 need[0] = Math.max(need[0], pieceTop + dy + COVER - ground);
@@ -421,7 +455,9 @@ public final class TrialChambersStructure extends ScatteredStructure {
                     // 1.12.2's terrain got the shell in its primer (ChamberShell.PrimerShell); a 1.18 terrain that
                     // does not encapsulate gets it here, before the pieces.
                     if (ChamberShell.modern(world) && !ChamberShell.terrainEncapsulates(world)) {
-                        ChamberShell.wrap(world, this.components, chunk);
+                        // Under the ground only: the chambers are buried (bury), and where the terrain differs a
+                        // little from its prediction the rock would stand in the sea as a bare island.
+                        ChamberShell.wrap(world, this.components, chunk, true);
                     } else if (ChamberShell.wrapsUnderGround(world)) {
                         // A 1.12 terrain taken below y 0 (Biomes O' Plenty, RTG, Default and the like in an extended
                         // world): its primer never got the shell, so caves and aquifers round the chambers close here.

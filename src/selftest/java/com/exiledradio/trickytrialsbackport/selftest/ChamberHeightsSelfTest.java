@@ -54,10 +54,11 @@ public final class ChamberHeightsSelfTest implements SelfTest {
         boolean extended = TrialChambersStructure.extended(world);
         int sp = s.placement().spacing();
         int r = RADIUS / 16 / sp + 1;
-        int candidates = 0, biomeOk = 0, water = 0, tooHigh = 0, starts = 0, badPlan = 0, nearWater = 0;
+        int candidates = 0, biomeOk = 0, water = 0, tooHigh = 0, movedDown = 0, starts = 0, badPlan = 0, nearWater = 0;
         int lowest = Integer.MAX_VALUE, highest = Integer.MIN_VALUE, minCover = Integer.MAX_VALUE;
         List<ChunkPos> wetStarts = new ArrayList<ChunkPos>();
         List<ChunkPos> dryStarts = new ArrayList<ChunkPos>();
+        long t0 = System.nanoTime(), decide = 0, slowest = 0;
         for (int gx = -r; gx <= r; gx++) {
             for (int gz = -r; gz <= r; gz++) {
                 ChunkPos cp = s.placement().candidate(world.getSeed(), gx * sp, gz * sp);
@@ -74,10 +75,18 @@ public final class ChamberHeightsSelfTest implements SelfTest {
                 } else if (TrialChambersStructure.exposed(world, cp.x, cp.z)) {
                     tooHigh++;
                 }
-                if (!s.startsAt(world, cp.x, cp.z)) {
+                long q0 = System.nanoTime();
+                boolean startsHere = s.startsAt(world, cp.x, cp.z);
+                long q = System.nanoTime() - q0;
+                decide += q;
+                slowest = Math.max(slowest, q);
+                if (!startsHere) {
                     continue;
                 }
                 starts++;
+                int dy = TrialChambersStructure.moved(world, cp.x, cp.z);
+                int shift = TrialChambersStructure.shift(world, TrialChambersStructure.stub(world, cp.x, cp.z).startY);
+                movedDown += dy < shift ? 1 : 0;
                 List<ChamberPiece> layout = TrialChambersStructure.layout(world, cp.x, cp.z);
                 final int[] n = new int[4]; // exposed piece columns, shell over ground, wet columns, min cover
                 n[3] = Integer.MAX_VALUE;
@@ -112,9 +121,9 @@ public final class ChamberHeightsSelfTest implements SelfTest {
         }
         ChambersSelfTest.TrickyLog.info("chamberheights: seed " + world.getSeed() + ", " + world.getWorldType().getName() + (extended ? " (extended, min y "
                 + WorldHeights.minY(world) + ")" : " (0-255)") + ": " + candidates + " grid candidates within " + RADIUS + " blocks, " + biomeOk
-                + " biome-valid, " + water + " refused for water, " + tooHigh + " refused as they would show, " + starts + " starts (" + (biomeOk == 0 ? 0 : (100 * (biomeOk - starts) / biomeOk))
+                + " biome-valid, " + water + " refused for water, " + tooHigh + " refused as they would show, " + starts + " starts, " + movedDown + " of them moved down under the ground (" + (biomeOk == 0 ? 0 : (100 * (biomeOk - starts) / biomeOk))
                 + "% of biome-valid refused), " + nearWater + " with a sea or lake over part of them; pieces y " + lowest + ".." + highest
-                + ", least ground over a piece " + minCover + "; " + badPlan + " that would show");
+                + ", least ground over a piece " + minCover + ", deciding the starts took " + decide / 1000000 + " ms (slowest " + slowest / 1000000 + " ms; whole check " + (System.nanoTime() - t0) / 1000000 + " ms)" + "; " + badPlan + " that would show");
         c.ok(starts > 0, "some trial chambers start within " + RADIUS + " blocks");
         c.eq(0, badPlan, "no planned chamber piece at or over the ground or a sea bed");
         if (extended) {
