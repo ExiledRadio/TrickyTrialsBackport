@@ -150,8 +150,27 @@ public final class ChamberShell {
      * this into its primer. Before the pieces are placed.
      */
     static void wrap(World world, List<StructureComponent> components, StructureBoundingBox area) {
+        wrap(world, components, area, false);
+    }
+
+    /**
+     * @return true where the chambers get their shell in the world, under the ground only: a world that goes below y 0
+     *         on a 1.12 terrain (Caves &amp; Cliffs' extended height on Default, Biomes O' Plenty, RTG, OTG and the
+     *         like), whose primer cannot reach under y 0, so {@link PrimerShell} leaves it
+     */
+    static boolean wrapsUnderGround(World world) {
+        return !modern(world) && WorldHeights.minY(world) < 0;
+    }
+
+    /**
+     * Wraps one populate area in the world, before the pieces are placed.
+     *
+     * @param underGround as {@link #wrap(List, StructureBoundingBox, int, int, boolean, boolean, Blocks2)}'s: caves and
+     *        aquifers round a buried chamber are closed, the sea and the air over the ground never are
+     */
+    static void wrap(World world, List<StructureComponent> components, StructureBoundingBox area, boolean underGround) {
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
-        wrap(components, area, WorldHeights.minY(world) + 1, WorldHeights.maxYExclusive(world) - 1, WorldHeights.minY(world) < 0, false, new Blocks2() {
+        wrap(components, area, WorldHeights.minY(world) + 1, WorldHeights.maxYExclusive(world) - 1, WorldHeights.minY(world) < 0, underGround, new Blocks2() {
             @Override
             public IBlockState get(int x, int y, int z) {
                 return world.getBlockState(p.setPos(x, y, z));
@@ -244,7 +263,7 @@ public final class ChamberShell {
                 int ground = Integer.MAX_VALUE;
                 if (underGround) {
                     ground = maxY;
-                    while (ground > minY && open(blocks.get(x, ground, z))) {
+                    while (ground > minY && notGround(blocks.get(x, ground, z))) {
                         ground--;
                     }
                 }
@@ -355,6 +374,19 @@ public final class ChamberShell {
     private static boolean open(IBlockState s) {
         Material m = s.getMaterial();
         return m == Material.AIR || m.isLiquid();
+    }
+
+    /**
+     * Open space, or what stands on the ground rather than being it (trees, plants, snow): in a primer there is only
+     * rock, water and air, so this is {@link #open} there; in the world a tree's crown is not the ground under it.
+     */
+    private static boolean notGround(IBlockState s) {
+        if (open(s)) {
+            return true;
+        }
+        Material m = s.getMaterial();
+        return m == Material.LEAVES || m == Material.WOOD || m == Material.PLANTS || m == Material.VINE || m == Material.SNOW
+                || m == Material.CACTUS || m == Material.GOURD || m == Material.WEB || m == Material.CORAL || m == Material.ICE;
     }
 
     /**
