@@ -48,8 +48,8 @@ import java.util.function.Consumer;
  * own type, and on Default, Biomes O' Plenty, RTG, OTG and the rest it extends) the start is 1.21's, y -40 to -20, but
  * a tall layout there could still reach a sea bed or low land, where it stood as a bare tuff box in the sea or on the
  * grass. It goes down the same way ({@link #bury}, no lower than 1.21's {@code dimension_padding} over the world's
- * bottom), and does not start where it would still show. In a world that starts at y 0, and wherever the terrain cannot
- * be predicted, chambers with a piece under an ocean, river or other water biome do not start either ({@link #overWater}).
+ * bottom), and does not start where it would still show. In a world that starts at y 0 chambers do not start in an ocean,
+ * river or other water biome, and where the terrain cannot be predicted not with any piece under one ({@link #watery}).
  *
  * <p>Where a piece still meets open space (a cave or an aquifer), 1.21's {@code encapsulate} wraps it in rock
  * ({@link ChamberShell}), under the ground only.
@@ -93,7 +93,40 @@ public final class TrialChambersStructure extends ScatteredStructure {
         }
         BlockPos p = stub.position;
         return ChamberBiomes.valid(world, new BlockPos(p.getX(), p.getY() + shift(world, stub.startY), p.getZ()))
-                && !exposed(world, chunkX, chunkZ);
+                && !exposed(world, chunkX, chunkZ) && !watery(world, chunkX, chunkZ);
+    }
+
+    /** @return whether 1.21 would place chambers starting in this chunk by its biome alone, before the ground is asked (for the self-tests) */
+    public static boolean biomeAllows(World world, int chunkX, int chunkZ) {
+        ChamberLayout.Stub stub = stub(world, chunkX, chunkZ);
+        if (stub == null) {
+            return false;
+        }
+        BlockPos p = stub.position;
+        return ChamberBiomes.valid(world, new BlockPos(p.getX(), p.getY() + shift(world, stub.startY), p.getZ()));
+    }
+
+    /**
+     * @return whether chambers starting in this chunk are refused for water: in a world that starts at y 0, where they
+     *         start in an ocean, river or other water biome (Forge's {@code OCEAN}, {@code RIVER} or {@code WATER}
+     *         type, so other mods' seas count too: sea beds there are within a few dozen blocks of the chambers, and
+     *         terrain raised over them would show); and wherever the terrain cannot be predicted, where any piece is
+     *         in such a biome. Elsewhere {@link #bury} keeps them under every sea bed and lake.
+     */
+    public static boolean watery(World world, int chunkX, int chunkZ) {
+        boolean known = TerrainHeights.forWorld(world) != null;
+        boolean extended = extended(world);
+        if (extended && known) {
+            return false;
+        }
+        ChamberLayout.Stub stub = stub(world, chunkX, chunkZ);
+        if (stub == null) {
+            return false;
+        }
+        if (!extended && waterBiome(world, stub.position.getX(), stub.position.getZ())) {
+            return true;
+        }
+        return !known && overWater(world, layout(world, chunkX, chunkZ), 0);
     }
 
     /** @return true where the world builds below y 0 (Caves &amp; Cliffs' extended height on any world type, and the like) */
@@ -101,12 +134,7 @@ public final class TrialChambersStructure extends ScatteredStructure {
         return WorldHeights.minY(world) < 0;
     }
 
-    /**
-     * @return whether any piece's middle lies in an ocean, river or other water biome (Forge's {@code OCEAN},
-     *         {@code RIVER} or {@code WATER} type, so other mods' seas count too). Where the world starts at y 0, sea
-     *         beds are within a few dozen blocks of the chambers, and the terrain there is not ours to raise without it
-     *         showing, so such a start is refused ({@link #bury}); the same where the terrain cannot be predicted.
-     */
+    /** @return whether any piece's middle lies in an ocean, river or other water biome */
     static boolean overWater(World world, List<ChamberPiece> pieces, int dy) {
         for (ChamberPiece piece : pieces) {
             StructureBoundingBox b = piece.getBoundingBox();
@@ -343,9 +371,6 @@ public final class TrialChambersStructure extends ScatteredStructure {
     static int[] bury(World world, List<ChamberPiece> pieces, int dy) {
         final TerrainHeights terrain = TerrainHeights.forWorld(world);
         final boolean extended = extended(world);
-        if ((!extended || terrain == null) && overWater(world, pieces, dy)) {
-            return new int[] {0, 1};
-        }
         // Where the terrain cannot be predicted, assume the ground is a little under the sea's surface everywhere.
         final int unknownGround = world.getSeaLevel() - UNKNOWN_GROUND_BELOW_SEA;
         int lowest = Integer.MAX_VALUE;
