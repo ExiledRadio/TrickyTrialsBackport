@@ -291,6 +291,28 @@ public final class SpearClient {
                     || type == ItemCameraTransforms.TransformType.FIRST_PERSON_LEFT_HAND;
         }
 
+        /**
+         * The original Hold My Items poses a spear (use action SPEAR, the trident) apart from the other weapons: the
+         * weapon pose turns the item 70 degrees about X, the spear's 90, and shifts it 0.3 of a block toward the
+         * hand's off side. Item My Hold - Reforged's 1.12.2 pose has no spear case and gives it the weapon pose, so
+         * the difference (Rz(-45l) Rx(20) Rz(45l), then the shift, inside its Rz(45l)) goes on the model's matrix.
+         */
+        static Matrix4f withSpearPose(Matrix4f base, ItemCameraTransforms.TransformType type) {
+            float l = type == ItemCameraTransforms.TransformType.FIRST_PERSON_LEFT_HAND ? -1.0F : 1.0F;
+            Matrix4f extra = new Matrix4f();
+            extra.rotZ((float) Math.toRadians(-45.0F * l));
+            Matrix4f t = new Matrix4f();
+            t.rotX((float) Math.toRadians(20.0F));
+            extra.mul(t);
+            t.rotZ((float) Math.toRadians(45.0F * l));
+            extra.mul(t);
+            t.setIdentity();
+            t.setTranslation(new javax.vecmath.Vector3f(-0.3F * l, 0.0F, 0.0F));
+            extra.mul(t);
+            extra.mul(base);
+            return extra;
+        }
+
         static boolean flat(ItemCameraTransforms.TransformType type) {
             return type == ItemCameraTransforms.TransformType.GUI || type == ItemCameraTransforms.TransformType.GROUND
                     || type == ItemCameraTransforms.TransformType.FIXED;
@@ -299,7 +321,8 @@ public final class SpearClient {
         @Override
         public Pair<? extends IBakedModel, Matrix4f> handlePerspective(ItemCameraTransforms.TransformType type) {
             if (ITEM_MY_HOLD && !ownRender && this.handheld != null && firstPerson(type)) {
-                return this.handheld.handlePerspective(type);
+                Pair<? extends IBakedModel, Matrix4f> base = this.handheld.handlePerspective(type);
+                return Pair.of(base.getLeft(), withSpearPose(base.getRight(), type));
             }
             return (flat(type) ? this.icon : this.held).handlePerspective(type);
         }

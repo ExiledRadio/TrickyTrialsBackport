@@ -1,6 +1,6 @@
 # 1.2.1
 
-*   Fixed: with Item My Hold - Reforged, a spear you were only holding was a long stretched shaft running across the screen. It is held like a sword now. Charging and jabbing are unchanged.
+*   Fixed: with Item My Hold - Reforged, a spear you were only holding was a long stretched shaft running across the screen. It is held like a sword now, tilted a little more forward as Hold My Items does for spears. Charging and jabbing are unchanged.
 
 Needs Backport Core 1.6.0 or newer. Backport Core 1.6.3 fixes the rest of how Item My Hold - Reforged holds the backports' items.
 
