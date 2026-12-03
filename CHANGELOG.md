@@ -1,3 +1,9 @@
+# 1.2.1
+
+*   Item My Hold - Reforged: outside our own charge and jab drawing, a spear in first person uses the icon with
+    vanilla's `item/handheld` transform (new `<tier>_spear_handheld` models, `SpearClient.ByPerspective`). The long
+    `_in_hand` model's 1.21 offsets on top of Item My Hold's tool pose were the stretched shaft.
+
 # 0.1.0 (unreleased)
 
 *   **Fixed: trial chambers broke through the ground.** Mapped to a world that starts at y 0, 1.21's start heights

@@ -1,9 +1,15 @@
+# 1.2.1
+
+*   Fixed: with Item My Hold - Reforged, a spear you were only holding was a long stretched shaft running across the screen. It is held like a sword now. Charging and jabbing are unchanged.
+
+Needs Backport Core 1.6.0 or newer. Backport Core 1.6.3 fixes the rest of how Item My Hold - Reforged holds the backports' items.
+
 # 1.2.0
 
 *   **Pale gardens where vanilla puts them**: a dark forest turns pale garden where 1.21.5's climate for the seed places it. That is about 4% of dark forest; it was about a third, in random patches. Only new chunks change.
 *   **Awake creaking hearts glow** at night, with light level 6. Not in vanilla; turn off Glowing Creaking Hearts on the Pale Garden page.
 *   **Bundles with Mouse Tweaks**: hold right-click with a bundle on the cursor and drag across slots to pack them.
-*   **Item My Hold - Reforged**: an idle spear is held in your hand and sways like other items, as a sword is (it was a long stretched shaft across the screen). Charging and jabbing keep the spear's own animation.
+*   **Item My Hold - Reforged**: an idle spear is held in your hand and sways like other items.
 *   Zombie horses never spawn as babies, only natural spawns get a rider, and they also spawn in snowy plains.
 *   Fire near players follows `fire_spread_radius_around_player`: -1 is anywhere, 0 is off.
 *   **Biome weights moved to Backport Core**: the pale garden is set in the Biome Weights section at the bottom of Backport Core's Family page, or `biomes.weights` in `config/backportcore.cfg`. Your old `biomes.weights` values are copied over on first start.
