@@ -361,11 +361,15 @@ public final class TrialChambersStructure extends ScatteredStructure {
     static final int COARSE = 8;
     static final int COARSE_MARGIN = 16;
 
-    /** @return the lowest floor at the corners of the {@link #COARSE} grid cell holding (x, z) */
+    /**
+     * @return the lowest floor at the corners of the {@link #COARSE} grid cell holding (x, z), less the corners' spread
+     *         (highest less lowest): on steep ground a column inside the cell can dip well under every corner
+     */
     private static int coarseFloor(TerrainHeights terrain, Map<Long, Integer> cache, int x, int z) {
         int gx = Math.floorDiv(x, COARSE) * COARSE;
         int gz = Math.floorDiv(z, COARSE) * COARSE;
         int low = Integer.MAX_VALUE;
+        int high = Integer.MIN_VALUE;
         for (int i = 0; i <= COARSE; i += COARSE) {
             for (int j = 0; j <= COARSE; j += COARSE) {
                 long key = ((long) (gx + i) << 32) ^ ((gz + j) & 0xFFFFFFFFL);
@@ -375,9 +379,10 @@ public final class TrialChambersStructure extends ScatteredStructure {
                     cache.put(key, f);
                 }
                 low = Math.min(low, f);
+                high = Math.max(high, f);
             }
         }
-        return low;
+        return low - (high - low);
     }
 
     /** Where the terrain cannot be predicted, how far under the sea's surface the ground is assumed to be. */
@@ -389,12 +394,16 @@ public final class TrialChambersStructure extends ScatteredStructure {
      *         (the shell reaches about five blocks past every piece, sideways too: over a sea bed or a slope it built
      *         a mound, and over a shallow sea an island), never below a block over the world's bottom; then 1 if a
      *         piece still reaches the ground there or the shell rises over it, else 0. {0, 0} where the terrain cannot
-     *         be predicted
+     *         be predicted in a world that starts at y 0
      */
     static int[] bury(World world, List<ChamberPiece> pieces, int dy) {
         final TerrainHeights terrain = TerrainHeights.forWorld(world);
         final boolean extended = extended(world);
-        // Where the terrain cannot be predicted, assume the ground is a little under the sea's surface everywhere.
+        if (terrain == null && !extended) {
+            // An unknown 0-255 terrain: the layout stays where it is, as before burying.
+            return new int[] {0, 0};
+        }
+        // Where an extended world's terrain cannot be predicted, assume the ground is a little under the sea's surface.
         final int unknownGround = world.getSeaLevel() - UNKNOWN_GROUND_BELOW_SEA;
         int lowest = Integer.MAX_VALUE;
         for (ChamberPiece p : pieces) {

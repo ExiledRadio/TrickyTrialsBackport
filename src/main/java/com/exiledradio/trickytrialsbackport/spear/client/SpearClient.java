@@ -79,8 +79,12 @@ public final class SpearClient {
      * transform (like a sword) is held instead.
      */
     static boolean ownRender;
-    /** World time (with the partial tick) each hand's spear was last drawn by this class: charging or jabbing. */
-    private static final float[] ownEnd = {-1000.0F, -1000.0F};
+    /**
+     * World tick and partial tick each hand's spear was last drawn by this class: charging or jabbing. Kept apart, as a
+     * float of the total world time loses whole ticks past about 16.7 million.
+     */
+    private static final long[] ownEndTick = {Long.MIN_VALUE / 2, Long.MIN_VALUE / 2};
+    private static final float[] ownEndPartial = {0.0F, 0.0F};
     /** Ticks Item My Hold's pose eases in from the pointed-out spear after a charge or jab. */
     private static final float RETURN_TICKS = 7.0F;
     private static boolean offsetPushed;
@@ -220,7 +224,9 @@ public final class SpearClient {
             return;
         }
         if (charging) {
-            ownEnd[hand == EnumHand.MAIN_HAND ? 0 : 1] = now + partial;
+            int h = hand == EnumHand.MAIN_HAND ? 0 : 1;
+            ownEndTick[h] = now;
+            ownEndPartial[h] = partial;
         }
         event.setCanceled(true);
         EnumHandSide side = hand == EnumHand.MAIN_HAND ? player.getPrimaryHand() : player.getPrimaryHand().opposite();
@@ -270,8 +276,12 @@ public final class SpearClient {
         if (player.isHandActive() && player.getActiveHand() == hand) {
             return;
         }
-        float now = player.world.getTotalWorldTime() + event.getPartialTicks();
-        float t = (now - ownEnd[main ? 0 : 1]) / RETURN_TICKS;
+        int h = main ? 0 : 1;
+        long ticks = player.world.getTotalWorldTime() - ownEndTick[h];
+        if (ticks < 0L || ticks > (long) RETURN_TICKS + 1L) {
+            return;
+        }
+        float t = (ticks + event.getPartialTicks() - ownEndPartial[h]) / RETURN_TICKS;
         if (t < 0.0F || t >= 1.0F) {
             return;
         }
