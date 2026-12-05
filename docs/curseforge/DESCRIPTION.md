@@ -165,7 +165,7 @@ Every feature can be turned off in Backport Core's settings screen, under Mod Op
 
 **[Game Drops Backport](https://www.curseforge.com/minecraft/mc-mods/game-drops-backport)**: leaf litter grows under its poplars, note blocks on copper play its trumpet, its explorer maps lead to trial chambers, and paintings show their names. Its menu screens replace this mod's 1.21.11 ones.
 
-**[Dynamic Trees - Backport](https://www.curseforge.com/minecraft/mc-mods/dynamic-trees-backports)**: a hurt creaking grows resin on its dynamic pale oak too.
+**[Dynamic Trees - Backport](https://www.curseforge.com/minecraft/mc-mods/dynamic-trees-backport)**: a hurt creaking grows resin on its dynamic pale oak too.
 
 **Item My Hold - Reforged**: spears and the mace are held like swords.
 
