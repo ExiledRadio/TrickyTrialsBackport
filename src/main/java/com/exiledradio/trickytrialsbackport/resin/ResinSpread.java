@@ -74,6 +74,13 @@ public final class ResinSpread {
      */
     @Nullable
     public static BlockPos spreadResin(World world, BlockPos heart, Random rand) {
+        IBlockState heartState = world.getBlockState(heart);
+        com.exiledradio.trickytrialsbackport.palegarden.CreakingHeartHost host =
+                heartState.getBlock() instanceof com.exiledradio.trickytrialsbackport.palegarden.CreakingHeartHost
+                        ? (com.exiledradio.trickytrialsbackport.palegarden.CreakingHeartHost) heartState.getBlock() : null;
+        // Vanilla's heart walks 2 through pale oak logs; another mod's (Dynamic Trees - Backport's in a dynamic pale
+        // oak) through its own tree's wood as far as it says, resin only on that wood's full faces.
+        int maxDepth = host == null ? 2 : host.resinDepth();
         Queue<Object[]> queue = new ArrayDeque<Object[]>();
         Set<BlockPos> seen = new HashSet<BlockPos>();
         queue.add(new Object[] {heart, 0});
@@ -86,13 +93,16 @@ public final class ResinSpread {
                 continue;
             }
             // The visitor: a pale oak log tries its neighbors; anything else (the heart) is accepted as it is.
-            if (BlockCreakingHeart.isPaleOakLog(world.getBlockState(pos))) {
+            IBlockState here = world.getBlockState(pos);
+            boolean vanillaLog = BlockCreakingHeart.isPaleOakLog(here);
+            if (vanillaLog || hostWood(host, world, pos, here)) {
                 for (EnumFacing d : shuffled(rand)) {
                     BlockPos next = pos.offset(d);
                     IBlockState s = world.getBlockState(next);
                     EnumFacing face = d.getOpposite();
                     boolean air = s.getBlock().isAir(s, world, next);
-                    if ((air || s.getBlock() instanceof BlockResinClump) && !BlockResinClump.has(BlockResinClump.faces(s), face)) {
+                    if ((air || s.getBlock() instanceof BlockResinClump) && !BlockResinClump.has(BlockResinClump.faces(s), face)
+                            && (vanillaLog || host.resinFace(world, pos, d))) {
                         world.setBlockState(next, BlockResinClump.of(BlockResinClump.faces(s) | (1 << face.getIndex())), 3);
                         return next;
                     }
@@ -101,16 +111,22 @@ public final class ResinSpread {
             if (++count >= 64) {
                 return null;
             }
-            if (depth < 2) {
+            if (depth < maxDepth) {
                 for (EnumFacing d : shuffled(rand)) {
                     BlockPos next = pos.offset(d);
-                    if (BlockCreakingHeart.isPaleOakLog(world.getBlockState(next))) {
+                    IBlockState ns = world.getBlockState(next);
+                    if (BlockCreakingHeart.isPaleOakLog(ns) || hostWood(host, world, next, ns)) {
                         queue.add(new Object[] {next, depth + 1});
                     }
                 }
             }
         }
         return null;
+    }
+
+    private static boolean hostWood(@Nullable com.exiledradio.trickytrialsbackport.palegarden.CreakingHeartHost host, World world,
+            BlockPos pos, IBlockState state) {
+        return host != null && host.resinWood(world, pos, state);
     }
 
     /** {@code Util.shuffledCopy(Direction.values(), random)}. */
