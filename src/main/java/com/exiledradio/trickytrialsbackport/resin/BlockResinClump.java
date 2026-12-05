@@ -133,11 +133,89 @@ public class BlockResinClump extends Block {
 
     /**
      * {@code MultifaceBlock.canAttachTo}: the block on the {@code face} side of {@code pos} shows a full face
-     * toward it.
+     * toward it, or is bark another mod registered ({@link #registerBark}).
      */
     public static boolean supported(IBlockAccess world, BlockPos pos, EnumFacing face) {
         BlockPos behind = pos.offset(face);
-        return world.getBlockState(behind).getBlockFaceShape(world, behind, face.getOpposite()) == BlockFaceShape.SOLID;
+        IBlockState wood = world.getBlockState(behind);
+        return wood.getBlockFaceShape(world, behind, face.getOpposite()) == BlockFaceShape.SOLID || bark(world, behind, wood, face.getOpposite()) != null;
+    }
+
+    private static final java.util.List<ResinBark> BARKS = new java.util.concurrent.CopyOnWriteArrayList<ResinBark>();
+
+    /** Another mod's wood that holds resin with its bark set in from the block's edge (since 1.3.0). */
+    public static void registerBark(ResinBark bark) {
+        BARKS.add(bark);
+    }
+
+    @Nullable
+    private static Integer bark(IBlockAccess world, BlockPos wood, IBlockState state, EnumFacing side) {
+        for (ResinBark b : BARKS) {
+            Integer inset = b.inset(world, wood, state, side);
+            if (inset != null) {
+                return Math.max(0, Math.min(15, inset));
+            }
+        }
+        return null;
+    }
+
+    /** @return how many pixels behind its space this clump's {@code face} is drawn: its bark's inset, 0 on a full face */
+    public static int inset(IBlockAccess world, BlockPos pos, EnumFacing face) {
+        if (BARKS.isEmpty()) {
+            return 0;
+        }
+        BlockPos behind = pos.offset(face);
+        IBlockState wood = world.getBlockState(behind);
+        if (wood.getBlockFaceShape(world, behind, face.getOpposite()) == BlockFaceShape.SOLID) {
+            return 0;
+        }
+        Integer inset = bark(world, behind, wood, face.getOpposite());
+        return inset == null ? 0 : inset;
+    }
+
+    /** Each face's inset, 4 bits a face by {@link EnumFacing#getIndex()}, for the model ({@link #INSETS}). */
+    public static int insets(IBlockAccess world, BlockPos pos, int mask) {
+        int packed = 0;
+        for (EnumFacing f : EnumFacing.values()) {
+            if (has(mask, f)) {
+                packed |= inset(world, pos, f) << (4 * f.getIndex());
+            }
+        }
+        return packed;
+    }
+
+    /** The faces' insets ({@link #insets}), for the client's model to draw each face flat on its bark. */
+    public static final net.minecraftforge.common.property.IUnlistedProperty<Integer> INSETS =
+            new net.minecraftforge.common.property.IUnlistedProperty<Integer>() {
+                @Override
+                public String getName() {
+                    return "insets";
+                }
+
+                @Override
+                public boolean isValid(Integer value) {
+                    return value != null;
+                }
+
+                @Override
+                public Class<Integer> getType() {
+                    return Integer.class;
+                }
+
+                @Override
+                public String valueToString(Integer value) {
+                    return Integer.toHexString(value);
+                }
+            };
+
+    /** A face's box, moved {@code inset} pixels behind its space. */
+    private static AxisAlignedBB box(EnumFacing f, int inset) {
+        AxisAlignedBB b = FACE_BOXES[f.getIndex()];
+        if (inset == 0) {
+            return b;
+        }
+        double d = inset / 16.0;
+        return b.offset(f.getXOffset() * d, f.getYOffset() * d, f.getZOffset() * d);
     }
 
     /** @return true if a face of resin can be added on {@code face} in {@code pos} (air, or a clump without it) */
@@ -150,7 +228,18 @@ public class BlockResinClump extends Block {
 
     @Override
     protected BlockStateContainer createBlockState() {
-        return new BlockStateContainer(this, NORTH, SOUTH, WEST, EAST);
+        return new net.minecraftforge.common.property.ExtendedBlockState(this,
+                new net.minecraft.block.properties.IProperty<?>[] {NORTH, SOUTH, WEST, EAST},
+                new net.minecraftforge.common.property.IUnlistedProperty<?>[] {INSETS});
+    }
+
+    /** Each face's inset ({@link #INSETS}): a face on set-in bark is drawn on the bark. */
+    @Override
+    public IBlockState getExtendedState(IBlockState state, IBlockAccess world, BlockPos pos) {
+        if (!(state instanceof net.minecraftforge.common.property.IExtendedBlockState)) {
+            return state;
+        }
+        return ((net.minecraftforge.common.property.IExtendedBlockState) state).withProperty(INSETS, insets(world, pos, faces(state)));
     }
 
     @Override
@@ -272,7 +361,8 @@ public class BlockResinClump extends Block {
         AxisAlignedBB box = null;
         for (EnumFacing f : EnumFacing.values()) {
             if (has(mask, f)) {
-                box = box == null ? FACE_BOXES[f.getIndex()] : box.union(FACE_BOXES[f.getIndex()]);
+                AxisAlignedBB b = box(f, inset(world, pos, f));
+                box = box == null ? b : box.union(b);
             }
         }
         return box == null ? FULL_BLOCK_AABB : box;
@@ -287,7 +377,7 @@ public class BlockResinClump extends Block {
         double bestDistance = Double.MAX_VALUE;
         for (EnumFacing f : EnumFacing.values()) {
             if (has(mask, f)) {
-                RayTraceResult hit = rayTrace(pos, start, end, FACE_BOXES[f.getIndex()]);
+                RayTraceResult hit = rayTrace(pos, start, end, box(f, inset(world, pos, f)));
                 if (hit != null) {
                     double d = hit.hitVec.squareDistanceTo(start);
                     if (d < bestDistance) {

@@ -98,6 +98,7 @@ public final class TrickyTrialsBackport {
             com.exiledradio.trickytrialsbackport.coppergolem.client.CopperGolemClient.init();
             com.exiledradio.trickytrialsbackport.spear.client.SpearClient.init();
             com.exiledradio.trickytrialsbackport.mace.client.MaceClient.init();
+            com.exiledradio.trickytrialsbackport.resin.client.ResinClient.init();
             com.exiledradio.trickytrialsbackport.mounts.client.MountsClient.init();
             com.exiledradio.trickytrialsbackport.nautilus.client.NautilusClient.init();
         }
