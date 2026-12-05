@@ -110,7 +110,7 @@ public final class CopperGolemEvents {
      * installed, players build its golems with the head, and one copper block under it is this mod's copper golem.
      * Its own golems need four blocks in a T, which a single copper block never is.
      */
-    static Block golemHead() {
+    public static Block golemHead() {
         if (golemHead == null) {
             Block head = ForgeRegistries.BLOCKS.getValue(new ResourceLocation("golems", "golem_head"));
             golemHead = head == null ? Blocks.AIR : head;
