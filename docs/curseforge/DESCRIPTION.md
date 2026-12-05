@@ -165,15 +165,19 @@ Every feature can be turned off in Backport Core's settings screen, under Mod Op
 
 **[Game Drops Backport](https://www.curseforge.com/minecraft/mc-mods/game-drops-backport)**: leaf litter grows under its poplars, note blocks on copper play its trumpet, its explorer maps lead to trial chambers, and paintings show their names. Its menu screens replace this mod's 1.21.11 ones.
 
+**[Dynamic Trees - Backport](https://www.curseforge.com/minecraft/mc-mods/dynamic-trees-backports)**: a hurt creaking grows resin on its dynamic pale oak too.
+
+**Item My Hold - Reforged**: spears and the mace are held like swords.
+
 **OptiFine**: works, shaders included.
 
-**Fluidlogged API** (optional): copper grates and trapdoors, copper chests and statues, tuff, resin and copper stairs and slabs, shelves, the heavy core and the dried ghast hold water. Without it they stay dry and everything else works.
+**Waterlogging**: copper grates and trapdoors, copper chests and statues, tuff, resin and copper stairs and slabs, shelves, the heavy core and the dried ghast hold water through Backport Core.
 
 Mods tested with the backports, with versions: [COMPATIBILITY.md](https://github.com/ExiledRadio/BackportCore/blob/main/docs/COMPATIBILITY.md). Report others in the Discord.
 
 ## Requirements
 
-Minecraft 1.12.2 with Forge 14.23.5.2847 or newer, and [Backport Core](https://www.curseforge.com/minecraft/mc-mods/backport-core) 1.5.1 or newer. The CurseForge app installs Backport Core with it. [Fluidlogged API](https://www.curseforge.com/minecraft/mc-mods/fluidlogged-api) 3.3.3 or newer is optional, for waterlogged blocks.
+Minecraft 1.12.2 with Forge 14.23.5.2847 or newer, and [Backport Core](https://www.curseforge.com/minecraft/mc-mods/backport-core) 1.7.0 or newer. The CurseForge app installs Backport Core with it. [Fluidlogged API](https://www.curseforge.com/minecraft/mc-mods/fluidlogged-api) is optional and takes over waterlogging when installed.
 
 ***
 
