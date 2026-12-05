@@ -210,6 +210,8 @@ public final class PaleGardenContent {
         pottedOpenEyeblossom.setPlant(open);
         pottedClosedEyeblossom.setPlant(closed);
         Content.registerBlockItem(event.getRegistry(), creakingHeart);
+        // Vanilla lists it next to the spawner, which no 1.19.2 tab holds, so Core's table gives it none: Decorations.
+        com.exiledradio.backportcore.creative.CreativePlacement.place(creakingHeart, net.minecraft.creativetab.CreativeTabs.DECORATIONS);
 
         OreDictionary.registerOre("treeLeaves", leaves);
         OreDictionary.registerOre("treeSapling", sapling);
