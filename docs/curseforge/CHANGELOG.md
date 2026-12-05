@@ -2,16 +2,12 @@
 
 *   Fixed: trial chambers stuck out of the ground and the sea in worlds with Caves & Cliffs' extended height, including Default, Biomes O' Plenty, RTG and OTG. They now sit underground as in 1.21. In a world without that height they no longer start in oceans or rivers, and are skipped if they cannot be hidden. Only new chunks change.
 *   With Dynamic Trees - Backport, a hurt creaking grows resin on its dynamic pale oak too, drawn flat on the thick trunk's bark.
-*   Music now uses Mojang's current vanilla audio files, about half the size, same tracks.
+*   The creaking heart is in the Decorations tab.
+*   Enchantments use current Java's `minecraft:` ids. Items in existing worlds keep their enchantments.
 *   Sound effects and title panoramas shared with other backports now come from Backport Core, so the jar is smaller. Nothing sounds or looks different.
-*   Needs Backport Core 1.7.0 or later.
-
-# 1.2.1
-
-*   Fixed: with Item My Hold - Reforged, a spear you were only holding was a long stretched shaft running across the screen. It is held like a sword now, and returns to your hand smoothly after a right-click charge. Left-click attacks use Hold My Items' own swing; the right-click charge keeps the spear's animation.
+*   Fixed: with Item My Hold - Reforged, a spear you were only holding was a long stretched shaft running across the screen. It is held like a sword now, and returns to your hand smoothly after a right-click charge.
 *   Fixed: with Item My Hold - Reforged, the mace was huge and off to the side in first person; it is held like a sword now.
-
-Needs Backport Core 1.6.0 or newer. Backport Core 1.6.3 fixes the rest of how Item My Hold - Reforged holds the backports' items.
+*   Needs Backport Core 1.7.0 or later.
 
 # 1.2.0
 
