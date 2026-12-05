@@ -471,6 +471,10 @@ public final class TrialChambersStructure extends ScatteredStructure {
                         // A 1.12 terrain taken below y 0 (Biomes O' Plenty, RTG, Default and the like in an extended
                         // world): its primer never got the shell, so caves and aquifers round the chambers close here.
                         ChamberShell.wrap(world, this.components, chunk, true);
+                    } else if (!ChamberShell.modern(world)) {
+                        // A 0-255 1.12 terrain: the primer's shell went in before the carvers, and a ravine cut
+                        // through it to the sky left the roof bare on its floor; that much is closed again.
+                        ChamberShell.reclose(world, this.components, chunk);
                     }
                     com.exiledradio.trickytrialsbackport.trial.ChamberRules.inChamber(
                             net.minecraft.util.math.ChunkPos.asLong(getChunkPosX(), getChunkPosZ()),

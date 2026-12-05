@@ -2,6 +2,7 @@ package com.exiledradio.trickytrialsbackport.chambers;
 
 import com.exiledradio.backportcore.structure.ScatteredStructure;
 import com.exiledradio.backportcore.structure.Structures;
+import com.exiledradio.backportcore.terrain.TerrainHeights;
 import com.exiledradio.backportcore.terrain.WorldHeights;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
@@ -169,8 +170,24 @@ public final class ChamberShell {
      *        aquifers round a buried chamber are closed, the sea and the air over the ground never are
      */
     static void wrap(World world, List<StructureComponent> components, StructureBoundingBox area, boolean underGround) {
+        wrap(world, components, area, underGround, false);
+    }
+
+    /**
+     * Closes again, in the world, the shell a carver cut open to the sky (a ravine or a cave mouth in a 0-255 1.12
+     * terrain, whose shell went into the primer before its carvers ran): seed 1013's ravine at 814,1214 left a chamber's
+     * roof bare on its floor. Before the pieces are placed.
+     */
+    static void reclose(World world, List<StructureComponent> components, StructureBoundingBox area) {
+        if (TerrainHeights.forWorld(world) != null) {
+            wrap(world, components, area, true, true);
+        }
+    }
+
+    private static void wrap(World world, List<StructureComponent> components, StructureBoundingBox area, boolean underGround, boolean carvedOnly) {
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
-        wrap(components, area, WorldHeights.minY(world) + 1, WorldHeights.maxYExclusive(world) - 1, WorldHeights.minY(world) < 0, underGround, new Blocks2() {
+        wrap(components, area, WorldHeights.minY(world) + 1, WorldHeights.maxYExclusive(world) - 1, WorldHeights.minY(world) < 0, underGround,
+                underGround ? TerrainHeights.forWorld(world) : null, carvedOnly, new Blocks2() {
             @Override
             public IBlockState get(int x, int y, int z) {
                 return world.getBlockState(p.setPos(x, y, z));
@@ -230,6 +247,18 @@ public final class ChamberShell {
      */
     static void wrap(List<StructureComponent> components, StructureBoundingBox area, int minY, int maxY, boolean extended, boolean underGround,
             Blocks2 blocks) {
+        wrap(components, area, minY, maxY, extended, underGround, null, false, blocks);
+    }
+
+    /**
+     * @param bare where not null (the world, after the carvers), a column the shell reaches over its ground that a
+     *        carver cut under the bare terrain's ground, dry, is filled up to the bare terrain's ground, as the primer
+     *        or the noise had it: {@link TrialChambersStructure#bury} keeps the shell under the bare ground, and a
+     *        ravine through it otherwise left the chambers' roof open to the sky. Asked only for such a column
+     * @param carvedOnly only the open space over such a column's ground (the rest was wrapped in the primer)
+     */
+    static void wrap(List<StructureComponent> components, StructureBoundingBox area, int minY, int maxY, boolean extended, boolean underGround,
+            TerrainHeights bare, boolean carvedOnly, Blocks2 blocks) {
         List<int[]> rigids = new ArrayList<int[]>();
         List<int[]> junctions = new ArrayList<int[]>();
         collect(components, area, rigids, junctions);
@@ -267,6 +296,8 @@ public final class ChamberShell {
                         ground--;
                     }
                 }
+                int fill = ground;
+                boolean asked = bare == null;
                 for (int y = lowY; y <= highY; y++) {
                     double shell = compute(colRigids, colJunctions, x, y, z);
                     if (shell == 0.0D) {
@@ -278,9 +309,18 @@ public final class ChamberShell {
                     }
                     Material m = s.getMaterial();
                     boolean open = m == Material.AIR || m.isLiquid();
-                    if (open && shell - ROCK > 0.0D && y < ground) {
+                    if (open && shell - ROCK > 0.0D && y >= fill && !asked) {
+                        // The shell reaches over this column's ground: carved there, unless under water (a sea bed the
+                        // prediction puts a little high would get an island).
+                        asked = true;
+                        int floor = bare.floor(x, z);
+                        if (floor > fill && blocks.get(x, ground + 1, z).getMaterial() != Material.WATER) {
+                            fill = floor;
+                        }
+                    }
+                    if (open && shell - ROCK > 0.0D && y < fill && (!carvedOnly || y > ground)) {
                         blocks.set(x, y, z, rock(extended, y));
-                    } else if (!open && ROCK + shell < 0.0D) {
+                    } else if (!open && ROCK + shell < 0.0D && !carvedOnly) {
                         blocks.set(x, y, z, air);
                     }
                 }
