@@ -26,7 +26,7 @@ public final class EnchantmentMace extends Enchantment {
     EnchantmentMace(String name, Rarity rarity, EnumEnchantmentType type, int maxLevel, int minBase, int minPerLevel, int maxBase,
                     int maxPerLevel, boolean treasure, boolean damageSet) {
         super(rarity, type, new EntityEquipmentSlot[] {EntityEquipmentSlot.MAINHAND});
-        setRegistryName(Content.id(name));
+        setRegistryName(new net.minecraft.util.ResourceLocation("minecraft", name));
         setName(Content.MOD_ID + "." + name);
         this.maxLevel = maxLevel;
         this.minBase = minBase;
