@@ -172,6 +172,21 @@ public final class CopperGolemEvents {
         trySpawnCopperGolem(world, event.getPos());
     }
 
+    /**
+     * A head placed by a player. Forge holds back the placed block's {@code onBlockAdded} until after this event, and
+     * that is where Extra Golems' golem head builds its golems: with an add-on such as Base Metal Golems, whose copper
+     * golem takes any {@code blockCopper}, a head on a T of this mod's copper would build theirs before the neighbor
+     * notification above runs. On this mod's copper, this mod's copper golem wins (the family's rule on overlaps).
+     */
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onPlace(BlockEvent.PlaceEvent event) {
+        World world = event.getWorld();
+        if (world.isRemote || !CopperGolemContent.enabled() || !ModConfig.copperGolem.building || !IS_PUMPKIN.apply(event.getPlacedBlock())) {
+            return;
+        }
+        trySpawnCopperGolem(world, event.getPos());
+    }
+
     /** @return the golem made, or null when the pumpkin is not on copper */
     @Nullable
     public static EntityCopperGolem trySpawnCopperGolem(World world, BlockPos pos) {
