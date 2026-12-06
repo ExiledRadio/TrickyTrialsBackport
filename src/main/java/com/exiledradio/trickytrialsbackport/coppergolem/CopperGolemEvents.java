@@ -68,7 +68,7 @@ import java.util.List;
 public final class CopperGolemEvents {
 
     private static final Predicate<IBlockState> IS_PUMPKIN = state -> state != null
-            && (state.getBlock() == carvedPumpkin() || state.getBlock() == Blocks.LIT_PUMPKIN || state.getBlock() == golemHead());
+            && (state.getBlock() == carvedPumpkin() || state.getBlock() == Blocks.LIT_PUMPKIN || isGolemHead(state.getBlock()));
     /** Extra Golems' golem head, its stand-in for the carved pumpkin; AIR when that mod is not installed. */
     private static Block golemHead;
     private static final Predicate<IBlockState> IS_COPPER = state -> state != null && CopperGolemContent.copperBlockStage(state.getBlock()) >= 0;
@@ -110,6 +110,12 @@ public final class CopperGolemEvents {
      * installed, players build its golems with the head, and one copper block under it is this mod's copper golem.
      * Its own golems need four blocks in a T, which a single copper block never is.
      */
+    /** Never true without Extra Golems (its head is AIR then, and air must not count as a pumpkin). */
+    private static boolean isGolemHead(Block block) {
+        Block head = golemHead();
+        return head != Blocks.AIR && block == head;
+    }
+
     public static Block golemHead() {
         if (golemHead == null) {
             Block head = ForgeRegistries.BLOCKS.getValue(new ResourceLocation("golems", "golem_head"));
