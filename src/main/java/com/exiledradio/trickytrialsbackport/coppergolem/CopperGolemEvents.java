@@ -96,14 +96,23 @@ public final class CopperGolemEvents {
      * pumpkin (and the jack o'lantern) builds a copper golem.
      */
     public static Block carvedPumpkin() {
+        Block known = carvedPumpkin;
+        if (known != null) {
+            return known;
+        }
         if (Owners.present(Owners.UPDATE_AQUATIC)) {
             Block carved = ForgeRegistries.BLOCKS.getValue(new ResourceLocation(Owners.UPDATE_AQUATIC, "carved_pumpkin"));
             if (carved != null && carved != Blocks.AIR) {
-                return carved;
+                return carvedPumpkin = carved;
             }
+            // Not registered yet (or never): asked again next time.
+            return Blocks.PUMPKIN;
         }
-        return Blocks.PUMPKIN;
+        return carvedPumpkin = Blocks.PUMPKIN;
     }
+
+    /** Found once: every block change asks (the neighbor notification above), and a registry lookup each time cost. */
+    private static Block carvedPumpkin;
 
     /**
      * Extra Golems' golem head (modid {@code golems}) builds a copper golem too, as a pumpkin does: with that mod
