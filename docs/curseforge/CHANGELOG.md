@@ -1,3 +1,7 @@
+# 1.3.1
+
+*   Fixed a server crash (ConcurrentModificationException in PlayerAdvancements) when a world loaded or after `/reload` in large packs. Adding 1.21's potions to A Furious Cocktail no longer reloads every player's advancements.
+
 # 1.3.0
 
 *   Fixed: trial chambers stuck out of the ground and the sea in worlds with Caves & Cliffs' extended height, including Default, Biomes O' Plenty, RTG and OTG. They now sit underground as in 1.21. In a world without that height they no longer start in oceans or rivers, and are skipped if they cannot be hidden. Only new chunks change.
