@@ -175,7 +175,7 @@ public final class NautilusSelfTest implements SelfTest {
         c.eq(7, NautilusArmorTier.GOLDEN.protection, "gold 7");
         c.eq(11, NautilusArmorTier.DIAMOND.protection, "diamond 11");
         c.eq(19, NautilusArmorTier.NETHERITE.protection, "netherite 19");
-        c.ok(NautilusContent.breath != null && Content.id("breath_of_the_nautilus").equals(NautilusContent.breath.getRegistryName()),
+        c.ok(NautilusContent.breath != null && com.exiledradio.trickytrialsbackport.common.VanillaIds.id("breath_of_the_nautilus").equals(NautilusContent.breath.getRegistryName()),
                 "Breath of the Nautilus registered");
         if (NautilusContent.breath != null) {
             c.ok(!NautilusContent.breath.isBadEffect(), "Breath of the Nautilus is not harmful");

@@ -67,7 +67,7 @@ public final class VanillaAdvancements {
     /** Pre-init: this mod's effects for Core's How Did We Get Here? (read when the advancements load). */
     public static void preInit() {
         for (final String name : ALL_EFFECTS) {
-            AllEffects.register(name, () -> ForgeRegistries.POTIONS.getValue(Content.id(name)));
+            AllEffects.register(name, () -> ForgeRegistries.POTIONS.getValue(VanillaIds.id(name)));
         }
     }
 
@@ -97,7 +97,7 @@ public final class VanillaAdvancements {
     public static List<ResourceLocation> potionEffects() {
         List<ResourceLocation> out = new ArrayList<ResourceLocation>();
         for (String name : ALL_POTION_EFFECTS) {
-            ResourceLocation id = Content.id(name);
+            ResourceLocation id = VanillaIds.id(name);
             if (ForgeRegistries.POTIONS.containsKey(id)) {
                 out.add(id);
             }
