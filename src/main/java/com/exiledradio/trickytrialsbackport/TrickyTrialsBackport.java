@@ -58,6 +58,7 @@ public final class TrickyTrialsBackport {
         // placement).
         com.exiledradio.backportcore.creative.CreativePlacement.placeSpawnEggs(MOD_ID);
         com.exiledradio.trickytrialsbackport.common.VanillaAdvancements.preInit();
+        com.exiledradio.trickytrialsbackport.common.VanillaIds.registerFixes();
         // The tweaks' sound events, made before the sound registry event (Forge loads event subscribers uninitialized).
         TrickyTrialsBackport.LOGGER.debug("Tweak sounds: {}", com.exiledradio.trickytrialsbackport.tweaks.Leads.SOUNDS.length);
         NetworkHandler.init();

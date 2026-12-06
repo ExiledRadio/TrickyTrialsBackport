@@ -83,9 +83,17 @@ public final class Owners {
         return ours(name);
     }
 
-    /** As {@link #item}, for effects. */
+    /**
+     * As {@link #item}, for effects. The family registers its effects under {@code minecraft:} (current Java's ids), so
+     * that is looked at first; {@code owner:name} is an older owner jar's.
+     */
     @Nullable
     public static Potion effect(String owner, String name) {
+        ResourceLocation vanilla = new ResourceLocation("minecraft", name);
+        Potion modern = ForgeRegistries.POTIONS.getValue(vanilla);
+        if (modern != null && vanilla.equals(modern.getRegistryName())) {
+            return modern;
+        }
         if (present(owner)) {
             ResourceLocation id = new ResourceLocation(owner, name);
             Potion theirs = ForgeRegistries.POTIONS.getValue(id);

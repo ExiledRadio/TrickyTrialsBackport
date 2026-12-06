@@ -57,7 +57,7 @@ public final class OminousBottleSelfTest implements SelfTest {
         bottle.getSubItems(CreativeTabs.SEARCH, sub);
         c.eq(ItemOminousBottle.LEVELS, sub.size(), "levels I-V in the creative inventory");
         Potion bad = Omens.badOmen();
-        c.ok(bad != null && new ResourceLocation(vp ? VP : Content.MOD_ID, "bad_omen").equals(bad.getRegistryName()),
+        c.ok(bad != null && new ResourceLocation("minecraft", "bad_omen").equals(bad.getRegistryName()),
                 "Bad Omen is " + (vp ? "Village & Pillage's" : "our copy"));
         boolean core145 = "trickytrialsbackport".equals(ItemOwnership.itemOwner("ominous_bottle"));
         if (core145) {
