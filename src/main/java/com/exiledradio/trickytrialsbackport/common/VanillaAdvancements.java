@@ -122,6 +122,7 @@ public final class VanillaAdvancements {
         if (now == null || now == done) {
             return;
         }
+        Map<String, Criterion> before = AdvancementListeners.criteria(now);
         boolean changed;
         try {
             changed = addEffects(now, potionEffects());
@@ -132,8 +133,7 @@ public final class VanillaAdvancements {
         }
         done = now;
         if (changed) {
-            // Listeners and progress were built from the old criteria: read them again (from the files).
-            server.getPlayerList().reloadResources();
+            AdvancementListeners.changed(server, now, before);
         }
     }
 
