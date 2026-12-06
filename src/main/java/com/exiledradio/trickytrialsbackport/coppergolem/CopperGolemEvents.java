@@ -9,7 +9,7 @@ import com.google.common.base.Predicate;
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockDispenser;
-import net.minecraft.block.BlockPumpkin;
+import net.minecraft.block.BlockHorizontal;
 import net.minecraft.block.state.BlockWorldState;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.block.state.pattern.BlockPattern;
@@ -68,7 +68,9 @@ import java.util.List;
 public final class CopperGolemEvents {
 
     private static final Predicate<IBlockState> IS_PUMPKIN = state -> state != null
-            && (state.getBlock() == carvedPumpkin() || state.getBlock() == Blocks.LIT_PUMPKIN);
+            && (state.getBlock() == carvedPumpkin() || state.getBlock() == Blocks.LIT_PUMPKIN || state.getBlock() == golemHead());
+    /** Extra Golems' golem head, its stand-in for the carved pumpkin; AIR when that mod is not installed. */
+    private static Block golemHead;
     private static final Predicate<IBlockState> IS_COPPER = state -> state != null && CopperGolemContent.copperBlockStage(state.getBlock()) >= 0;
 
     private static BlockPattern copperGolemBase;
@@ -101,6 +103,19 @@ public final class CopperGolemEvents {
             }
         }
         return Blocks.PUMPKIN;
+    }
+
+    /**
+     * Extra Golems' golem head (modid {@code golems}) builds a copper golem too, as a pumpkin does: with that mod
+     * installed, players build its golems with the head, and one copper block under it is this mod's copper golem.
+     * Its own golems need four blocks in a T, which a single copper block never is.
+     */
+    public static Block golemHead() {
+        if (golemHead == null) {
+            Block head = ForgeRegistries.BLOCKS.getValue(new ResourceLocation("golems", "golem_head"));
+            golemHead = head == null ? Blocks.AIR : head;
+        }
+        return golemHead;
     }
 
     // ------------------------------------------------------------------------------------------
@@ -157,6 +172,21 @@ public final class CopperGolemEvents {
         trySpawnCopperGolem(world, event.getPos());
     }
 
+    /**
+     * A head placed by a player. Forge holds back the placed block's {@code onBlockAdded} until after this event, and
+     * that is where Extra Golems' golem head builds its golems: with an add-on such as Base Metal Golems, whose copper
+     * golem takes any {@code blockCopper}, a head on a T of this mod's copper would build theirs before the neighbor
+     * notification above runs. On this mod's copper, this mod's copper golem wins (the family's rule on overlaps).
+     */
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onPlace(BlockEvent.PlaceEvent event) {
+        World world = event.getWorld();
+        if (world.isRemote || !CopperGolemContent.enabled() || !ModConfig.copperGolem.building || !IS_PUMPKIN.apply(event.getPlacedBlock())) {
+            return;
+        }
+        trySpawnCopperGolem(world, event.getPos());
+    }
+
     /** @return the golem made, or null when the pumpkin is not on copper */
     @Nullable
     public static EntityCopperGolem trySpawnCopperGolem(World world, BlockPos pos) {
@@ -169,7 +199,9 @@ public final class CopperGolemEvents {
         IBlockState pumpkin = head.getBlockState();
         IBlockState copper = body.getBlockState();
         int stage = CopperGolemContent.copperBlockStage(copper.getBlock());
-        EnumFacing facing = pumpkin.getValue(BlockPumpkin.FACING);
+        // BlockPumpkin.FACING is BlockHorizontal's, which Extra Golems' golem head uses too.
+        EnumFacing facing = pumpkin.getPropertyKeys().contains(BlockHorizontal.FACING)
+                ? pumpkin.getValue(BlockHorizontal.FACING) : EnumFacing.NORTH;
 
         // 1.21's spawnGolemInWorld: clear the pattern, spawn at the pumpkin, tell nearby players, update neighbors.
         for (BlockWorldState s : new BlockWorldState[] {head, body}) {
