@@ -74,9 +74,8 @@ public final class SpearClient {
     private static final boolean ITEM_MY_HOLD = Loader.isModLoaded("itemmyholdreforged");
     /**
      * True while this class draws the spear in first person itself (charge and jab). Otherwise, with Item My Hold -
-     * Reforged installed, it draws the spear and gives it its own tool pose, which the long in-hand model's 1.21
-     * offsets (made for the plain hand) turn into a huge stretched shaft; the icon with vanilla's handheld
-     * transform (like a sword) is held instead.
+     * Reforged installed, it draws the spear in its own arm and tool pose, and the long in-hand model takes
+     * {@link HmiHold}'s transform, which puts it in that fist (the 1.21 one is made for the plain hand).
      */
     static boolean ownRender;
     /**
@@ -316,8 +315,7 @@ public final class SpearClient {
         for (ItemSpear spear : SpearContent.spears().values()) {
             String name = spear.getTier().itemName;
             ModelLoader.registerItemVariants(spear, new ResourceLocation(TrickyTrialsBackport.MOD_ID, name),
-                    new ResourceLocation(TrickyTrialsBackport.MOD_ID, name + "_in_hand"),
-                    new ResourceLocation(TrickyTrialsBackport.MOD_ID, name + "_handheld"));
+                    new ResourceLocation(TrickyTrialsBackport.MOD_ID, name + "_in_hand"));
         }
     }
 
@@ -332,7 +330,7 @@ public final class SpearClient {
                 TrickyTrialsBackport.LOGGER.warn("Spear model {} is incomplete; it is held as its icon.", name);
                 continue;
             }
-            registry.putObject(inventory(name), new ByPerspective(icon, new SeamlessHeldModel(held), registry.getObject(inventory(name + "_handheld"))));
+            registry.putObject(inventory(name), new ByPerspective(icon, new SeamlessHeldModel(held)));
         }
     }
 
@@ -340,14 +338,10 @@ public final class SpearClient {
     static final class ByPerspective implements IBakedModel {
         final IBakedModel icon;
         final IBakedModel held;
-        /** The icon with vanilla's handheld transforms, for Item My Hold - Reforged's first person; may be null. */
-        @Nullable
-        final IBakedModel handheld;
 
-        ByPerspective(IBakedModel icon, IBakedModel held, @Nullable IBakedModel handheld) {
+        ByPerspective(IBakedModel icon, IBakedModel held) {
             this.icon = icon;
             this.held = held;
-            this.handheld = handheld;
         }
 
         static boolean firstPerson(ItemCameraTransforms.TransformType type) {
@@ -362,8 +356,8 @@ public final class SpearClient {
 
         @Override
         public Pair<? extends IBakedModel, Matrix4f> handlePerspective(ItemCameraTransforms.TransformType type) {
-            if (ITEM_MY_HOLD && !ownRender && this.handheld != null && firstPerson(type)) {
-                return this.handheld.handlePerspective(type);
+            if (ITEM_MY_HOLD && !ownRender && firstPerson(type)) {
+                return Pair.of(this.held, HmiHold.matrix(type == ItemCameraTransforms.TransformType.FIRST_PERSON_RIGHT_HAND));
             }
             return (flat(type) ? this.icon : this.held).handlePerspective(type);
         }

@@ -1,5 +1,6 @@
 # 1.3.1
 
+*   With Item My Hold - Reforged, a spear you are holding is now the long spear gripped near the butt, head up, as current Java holds it, instead of a sword-sized icon. Charges and jabs are unchanged.
 *   Fixed a server crash (ConcurrentModificationException in PlayerAdvancements) when a world loaded or after `/reload` in large packs. Adding 1.21's potions to A Furious Cocktail no longer reloads every player's advancements.
 
 # 1.3.0
