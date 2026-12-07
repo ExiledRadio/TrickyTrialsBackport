@@ -3,6 +3,12 @@
 *   With Item My Hold - Reforged, a spear you are holding is now the long spear gripped near the butt, head up, as current Java holds it, instead of a sword-sized icon. Charges and jabs are unchanged.
 *   Fixed a server crash (ConcurrentModificationException in PlayerAdvancements) when a world loaded or after `/reload` in large packs. Adding 1.21's potions to A Furious Cocktail no longer reloads every player's advancements.
 *   Fixed: with Damage Indicators, the copper golem's portrait was a black silhouette with only its eyes showing, and the breeze's wind drew solid white. Their glowing and translucent layers now draw the same in another mod's HUD as in the world, and leave its drawing state as they found it.
+*   Fixed: a lot of lag while exploring new terrain. Every block removed anywhere (leaves decaying, trees generating, mining) was checked as a possible copper golem head.
+*   **Extra Golems**: its golem head builds the copper golem, as a carved pumpkin does, and a player's head placed on copper builds this mod's copper golem before Extra Golems sees it.
+*   Effects and potions use current Java's `minecraft:` ids. Effects, potions and tipped arrows in existing worlds carry over.
+*   Less lag when world generation places blocks next to this mod's blocks.
+*   The mod list shows the mod's icon.
+*   Needs Backport Core 1.8.0 or later.
 
 # 1.3.0
 
