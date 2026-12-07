@@ -1,6 +1,7 @@
 package com.exiledradio.trickytrialsbackport.coppergolem.client;
 
 import com.exiledradio.trickytrialsbackport.TrickyTrialsBackport;
+import com.exiledradio.trickytrialsbackport.client.LayerGlState;
 import com.exiledradio.trickytrialsbackport.coppergolem.CopperGolemContent;
 import com.exiledradio.trickytrialsbackport.coppergolem.EntityCopperGolem;
 
@@ -19,6 +20,7 @@ import net.minecraft.item.ItemBlock;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.EnumHandSide;
 import net.minecraft.util.ResourceLocation;
+import org.lwjgl.opengl.GL11;
 
 /**
  * 1.21.11's {@code CopperGolemRenderer}: the texture of its stage, its glowing eyes, what it carries, and the block on
@@ -68,22 +70,20 @@ public final class RenderCopperGolem extends RenderLiving<EntityCopperGolem> {
             if (golem.isInvisible()) {
                 return;
             }
+            // Each state forced and put back as found (LayerGlState): in a HUD mod's portrait (Damage Indicators)
+            // GlStateManager's cache can disagree with GL, and a skipped enableBlend drew the whole golem black.
+            LayerGlState before = LayerGlState.capture();
             this.renderer.bindTexture(EYES[golem.getWeatherState()]);
-            GlStateManager.enableBlend();
-            GlStateManager.disableAlpha();
-            GlStateManager.blendFunc(GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ONE);
-            GlStateManager.depthMask(!golem.isInvisible());
+            LayerGlState.blend(true);
+            LayerGlState.alpha(false);
+            LayerGlState.blendFunc(GL11.GL_ONE, GL11.GL_ONE, GL11.GL_ONE, GL11.GL_ONE);
+            LayerGlState.depthMask(true);
             OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, 61680.0F, 0.0F);
-            GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
+            LayerGlState.color(1.0F, 1.0F, 1.0F, 1.0F);
             Minecraft.getMinecraft().entityRenderer.setupFogColor(true);
             this.renderer.model().renderAgain(scale);
             Minecraft.getMinecraft().entityRenderer.setupFogColor(false);
-            int light = golem.getBrightnessForRender();
-            OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, light % 65536, light / 65536);
-            this.renderer.setLightmap(golem);
-            GlStateManager.depthMask(true);
-            GlStateManager.disableBlend();
-            GlStateManager.enableAlpha();
+            before.restore();
         }
 
         @Override
