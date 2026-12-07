@@ -63,6 +63,12 @@ public final class SmallChangesSelfTest implements SelfTest {
         BlockPos area = c.area();
         // A dark box high above sea level: stone floor, stone roof.
         BlockPos floor = area.add(8, 10, 8);
+        // Backport Core's light engine works a check once its chunk and the eight around it are loaded.
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dz = -1; dz <= 1; dz++) {
+                c.world.getChunk((floor.getX() >> 4) + dx, (floor.getZ() >> 4) + dz);
+            }
+        }
         c.fill(floor.add(-2, 0, -2), floor.add(2, 4, 2), Blocks.STONE.getDefaultState());
         c.fill(floor.add(-1, 1, -1), floor.add(1, 3, 1), Blocks.AIR.getDefaultState());
         BlockPos at = floor.up();
