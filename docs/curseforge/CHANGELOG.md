@@ -2,6 +2,7 @@
 
 *   With Item My Hold - Reforged, a spear you are holding is now the long spear gripped near the butt, head up, as current Java holds it, instead of a sword-sized icon. Charges and jabs are unchanged.
 *   Fixed a server crash (ConcurrentModificationException in PlayerAdvancements) when a world loaded or after `/reload` in large packs. Adding 1.21's potions to A Furious Cocktail no longer reloads every player's advancements.
+*   Fixed: with Damage Indicators, the copper golem's portrait was a black silhouette with only its eyes showing, and the breeze's wind drew solid white. Their glowing and translucent layers now draw the same in another mod's HUD as in the world, and leave its drawing state as they found it.
 
 # 1.3.0
 
