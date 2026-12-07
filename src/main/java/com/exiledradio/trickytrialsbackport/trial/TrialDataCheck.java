@@ -265,14 +265,15 @@ public final class TrialDataCheck {
             } else {
                 table(at, value.getAsString(), problems);
             }
-        } else if (!"empty".equals(bare)) {
-            problems.add(at + ": entry type " + type + " is not supported (item, loot_table, empty); it gives nothing");
+        } else if (!"empty".equals(bare) && !"tag".equals(bare) && !"alternatives".equals(bare) && !"group".equals(bare)
+                && !"sequence".equals(bare)) {
+            problems.add(at + ": entry type " + type + " is not supported; it gives nothing");
         }
         if (entry.has("functions")) {
             for (JsonElement f : entry.getAsJsonArray("functions")) {
                 String fn = ModernLoot.string(f.getAsJsonObject(), "function", "");
                 String name = fn.substring(fn.indexOf(':') + 1);
-                if (!ModernLoot.FUNCTIONS.contains(name)) {
+                if (!com.exiledradio.backportcore.loot.ModernLoot.readsFunction(name)) {
                     problems.add(at + ": function " + fn + " is not supported here; it is skipped");
                 }
                 conditions(at + " function " + fn, f.getAsJsonObject(), problems);
@@ -281,14 +282,6 @@ public final class TrialDataCheck {
     }
 
     private static void conditions(String at, JsonObject holder, List<String> problems) {
-        if (!holder.has("conditions")) {
-            return;
-        }
-        for (JsonElement c : holder.getAsJsonArray("conditions")) {
-            String name = ModernLoot.string(c.getAsJsonObject(), "condition", "");
-            if (!name.endsWith("random_chance")) {
-                problems.add(at + ": condition " + name + " is not supported (only random_chance); it always fails");
-            }
-        }
+        // Backport Core reads conditions, and names once in the log any it does not.
     }
 }

@@ -31,7 +31,7 @@ import org.apache.logging.log4j.Logger;
         acceptedMinecraftVersions = "[1.12.2]",
         // Newer releases, read by Forge's update check and Backport Core's settings screen.
         updateJSON = "https://raw.githubusercontent.com/ExiledRadio/BackportCore/main/updates/trickytrialsbackport.json",
-        dependencies = "required-after:backportcore@[1.7.0,);before:quark"
+        dependencies = "required-after:backportcore@[1.8.0,);before:quark"
 )
 public final class TrickyTrialsBackport {
 
@@ -62,6 +62,7 @@ public final class TrickyTrialsBackport {
         TrickyTrialsBackport.LOGGER.debug("Tweak sounds: {}", com.exiledradio.trickytrialsbackport.tweaks.Leads.SOUNDS.length);
         NetworkHandler.init();
         com.exiledradio.trickytrialsbackport.common.WindBurst.FALL_AFTER_WIND_CHARGE.register();
+        com.exiledradio.trickytrialsbackport.trial.ModernLoot.preInit();
         com.exiledradio.trickytrialsbackport.chambers.ChambersContent.preInit();
         com.exiledradio.trickytrialsbackport.palegarden.PaleGardenContent.preInit();
         // Boats are Backport Core's (boat/); ours saved before load as Core's.
