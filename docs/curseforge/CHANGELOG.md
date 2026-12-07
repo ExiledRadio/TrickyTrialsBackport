@@ -8,6 +8,7 @@
 *   Effects and potions use current Java's `minecraft:` ids. Effects, potions and tipped arrows in existing worlds carry over.
 *   Less lag when world generation places blocks next to this mod's blocks.
 *   The mod list shows the mod's icon.
+*   Fixed: with Village & Pillage 2.9.2, Flow, Guster, bricks and curly border were free choices at the loom. They need their banner pattern items again.
 *   Needs Backport Core 1.8.0 or later.
 
 # 1.3.0
