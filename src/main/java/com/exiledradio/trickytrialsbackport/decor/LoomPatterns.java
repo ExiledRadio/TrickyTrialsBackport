@@ -1,11 +1,15 @@
 package com.exiledradio.trickytrialsbackport.decor;
 
+import com.exiledradio.backportcore.tweak.RecipeTweaks;
+import com.exiledradio.backportcore.tweak.TweakList;
+import com.exiledradio.backportcore.tweak.TweakLoomPattern;
 import com.exiledradio.trickytrialsbackport.TrickyTrialsBackport;
 import com.exiledradio.trickytrialsbackport.common.Owners;
 
 import net.minecraft.item.EnumRarity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.item.crafting.Ingredient;
 import net.minecraft.tileentity.BannerPattern;
 
 import javax.annotation.Nullable;
@@ -86,6 +90,40 @@ final class LoomPatterns {
         return out;
     }
 
+    private static boolean hasField(Class<?> owner, String name) {
+        for (Field f : owner.getDeclaredFields()) {
+            if (f.getName().equals(name)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Village &amp; Pillage 2.9.1 and newer build the loom through Core's {@code mods.backport.Loom} list: each of
+     * {@link #needItems} goes in with its item, which moves it to the part that needs one. A pattern a script already
+     * added is left to the script.
+     */
+    private static void needItemsByTweak() {
+        Item[] items = {DecorContent.fieldMasonedBannerPattern, DecorContent.bordureIndentedBannerPattern,
+                DecorContent.flowBannerPattern, DecorContent.gusterBannerPattern};
+        BannerPattern[] patterns = {BannerPattern.BRICKS, BannerPattern.CURLY_BORDER, DecorContent.flow, DecorContent.guster};
+        TweakList<TweakLoomPattern> loom = RecipeTweaks.LOOM_PATTERNS;
+        for (int i = 0; i < patterns.length; i++) {
+            BannerPattern p = patterns[i];
+            if (p == null || items[i] == null) {
+                continue;
+            }
+            boolean scripted = false;
+            for (TweakLoomPattern e : loom.added()) {
+                scripted |= e.named(p.name()) || e.named(p.getHashname());
+            }
+            if (!scripted) {
+                loom.add(new TweakLoomPattern(p.name(), p.getHashname(), Ingredient.fromItem(items[i])));
+            }
+        }
+    }
+
     /** Moves {@link #needItems} out of Village &amp; Pillage's free patterns. Post-init, before any loom is used. */
     static void arrangeLoom() {
         if (!villageAndPillage() || !(DecorContent.flowBannerPattern != null
@@ -94,6 +132,10 @@ final class LoomPatterns {
         }
         try {
             Class<?> order = Class.forName(VP_ORDER, true, LoomPatterns.class.getClassLoader());
+            if (!hasField(order, "ORDER")) {
+                needItemsByTweak();
+                return;
+            }
             Field listField = order.getDeclaredField("ORDER");
             Field freeField = order.getDeclaredField("FREE_COUNT");
             listField.setAccessible(true);
