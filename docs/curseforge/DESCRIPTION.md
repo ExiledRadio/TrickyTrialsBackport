@@ -12,6 +12,8 @@ All of 1.21 Tricky Trials and the drops after it, through 1.21.11, on Minecraft 
 
 > 💬 [Join the Discord](https://discord.gg/kxQvMDJBTN) for bug reports and questions.
 >
+> ☕ [Support the backports on Ko-fi](https://ko-fi.com/exiledradio).
+>
 > 🧩 [Tested mods and known conflicts](https://github.com/ExiledRadio/BackportCore/blob/main/docs/COMPATIBILITY.md): what works with the backports, by version.
 
 ## Trial chambers
