@@ -26,7 +26,8 @@ import net.minecraft.util.EnumHandSide;
  *   <li>A charge holds the arm out along the look and sways it as the charge wears on ({@code ArmPose.SPEAR}).</li>
  * </ul>
  * Armor models are {@code ModelBiped}s posed from the same entity, so they follow; the player's sleeves copy the arm
- * after this returns. Zombie-like models set their own arms after {@code ModelBiped}'s and keep them.
+ * after this returns. Zombie-like models set their own arms after {@code ModelBiped}'s and keep them. Under Mo' Bends
+ * the posed arms are copied onto its own parts ({@link MoBendsCompat}).
  */
 public final class SpearModelHooks {
 
@@ -77,6 +78,8 @@ public final class SpearModelHooks {
         boolean player = living instanceof EntityPlayer;
         boolean zombie = model instanceof ModelZombie || model instanceof ModelZombieVillager;
         boolean any = false;
+        boolean posedRight = false;
+        boolean posedLeft = false;
         for (EnumHand hand : EnumHand.values()) {
             ItemStack stack = living.getHeldItem(hand);
             ItemStack other = living.getHeldItem(hand == EnumHand.MAIN_HAND ? EnumHand.OFF_HAND : EnumHand.MAIN_HAND);
@@ -89,13 +92,22 @@ public final class SpearModelHooks {
             SpearPoses.thirdPersonHandUse(right ? model.bipedRightArm : model.bipedLeftArm, model.bipedHead, right,
                     ((ItemSpear) spear.getItem()).getTier(), charging ? living.getItemInUseMaxCount() : 0.0F, living.isElytraFlying());
             any = true;
+            posedRight |= right;
+            posedLeft |= !right;
         }
         if (stashedModel == model) {
             stashedModel = null;
             model.swingProgress = stashedSwing;
             EnumHand hand = living.swingingHand == null ? EnumHand.MAIN_HAND : living.swingingHand;
-            ModelRenderer arm = side(living, hand) == EnumHandSide.RIGHT ? model.bipedRightArm : model.bipedLeftArm;
+            boolean right = side(living, hand) == EnumHandSide.RIGHT;
+            ModelRenderer arm = right ? model.bipedRightArm : model.bipedLeftArm;
             SpearPoses.thirdPersonAttackHand(arm, stashedSwing);
+            posedRight |= right;
+            posedLeft |= !right;
+        }
+        if (posedRight || posedLeft) {
+            // Mo' Bends draws its own parts from quaternions, not these angles.
+            MoBendsCompat.pose(model, living, posedRight, posedLeft);
         }
         if (zombie && any) {
             // 1.21.11's zombies skip their arms-out pose while holding a spear; 1.12.2's set it after this returns.

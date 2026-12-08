@@ -23,7 +23,8 @@ import org.objectweb.asm.tree.VarInsnNode;
  *       {@code ModelZombie.setRotationAngles} and {@code ModelZombieVillager.setRotationAngles}
  *       {@code SpearModelHooks.zombieArms(this)}:
  *       the spear's third-person arm; and in {@code LayerHeldItem.renderHeldItem}, before the draw,
- *       {@code SpearModelHooks.heldItem(entity, stack, transformType)}: the held spear's own third-person movement.</li>
+ *       {@code SpearModelHooks.heldItem(entity, stack, transformType)}: the held spear's own third-person movement; the same
+ *       in Mo' Bends' {@code LayerCustomHeldItem.renderHeldItem}, which takes the vanilla layer's place.</li>
  * </ul>
  */
 public final class SpearTransformer implements IClassTransformer {
@@ -34,6 +35,8 @@ public final class SpearTransformer implements IClassTransformer {
     private static final String HELD_DESC = "(Lnet/minecraft/entity/EntityLivingBase;Lnet/minecraft/item/ItemStack;"
             + "Lnet/minecraft/client/renderer/block/model/ItemCameraTransforms$TransformType;Lnet/minecraft/util/EnumHandSide;)V";
     private static final String MODEL_HOOKS = "com/exiledradio/trickytrialsbackport/spear/client/SpearModelHooks";
+    /** Mo' Bends' stand-in for {@code LayerHeldItem}: a private {@code renderHeldItem} with the same arguments. */
+    private static final String MO_BENDS_HELD_ITEM = "goblinbob.mobends.standard.client.renderer.entity.layers.LayerCustomHeldItem";
 
     /** Set once each class has been patched; the self-test reads them. */
     public static volatile boolean zombie;
@@ -52,7 +55,8 @@ public final class SpearTransformer implements IClassTransformer {
         if ("net.minecraft.client.model.ModelBiped".equals(transformedName)) {
             return model(transformedName, basicClass);
         }
-        if ("net.minecraft.client.renderer.entity.layers.LayerHeldItem".equals(transformedName)) {
+        if ("net.minecraft.client.renderer.entity.layers.LayerHeldItem".equals(transformedName)
+                || MO_BENDS_HELD_ITEM.equals(transformedName)) {
             return heldItem(transformedName, basicClass);
         }
         if ("net.minecraft.client.model.ModelZombie".equals(transformedName)
@@ -140,7 +144,9 @@ public final class SpearTransformer implements IClassTransformer {
                         "(Lnet/minecraft/entity/EntityLivingBase;Lnet/minecraft/item/ItemStack;"
                                 + "Lnet/minecraft/client/renderer/block/model/ItemCameraTransforms$TransformType;)V", false));
                 m.instructions.insertBefore(insn, call);
-                heldItem = true;
+                if (!MO_BENDS_HELD_ITEM.equals(target)) {
+                    heldItem = true;
+                }
                 TrickyTrialsCore.LOG.info("P21 spear held item: patched {}.", target);
                 return AsmUtil.write(node);
             }
