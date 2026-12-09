@@ -1,6 +1,7 @@
 package com.exiledradio.trickytrialsbackport.mace.client;
 
 import com.exiledradio.trickytrialsbackport.TrickyTrialsBackport;
+import com.exiledradio.trickytrialsbackport.client.PackOverrides;
 import com.exiledradio.trickytrialsbackport.mace.MaceContent;
 
 import net.minecraft.block.state.IBlockState;
@@ -29,7 +30,8 @@ import java.util.List;
  * weapon with an attack damage, held as the swords and tools are) is made for vanilla's handheld transform. The
  * mace's own first-person display (scale 0.9, moved to the middle) was made for the plain hand, and under that pose
  * the head filled the screen, off to the right. With the mod installed the mace takes an iron sword's first-person
- * transform, so it is held as the swords, pickaxes and other tools are. Without it nothing changes.
+ * transform, so it is held as the swords, pickaxes and other tools are. Without it nothing changes, and a resource
+ * pack's own {@code mace.json} or {@code handheld_mace.json} keeps the display it was written with.
  */
 public final class MaceClient {
 
@@ -46,6 +48,9 @@ public final class MaceClient {
     public void bakeModels(ModelBakeEvent event) {
         ModelResourceLocation key = new ModelResourceLocation(TrickyTrialsBackport.MOD_ID + ":mace", "inventory");
         IBakedModel mace = event.getModelRegistry().getObject(key);
+        if (PackOverrides.replaced("models/item/mace.json") || PackOverrides.replaced("models/item/handheld_mace.json")) {
+            return;
+        }
         if (mace != null) {
             event.getModelRegistry().putObject(key, new AsTool(mace));
         }
