@@ -215,6 +215,9 @@ public class TileEntityTrialSpawner extends TileEntity implements ITickable {
 
     private void applyOminous() {
         IBlockState state = this.world.getBlockState(this.pos);
+        if (!(state.getBlock() instanceof BlockTrialSpawner)) {
+            return;
+        }
         this.world.setBlockState(this.pos, state.withProperty(BlockTrialSpawner.OMINOUS, true), 3);
         TrialMessage.send(this.world, this.pos, TrialMessage.BECOME_OMINOUS, 1);
         this.isOminous = true;
