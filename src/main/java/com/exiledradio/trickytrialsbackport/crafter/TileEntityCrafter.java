@@ -158,8 +158,16 @@ public final class TileEntityCrafter extends TileEntity implements ITickable {
             return false;
         }
         NonNullList<ItemStack> remainders = recipe.getRemainingItems(inv);
+        java.util.List<ItemStack> inputs = new java.util.ArrayList<ItemStack>();
+        for (int s = 0; s < inv.getSizeInventory(); s++) {
+            if (!inv.getStackInSlot(s).isEmpty()) {
+                inputs.add(inv.getStackInSlot(s).copy());
+            }
+        }
         for (EntityPlayerMP player : this.world.getEntitiesWithinAABB(EntityPlayerMP.class, new AxisAlignedBB(this.pos).grow(8.0))) {
             CrafterContent.CRAFTED.trigger(player, result);
+            com.exiledradio.backportcore.advancement.ModernTriggers.recipeCrafted(player, "minecraft:crafter_recipe_crafted",
+                    recipe.getRegistryName() == null ? null : recipe.getRegistryName().toString(), inputs);
         }
         eject(result.copy());
         for (int i = 0; i < SLOTS; i++) {

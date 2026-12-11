@@ -170,6 +170,7 @@ public final class WindBurst {
             entity.velocityChanged = true;
             if (entity instanceof EntityPlayerMP && push > 0.0) {
                 trackImpulse((EntityPlayer) entity, y, s.windCharge);
+                com.exiledradio.backportcore.advancement.ModernTriggers.explosionHit((EntityPlayerMP) entity, source);
             }
         }
     }

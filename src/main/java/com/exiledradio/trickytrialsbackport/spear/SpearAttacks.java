@@ -493,6 +493,7 @@ public final class SpearAttacks {
             }
             if (user instanceof EntityPlayerMP) {
                 SpearContent.MOB_KABOB.trigger((EntityPlayerMP) user, stabbedLiving(user));
+                com.exiledradio.backportcore.advancement.ModernTriggers.spearMobs((EntityPlayerMP) user, stabbedLiving(user));
             }
         }
         return any;

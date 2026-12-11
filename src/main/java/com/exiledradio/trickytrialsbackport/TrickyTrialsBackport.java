@@ -31,7 +31,7 @@ import org.apache.logging.log4j.Logger;
         acceptedMinecraftVersions = "[1.12.2]",
         // Newer releases, read by Forge's update check and Backport Core's settings screen.
         updateJSON = "https://raw.githubusercontent.com/ExiledRadio/BackportCore/main/updates/trickytrialsbackport.json",
-        dependencies = "required-after:backportcore@[1.8.0,);before:quark"
+        dependencies = "required-after:backportcore@[1.9.0,);before:quark"
 )
 public final class TrickyTrialsBackport {
 
@@ -58,6 +58,8 @@ public final class TrickyTrialsBackport {
         // placement).
         com.exiledradio.backportcore.creative.CreativePlacement.placeSpawnEggs(MOD_ID);
         com.exiledradio.trickytrialsbackport.common.VanillaAdvancements.preInit();
+        // Today's triggers pack advancements may use; Backport Core tests their conditions.
+        com.exiledradio.backportcore.advancement.ModernTrigger.handles("minecraft:crafter_recipe_crafted", "minecraft:spear_mobs");
         // The tweaks' sound events, made before the sound registry event (Forge loads event subscribers uninitialized).
         TrickyTrialsBackport.LOGGER.debug("Tweak sounds: {}", com.exiledradio.trickytrialsbackport.tweaks.Leads.SOUNDS.length);
         NetworkHandler.init();
