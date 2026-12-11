@@ -1,11 +1,14 @@
 package com.exiledradio.trickytrialsbackport.decor;
 
+import com.exiledradio.backportcore.tweak.RecipeTweaks;
+import com.exiledradio.backportcore.tweak.TweakLoomPattern;
 import com.exiledradio.trickytrialsbackport.TrickyTrialsBackport;
 import com.exiledradio.trickytrialsbackport.common.Owners;
 
 import net.minecraft.item.EnumRarity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.item.crafting.Ingredient;
 import net.minecraft.tileentity.BannerPattern;
 
 import javax.annotation.Nullable;
@@ -13,7 +16,9 @@ import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * The four banner pattern items, and Village &amp; Pillage's loom.
@@ -23,9 +28,9 @@ import java.util.List;
  * by name ({@link #item}); its loom then reads the pattern from the item as it does for the creeper charge. Its loom
  * lists every enum pattern as freely chosen except the ones it knows need an item, which would put Flow and Guster
  * on the free list, and 1.21.2 moved bricks and curly border behind their items too. {@link #arrangeLoom} moves those
- * four from the free part of its list to the part that needs an item ({@code docs/CORE_REQUESTS.md} Decor-3 asks for a
- * call to do this instead). Every step is checked; when the loom's code is not what this expects, nothing is changed
- * and the patterns stay free there.
+ * four to the part of its list that needs an item: from 2.9.1 through Core's loom tweaks, as a script would; before
+ * that by rearranging its list. Every step is checked; when the loom's code is not what this expects, nothing is
+ * changed and the patterns stay free there.
  *
  * <h2>Without it</h2>
  * Our own {@link ItemPattern}: the four go into 1.12.2's crafting-grid banner recipe as a pattern's item, and stay in
@@ -94,6 +99,24 @@ final class LoomPatterns {
         }
         try {
             Class<?> order = Class.forName(VP_ORDER, true, LoomPatterns.class.getClassLoader());
+            if (hasMethod(order, "freeCount")) {
+                // Village & Pillage 2.9.1 and later build the loom's list from Core's loom tweaks (scripts'
+                // mods.backport.Loom): a pattern added with its item replaces the free entry. Added as a pack's change
+                // would be, so a script still has the last word.
+                Map<BannerPattern, Item> items = new LinkedHashMap<BannerPattern, Item>();
+                items.put(BannerPattern.BRICKS, DecorContent.fieldMasonedBannerPattern);
+                items.put(BannerPattern.CURLY_BORDER, DecorContent.bordureIndentedBannerPattern);
+                items.put(DecorContent.flow, DecorContent.flowBannerPattern);
+                items.put(DecorContent.guster, DecorContent.gusterBannerPattern);
+                for (Map.Entry<BannerPattern, Item> e : items.entrySet()) {
+                    if (e.getKey() != null && e.getValue() != null) {
+                        RecipeTweaks.LOOM_PATTERNS.packAdd(new TweakLoomPattern(e.getKey().name(), e.getKey().getHashname(),
+                                Ingredient.fromItems(e.getValue())));
+                    }
+                }
+                TrickyTrialsBackport.LOGGER.info("Village & Pillage's loom: {} need their pattern items.", needItems());
+                return;
+            }
             Field listField = order.getDeclaredField("ORDER");
             Field freeField = order.getDeclaredField("FREE_COUNT");
             listField.setAccessible(true);
@@ -135,6 +158,15 @@ final class LoomPatterns {
             TrickyTrialsBackport.LOGGER.warn("Village & Pillage's loom is not as expected; Flow, Guster, bricks and "
                     + "curly border stay freely chosen there.", e);
         }
+    }
+
+    private static boolean hasMethod(Class<?> c, String name) {
+        for (java.lang.reflect.Method m : c.getMethods()) {
+            if (m.getName().equals(name)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /** Writes a static final int (its class has just been initialized, so no code has read it yet). */
