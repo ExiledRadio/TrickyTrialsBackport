@@ -105,7 +105,7 @@ public final class AnimalsClient {
     }
 
     /** From packet 80, on the network thread: sets the variant on the client's entity on the main thread. */
-    public static void schedule(final int entityId, final byte variant) {
+    public static void schedule(final int entityId, final String variant) {
         final Minecraft mc = Minecraft.getMinecraft();
         mc.addScheduledTask(() -> {
             if (mc.world == null) {
@@ -113,7 +113,7 @@ public final class AnimalsClient {
             }
             Entity e = mc.world.getEntityByID(entityId);
             if (e != null) {
-                FarmAnimals.setVariant(e, FarmVariant.byOrdinal(variant));
+                FarmAnimals.setVariantId(e, variant);
             }
         });
     }

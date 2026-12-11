@@ -164,6 +164,9 @@ public final class DecorEvents {
         List<Object> fits = new ArrayList<Object>();
         int best = 0;
         for (EntityPainting.EnumArt art : EntityPainting.EnumArt.values()) {
+            if (!com.exiledradio.backportcore.datapack.registry.PaintingVariants.placeable("minecraft:" + PaintingItems.artName(art))) {
+                continue; // a data pack's #minecraft:placeable left it out (Core 1.9.0)
+            }
             vanilla.art = art;
             setFacing(vanilla, facing);
             if (vanilla.onValidSurface()) {
@@ -178,6 +181,9 @@ public final class DecorEvents {
             }
         }
         for (Paintings.Variant variant : Paintings.all()) {
+            if (!variant.placeable()) {
+                continue;
+            }
             EntityModernPainting ours = new EntityModernPainting(world, pos, facing, variant);
             if (ours.onValidSurface()) {
                 int area = variant.area();

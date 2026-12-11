@@ -71,6 +71,7 @@ public final class AnimalsContent {
     public static void preInit() {
         if (enabled()) {
             AnimalData.register();
+            FarmAnimals.registerVariants();
             WolfVoice.registerSounds();
         }
     }
@@ -144,7 +145,7 @@ public final class AnimalsContent {
         Entity target = event.getTarget();
         if (enabled() && FarmAnimals.kindOf(target) != null && event.getEntityPlayer() instanceof EntityPlayerMP
                 && AnimalData.of(target) != null) {
-            NetworkHandler.channel.sendTo(new AnimalVariantMessage(target.getEntityId(), FarmAnimals.variant(target)),
+            NetworkHandler.channel.sendTo(new AnimalVariantMessage(target.getEntityId(), FarmAnimals.variantId(target)),
                     (EntityPlayerMP) event.getEntityPlayer());
         }
     }

@@ -37,6 +37,29 @@ final class FarmRenderers {
         return new ResourceLocation(TrickyTrialsBackport.MOD_ID, "textures/entity/" + mob + "/" + v.name + "_" + mob + ".png");
     }
 
+    /**
+     * A data pack's variant (Backport Core 1.9.0): a new one draws its own texture (from a resource pack); one of ours
+     * a pack changed keeps this mod's texture unless the pack names one outside {@code minecraft}, which 1.12.2 has
+     * no farm variant textures in.
+     */
+    static ResourceLocation packTexture(net.minecraft.entity.Entity e, ResourceLocation own) {
+        FarmAnimals.Kind kind = FarmAnimals.kindOf(e);
+        if (kind == null) {
+            return own;
+        }
+        com.exiledradio.backportcore.datapack.registry.MobVariants.Kind core = FarmAnimals.coreKind(kind);
+        if (!com.exiledradio.backportcore.datapack.registry.MobVariants.packChanged(core)) {
+            return own;
+        }
+        com.exiledradio.backportcore.datapack.registry.MobVariants.Variant v =
+                com.exiledradio.backportcore.datapack.registry.MobVariants.get(core, FarmAnimals.variantId(e));
+        ResourceLocation t = v == null ? null : v.texture("adult");
+        if (t == null || v.owner != null && "minecraft".equals(t.getNamespace())) {
+            return own;
+        }
+        return t;
+    }
+
     private static ResourceLocation[] textures(String mob) {
         ResourceLocation[] out = new ResourceLocation[FarmVariant.values().length];
         for (FarmVariant v : FarmVariant.values()) {
@@ -63,7 +86,7 @@ final class FarmRenderers {
         @Override
         public void doRender(EntityCow entity, double x, double y, double z, float yaw, float partialTicks) {
             FarmVariant v = FarmAnimals.variant(entity);
-            if (this.temperate != null && v == FarmVariant.TEMPERATE) {
+            if (this.temperate != null && v == FarmVariant.TEMPERATE && !FarmAnimals.packVariant(entity)) {
                 this.temperate.doRender(entity, x, y, z, yaw, partialTicks);
                 return;
             }
@@ -73,7 +96,7 @@ final class FarmRenderers {
 
         @Override
         protected ResourceLocation getEntityTexture(EntityCow entity) {
-            return this.textures[FarmAnimals.variant(entity).ordinal()];
+            return packTexture(entity, this.textures[FarmAnimals.variant(entity).ordinal()]);
         }
     }
 
@@ -96,7 +119,7 @@ final class FarmRenderers {
         @Override
         public void doRender(EntityPig entity, double x, double y, double z, float yaw, float partialTicks) {
             FarmVariant v = FarmAnimals.variant(entity);
-            if (this.temperate != null && v == FarmVariant.TEMPERATE) {
+            if (this.temperate != null && v == FarmVariant.TEMPERATE && !FarmAnimals.packVariant(entity)) {
                 this.temperate.doRender(entity, x, y, z, yaw, partialTicks);
                 return;
             }
@@ -106,7 +129,7 @@ final class FarmRenderers {
 
         @Override
         protected ResourceLocation getEntityTexture(EntityPig entity) {
-            return this.textures[FarmAnimals.variant(entity).ordinal()];
+            return packTexture(entity, this.textures[FarmAnimals.variant(entity).ordinal()]);
         }
     }
 
@@ -129,7 +152,7 @@ final class FarmRenderers {
         @Override
         public void doRender(EntityChicken entity, double x, double y, double z, float yaw, float partialTicks) {
             FarmVariant v = FarmAnimals.variant(entity);
-            if (this.temperate != null && v == FarmVariant.TEMPERATE) {
+            if (this.temperate != null && v == FarmVariant.TEMPERATE && !FarmAnimals.packVariant(entity)) {
                 this.temperate.doRender(entity, x, y, z, yaw, partialTicks);
                 return;
             }
@@ -139,7 +162,7 @@ final class FarmRenderers {
 
         @Override
         protected ResourceLocation getEntityTexture(EntityChicken entity) {
-            return this.textures[FarmAnimals.variant(entity).ordinal()];
+            return packTexture(entity, this.textures[FarmAnimals.variant(entity).ordinal()]);
         }
     }
 

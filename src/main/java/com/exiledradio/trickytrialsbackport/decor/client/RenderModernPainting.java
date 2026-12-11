@@ -26,13 +26,6 @@ import javax.annotation.Nullable;
 public class RenderModernPainting extends Render<EntityModernPainting> {
 
     static final ResourceLocation BACK = new ResourceLocation(TrickyTrialsBackport.MOD_ID, "textures/painting/back.png");
-    private static final ResourceLocation[] FRONTS = new ResourceLocation[Paintings.all().size()];
-
-    static {
-        for (Paintings.Variant v : Paintings.all()) {
-            FRONTS[v.index] = new ResourceLocation(TrickyTrialsBackport.MOD_ID, "textures/painting/" + v.name + ".png");
-        }
-    }
 
     public RenderModernPainting(RenderManager manager) {
         super(manager);
@@ -52,7 +45,7 @@ public class RenderModernPainting extends Render<EntityModernPainting> {
         Paintings.Variant v = entity.getVariant();
         int width = v.width * 16;
         int height = v.height * 16;
-        this.bindTexture(FRONTS[v.index]);
+        this.bindTexture(v.texture);
         draw(entity, width, height, true);
         this.bindTexture(BACK);
         draw(entity, width, height, false);
@@ -68,7 +61,7 @@ public class RenderModernPainting extends Render<EntityModernPainting> {
     @Nullable
     @Override
     protected ResourceLocation getEntityTexture(EntityModernPainting entity) {
-        return FRONTS[entity.getVariant().index];
+        return entity.getVariant().texture;
     }
 
     /** The picture (front) or the back and four edges, one block-sized cell at a time. */
