@@ -286,6 +286,8 @@ public final class EffectsSelfTest implements SelfTest {
         try {
             c.world.getGameRules().setOrCreateGameRule("mobGriefing", "false");
             player.addPotionEffect(new PotionEffect(EffectsContent.weaving, 3600));
+            // A fixed seed, as for the zombie: about 1 death in 50 finds fewer than 2 spots.
+            player.getRNG().setSeed(7L);
             player.setHealth(0.0F);
             player.deathTime = 19;
             MinecraftForge.EVENT_BUS.post(new LivingEvent.LivingUpdateEvent(player));
