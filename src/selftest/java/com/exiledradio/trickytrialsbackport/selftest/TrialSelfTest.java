@@ -97,7 +97,7 @@ public final class TrialSelfTest implements SelfTest {
         // Bad Omen: our copy without Village & Pillage, its own with it (its dev jar in eclipse/mods).
         if (net.minecraftforge.fml.common.Loader.isModLoaded("villagerbackport")) {
             c.ok(!TrialContent.copiesOmens() && TrialContent.badOmen == null, "Village & Pillage here: no Bad Omen of ours");
-            c.ok(Omens.badOmen() != null && "villagerbackport".equals(Omens.badOmen().getRegistryName().getNamespace()), "its Bad Omen is the one read");
+            c.ok(Omens.badOmen() != null && "minecraft:bad_omen".equals(String.valueOf(Omens.badOmen().getRegistryName())), "its Bad Omen is the one read");
         } else {
             c.ok(TrialContent.copiesOmens(), "no Village & Pillage here");
             c.ok(TrialContent.badOmen != null && Omens.badOmen() == TrialContent.badOmen, "our Bad Omen is the one read");

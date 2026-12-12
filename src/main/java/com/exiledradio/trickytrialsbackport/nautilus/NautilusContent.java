@@ -158,7 +158,7 @@ public final class NautilusContent {
             return;
         }
         breath = new PotionBreath();
-        breath.setRegistryName(Content.id("breath_of_the_nautilus"));
+        breath.setRegistryName(com.exiledradio.trickytrialsbackport.common.VanillaIds.id("breath_of_the_nautilus"));
         event.getRegistry().register(breath);
     }
 

@@ -1,6 +1,7 @@
 package com.exiledradio.trickytrialsbackport.breeze.client;
 
 import com.exiledradio.trickytrialsbackport.breeze.EntityBreeze;
+import com.exiledradio.trickytrialsbackport.client.LayerGlState;
 import com.exiledradio.trickytrialsbackport.common.Content;
 
 import net.minecraft.client.renderer.GlStateManager;
@@ -9,6 +10,7 @@ import net.minecraft.client.renderer.entity.RenderLiving;
 import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.client.renderer.entity.layers.LayerRenderer;
 import net.minecraft.util.ResourceLocation;
+import org.lwjgl.opengl.GL11;
 
 /**
  * The breeze: body texture, full-bright eyes, and the translucent tornado with its texture drifting
@@ -35,16 +37,15 @@ public final class RenderBreeze extends RenderLiving<EntityBreeze> {
         @Override
         public void doRenderLayer(EntityBreeze entity, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks,
                                   float netHeadYaw, float headPitch, float scale) {
+            // Forced and put back as found (LayerGlState): in a HUD mod's portrait GlStateManager's cache can be wrong.
+            LayerGlState before = LayerGlState.capture();
             bindTexture(EYES);
-            GlStateManager.enableBlend();
-            GlStateManager.blendFunc(GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ONE);
-            GlStateManager.depthMask(!entity.isInvisible());
+            LayerGlState.blend(true);
+            LayerGlState.blendFunc(GL11.GL_ONE, GL11.GL_ONE, GL11.GL_ONE, GL11.GL_ONE);
+            LayerGlState.depthMask(!entity.isInvisible());
             OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, 61680.0F, 0.0F);
             ((ModelBreeze) getMainModel()).renderHead(scale);
-            int light = entity.getBrightnessForRender();
-            OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, light % 65536, light / 65536);
-            GlStateManager.depthMask(true);
-            GlStateManager.disableBlend();
+            before.restore();
         }
 
         @Override
@@ -64,9 +65,10 @@ public final class RenderBreeze extends RenderLiving<EntityBreeze> {
             GlStateManager.loadIdentity();
             GlStateManager.translate(ageInTicks * 0.02F, 0.0F, 0.0F);
             GlStateManager.matrixMode(5888);
-            GlStateManager.enableBlend();
-            GlStateManager.blendFunc(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA);
-            GlStateManager.color(1.0F, 1.0F, 1.0F, 0.8F);
+            LayerGlState before = LayerGlState.capture();
+            LayerGlState.blend(true);
+            LayerGlState.blendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA, GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
+            LayerGlState.color(1.0F, 1.0F, 1.0F, 0.8F);
             GlStateManager.disableCull();
             this.model.render(entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch, scale);
             GlStateManager.enableCull();
@@ -74,7 +76,7 @@ public final class RenderBreeze extends RenderLiving<EntityBreeze> {
             GlStateManager.matrixMode(5890);
             GlStateManager.loadIdentity();
             GlStateManager.matrixMode(5888);
-            GlStateManager.disableBlend();
+            before.restore();
         }
 
         @Override

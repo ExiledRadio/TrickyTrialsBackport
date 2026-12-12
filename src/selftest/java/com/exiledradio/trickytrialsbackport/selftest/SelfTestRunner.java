@@ -80,6 +80,7 @@ public final class SelfTestRunner {
             new FlatSelfTest(),
             new CopperGearSelfTest(),
             new CopperGolemSelfTest(),
+            new ExtraGolemsSelfTest(),
             new SpearsSelfTest(),
             new MountsSelfTest(),
             new NautilusSelfTest(),

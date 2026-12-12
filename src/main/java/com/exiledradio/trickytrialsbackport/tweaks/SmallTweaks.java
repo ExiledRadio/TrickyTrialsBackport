@@ -228,7 +228,10 @@ public final class SmallTweaks {
     private static Potion conduit() {
         if (!conduitLooked) {
             conduitLooked = true;
-            conduitPower = Potion.REGISTRY.getObject(new ResourceLocation("updateaquaticbackport", "conduit_power"));
+            conduitPower = Potion.REGISTRY.getObject(new ResourceLocation("minecraft", "conduit_power"));
+            if (conduitPower == null) {
+                conduitPower = Potion.REGISTRY.getObject(new ResourceLocation("updateaquaticbackport", "conduit_power"));
+            }
         }
         return conduitPower;
     }

@@ -207,14 +207,14 @@ public final class LeadsSelfTest implements SelfTest {
         }
         for (String e : new String[] {"trial_omen", "infested", "wind_charged", "breath_of_the_nautilus"}) {
             Potion p = com.exiledradio.backportcore.advancement.AllEffects.effect(e);
-            c.ok(p != null && Content.id(e).equals(p.getRegistryName()), "How Did We Get Here? takes our " + e);
+            c.ok(p != null && com.exiledradio.trickytrialsbackport.common.VanillaIds.id(e).equals(p.getRegistryName()), "How Did We Get Here? takes our " + e);
         }
         Advancement effects = server.getAdvancementManager().getAdvancement(com.exiledradio.backportcore.advancement.AllEffects.ID);
-        c.ok(VanillaAdvancements.effectsOf(effects).contains(Content.id("trial_omen")), "the loaded advancement asks for Trial Omen");
+        c.ok(VanillaAdvancements.effectsOf(effects).contains(com.exiledradio.trickytrialsbackport.common.VanillaIds.id("trial_omen")), "the loaded advancement asks for Trial Omen");
         VanillaAdvancements.check(server);
         Advancement potions = server.getAdvancementManager().getAdvancement(VanillaAdvancements.ALL_POTIONS);
         List<ResourceLocation> p = VanillaAdvancements.effectsOf(potions);
-        c.ok(p.contains(Content.id("weaving")) && p.contains(Content.id("infested")) && !p.contains(Content.id("trial_omen"))
+        c.ok(p.contains(com.exiledradio.trickytrialsbackport.common.VanillaIds.id("weaving")) && p.contains(com.exiledradio.trickytrialsbackport.common.VanillaIds.id("infested")) && !p.contains(com.exiledradio.trickytrialsbackport.common.VanillaIds.id("trial_omen"))
                 && p.contains(new ResourceLocation("speed")), "A Furious Cocktail takes the 1.21 potions and keeps Speed: " + p.size());
         c.eq(1, potions.getCriteria().size(), "still one criterion: all the effects at once");
         VanillaAdvancements.check(server);

@@ -12,6 +12,8 @@ All of 1.21 Tricky Trials and the drops after it, through 1.21.11, on Minecraft 
 
 > 💬 [Join the Discord](https://discord.gg/kxQvMDJBTN) for bug reports and questions.
 >
+> ☕ [Support the backports on Ko-fi](https://ko-fi.com/exiledradio).
+>
 > 🧩 [Tested mods and known conflicts](https://github.com/ExiledRadio/BackportCore/blob/main/docs/COMPATIBILITY.md): what works with the backports, by version.
 
 ## Trial chambers
@@ -107,7 +109,7 @@ A dried ghast left in water hatches a ghastling. It grows into a happy ghast tha
 
 Spears in seven materials: jab for quick hits, hold to charge. Lunge pushes you forward. Mobs carry them too.
 
-![A player readies a netherite spear and jabs a husk](https://media.forgecdn.net/attachments/description/1790743/description_ddb80f9a-1721-4861-b997-d7f6ec56a2d2.gif)
+![A player readies a netherite spear and jabs a husk](https://media.forgecdn.net/attachments/2362/655/tt-spear-gif.gif)
 
 Tame a nautilus with pufferfish and ride it underwater; its rider breathes. Zombie nautiluses roam the oceans. Nautilus armor comes in five tiers.
 

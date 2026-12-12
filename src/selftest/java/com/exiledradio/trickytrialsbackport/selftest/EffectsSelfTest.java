@@ -82,14 +82,14 @@ public final class EffectsSelfTest implements SelfTest {
             String name = (String) row[0];
             Potion effect = (Potion) row[1];
             PotionType type = (PotionType) row[2];
-            c.eq(Content.id(name), effect.getRegistryName(), name + " effect id");
-            c.eq(effect, Potion.getPotionFromResourceLocation(Content.id(name).toString()), name + " effect looked up");
+            c.eq(com.exiledradio.trickytrialsbackport.common.VanillaIds.id(name), effect.getRegistryName(), name + " effect id");
+            c.eq(effect, Potion.getPotionFromResourceLocation(com.exiledradio.trickytrialsbackport.common.VanillaIds.id(name).toString()), name + " effect looked up");
             c.eq(effect, Owners.effect("minecraft", name), name + " through Owners");
             c.ok(effect.isBadEffect(), name + " is harmful");
             c.eq(row[3], effect.getLiquidColor(), name + " color");
             c.eq("effect.trickytrialsbackport." + name, effect.getName(), name + " name key");
-            c.eq(Content.id(name), type.getRegistryName(), name + " potion id");
-            c.eq(type, PotionType.getPotionTypeForName(Content.id(name).toString()), name + " potion looked up");
+            c.eq(com.exiledradio.trickytrialsbackport.common.VanillaIds.id(name), type.getRegistryName(), name + " potion id");
+            c.eq(type, PotionType.getPotionTypeForName(com.exiledradio.trickytrialsbackport.common.VanillaIds.id(name).toString()), name + " potion looked up");
             c.eq(1, type.getEffects().size(), name + " potion has one effect");
             c.eq(effect, type.getEffects().get(0).getPotion(), name + " potion's effect");
             c.eq(3600, type.getEffects().get(0).getDuration(), name + " potion 3:00");
