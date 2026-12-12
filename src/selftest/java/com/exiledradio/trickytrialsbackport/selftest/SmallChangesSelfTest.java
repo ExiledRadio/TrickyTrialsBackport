@@ -63,16 +63,17 @@ public final class SmallChangesSelfTest implements SelfTest {
         BlockPos area = c.area();
         // A dark box high above sea level: stone floor, stone roof.
         BlockPos floor = area.add(8, 10, 8);
-        c.fill(floor.add(-2, 0, -2), floor.add(2, 4, 2), Blocks.STONE.getDefaultState());
-        c.fill(floor.add(-1, 1, -1), floor.add(1, 3, 1), Blocks.AIR.getDefaultState());
-        BlockPos at = floor.up();
         // Light the box as a player would see it a tick later: Core's light engine holds a check until the chunks
         // around it are loaded, and these test areas are far from anything loaded, so load them and work the queue.
+        // They load first: a neighbor loading populates the box's chunk, and an ore vein of gravel can take its floor.
         for (int cx = (floor.getX() - 18) >> 4; cx <= (floor.getX() + 18) >> 4; cx++) {
             for (int cz = (floor.getZ() - 18) >> 4; cz <= (floor.getZ() + 18) >> 4; cz++) {
                 c.world.getChunk(cx, cz);
             }
         }
+        c.fill(floor.add(-2, 0, -2), floor.add(2, 4, 2), Blocks.STONE.getDefaultState());
+        c.fill(floor.add(-1, 1, -1), floor.add(1, 3, 1), Blocks.AIR.getDefaultState());
+        BlockPos at = floor.up();
         for (BlockPos p : BlockPos.getAllInBox(floor.add(-1, 1, -1), floor.add(1, 3, 1))) {
             c.world.checkLight(p);
         }
