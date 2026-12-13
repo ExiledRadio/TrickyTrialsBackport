@@ -259,7 +259,7 @@ public final class CopperBlocks {
     }
 
     /** The copper door (1.21): opened by hand and by wind, unlike iron; drops its own item. */
-    public static class Door extends BlockDoor {
+    public static class Door extends BlockDoor implements com.exiledradio.backportcore.entity.HandOpenedDoor {
         Item item;
         private final CopperStage stage;
 
