@@ -87,6 +87,7 @@ config.trickytrialsbackport.mounts.enabled.tooltip=Das Zombiedromedar, der Vertr
 config.trickytrialsbackport.mounts.zombieHorses.tooltip=Zombiepferde wie in 1.21.11: 25 Lebenspunkte, durch Reiten gezähmt, rote Pilze locken und heilen sie, sie tragen Sattel und Rossharnisch, verbrennen ohne Rüstung im Tageslicht und verschwinden, solange sie ungezähmt sind.
 config.trickytrialsbackport.mounts.zombieHorseSpawn.tooltip=Zombiepferde erscheinen im Dunkeln in Ebenen und Savannen, jeweils von einem Zombie geritten (mit Eisenspeer, wenn es Speere gibt).
 config.trickytrialsbackport.mounts.parchedSpawn.tooltip=Vertrocknete erscheinen wie in 1.21.11 in Wüsten unter freiem Himmel und übernehmen dort 50 der 100 Skelett-Spawns.
+config.trickytrialsbackport.mounts.camelHuskSpawn.tooltip=Einer von zehn Wüstenzombies, die in der Wildnis erscheinen, reitet wie in 1.21.11 ein Zombiedromedar und trägt einen Eisenspeer, mit einem Vertrockneten hinter sich. Benötigt Trails & Tales Backport, das Dromedare hinzufügt.
 config.trickytrialsbackport.mounts.netheriteHorseArmor.tooltip=Netheritener Rossharnisch: 19 Rüstung, 3 Rüstungshärte, Standfestigkeit; wird am Schmiedetisch aus diamantenem Rossharnisch hergestellt, wenn eine Netherit-Mod installiert ist.
 config.trickytrialsbackport.mounts.floatWhileRidden.tooltip=Pferde, Esel, Maultiere und Dromedare treiben beim Reiten in tiefem Wasser nach oben, statt zu sinken (1.21.11).
 config.trickytrialsbackport.mounts.mountedReach.tooltip=Ein Zombie auf einem Reittier reicht so weit, wie sein Reittier breit ist, wie in aktuellen Versionen.
@@ -952,19 +953,6 @@ subtitles.trickytrialsbackport.item.spear.use=Anlauf mit Speer
 subtitles.trickytrialsbackport.item.spear_wood.attack=Speer sticht
 subtitles.trickytrialsbackport.item.spear_wood.hit=Speer trifft
 subtitles.trickytrialsbackport.item.spear_wood.use=Anlauf mit Speer
-# --- mounts ---
-config.trickytrialsbackport.mounts.floatWhileRidden=Reittiere treiben beim Reiten auf
-config.trickytrialsbackport.mounts.mountedReach=Reichweite berittener Kreaturen
-config.trickytrialsbackport.mounts.netheriteHorseArmor=Netheritener Rossharnisch
-config.trickytrialsbackport.mounts.parchedSpawn=Vertrocknete in Wüsten
-config.trickytrialsbackport.mounts.zombieHorseSpawn=Zombiepferde in freier Wildbahn
-config.trickytrialsbackport.mounts.zombieHorses=Zombiepferd-Änderungen
-entity.trickytrialsbackport.parched.name=Vertrockneter
-item.trickytrialsbackport.netherite_horse_armor.name=Netheritener Rossharnisch
-subtitles.trickytrialsbackport.entity.parched.ambient=Vertrockneter knistert
-subtitles.trickytrialsbackport.entity.parched.death=Vertrockneter stirbt
-subtitles.trickytrialsbackport.entity.parched.hurt=Vertrockneter nimmt Schaden
-
 # --- nautilus ---
 config.trickytrialsbackport.nautilus.chestLoot=Nautiluspanzer in Ozeantruhen
 config.trickytrialsbackport.nautilus.drownedRiders=Ertrunkene reiten Zombienautilusse
@@ -1014,3 +1002,27 @@ subtitles.trickytrialsbackport.item.armor.equip_nautilus=Nautiluspanzer wird ang
 subtitles.trickytrialsbackport.item.armor.unequip_nautilus=Nautiluspanzer wird abgenommen
 subtitles.trickytrialsbackport.item.nautilus_saddle_equip=Nautilus wird gesattelt
 subtitles.trickytrialsbackport.item.nautilus_saddle_underwater_equip=Nautilus wird unter Wasser gesattelt
+
+# --- mounts ---
+config.trickytrialsbackport.mounts.camelHuskSpawn=Zombiedromedare in der Wildnis
+config.trickytrialsbackport.mounts.floatWhileRidden=Reittiere treiben beim Reiten auf
+config.trickytrialsbackport.mounts.mountedReach=Reichweite berittener Kreaturen
+config.trickytrialsbackport.mounts.netheriteHorseArmor=Netheritener Rossharnisch
+config.trickytrialsbackport.mounts.parchedSpawn=Vertrocknete in Wüsten
+config.trickytrialsbackport.mounts.zombieHorseSpawn=Zombiepferde in freier Wildbahn
+config.trickytrialsbackport.mounts.zombieHorses=Zombiepferd-Änderungen
+entity.trickytrialsbackport.camel_husk.name=Zombiedromedar
+entity.trickytrialsbackport.parched.name=Vertrockneter
+item.trickytrialsbackport.netherite_horse_armor.name=Netheritener Rossharnisch
+subtitles.trickytrialsbackport.entity.camel_husk.ambient=Zombiedromedar grummelt
+subtitles.trickytrialsbackport.entity.camel_husk.dash=Zombiedromedar prescht
+subtitles.trickytrialsbackport.entity.camel_husk.dash_ready=Zombiedromedar erholt sich
+subtitles.trickytrialsbackport.entity.camel_husk.death=Zombiedromedar stirbt
+subtitles.trickytrialsbackport.entity.camel_husk.eat=Zombiedromedar frisst
+subtitles.trickytrialsbackport.entity.camel_husk.hurt=Zombiedromedar nimmt Schaden
+subtitles.trickytrialsbackport.entity.camel_husk.saddle=Zombiedromedar wird gesattelt
+subtitles.trickytrialsbackport.entity.camel_husk.sit=Zombiedromedar legt sich hin
+subtitles.trickytrialsbackport.entity.camel_husk.stand=Zombiedromedar erhebt sich
+subtitles.trickytrialsbackport.entity.parched.ambient=Vertrockneter knistert
+subtitles.trickytrialsbackport.entity.parched.death=Vertrockneter stirbt
+subtitles.trickytrialsbackport.entity.parched.hurt=Vertrockneter nimmt Schaden

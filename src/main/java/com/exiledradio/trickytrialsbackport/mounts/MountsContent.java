@@ -15,8 +15,10 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.biome.Biome;
 import net.minecraft.world.storage.loot.LootTableList;
+import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.RegistryEvent;
 import net.minecraftforge.event.entity.living.LivingSpawnEvent;
+import net.minecraftforge.fml.common.Loader;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.Event;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
@@ -27,7 +29,7 @@ import net.minecraftforge.fml.common.registry.EntityRegistry;
 /**
  * Stream 24, mounts (1.21.11, "Mounts of Mayhem"): the parched ({@code parched}, entity id 65), netherite horse armor,
  * 1.21.11's zombie horse ({@link ZombieHorses}, patch P24a), floating while ridden and mounted reach ({@link Riding}),
- * and, with Trails &amp; Tales' camels, the camel husk (id 66).
+ * and, with Trails &amp; Tales' camels, the camel husk (id 66, {@link CamelHusks}).
  *
  * <p>Stream 22's spears are looked up by name ({@code trickytrialsbackport:iron_spear}); without them the riders keep
  * the weapon their own spawn gave them.
@@ -58,6 +60,23 @@ public final class MountsContent {
         return ModConfig.mounts.enabled;
     }
 
+    private static Boolean camelHusks;
+
+    /**
+     * Whether camel husks exist: Trails &amp; Tales Backport is installed with its camels on. Ask this before touching
+     * {@link CamelHusks} or anything that names the mob's class, which cannot load without that mod.
+     */
+    public static boolean camelHusks() {
+        if (camelHusks == null) {
+            camelHusks = enabled() && Loader.isModLoaded(Owners.TRAILS_AND_TALES) && CamelHusks.supported();
+        }
+        return camelHusks;
+    }
+
+    static boolean camelHuskSpawnOn() {
+        return enabled() && ModConfig.mounts.camelHuskSpawn;
+    }
+
     /** @return a new iron spear from stream 22, or empty when that stream is absent or off */
     public static ItemStack ironSpear() {
         Item spear = lookup.apply("iron_spear");
@@ -73,6 +92,9 @@ public final class MountsContent {
             Content.sound(sound);
         }
         LootTableList.register(EntityParched.LOOT);
+        if (camelHusks()) {
+            CamelHusks.registerSoundsAndLoot();
+        }
         if (ModConfig.mounts.netheriteHorseArmor) {
             netheriteHorseArmor = Content.item(event.getRegistry(), "netherite_horse_armor", HorseArmor.create());
         }
@@ -90,6 +112,10 @@ public final class MountsContent {
                 .tracker(80, 3, true)
                 .egg(PARCHED_EGG_PRIMARY, PARCHED_EGG_SECONDARY)
                 .build());
+        if (camelHusks()) {
+            event.getRegistry().register(CamelHusks.entry());
+            MinecraftForge.EVENT_BUS.register(CamelHusks.class);
+        }
     }
 
     /** From post-init, once every mod's biomes and items exist. */

@@ -33,7 +33,7 @@ import java.util.Map;
  * 1.21's additions to vanilla advancements, for this mod's mobs and effects:
  * <ul>
  * <li><i>Monster Hunter</i> and <i>Monsters Hunted</i>: the bogged and the breeze (1.21), the creaking (1.21.4), and
- * 1.21.11's parched, zombie nautilus and zombie horse (with this mod's zombie horses spawning), through Backport Core
+ * 1.21.11's camel husk, parched, zombie nautilus and zombie horse (with this mod's zombie horses spawning), through Backport Core
  * 1.5.0's {@code MonsterHunter}.</li>
  * <li><i>How Did We Get Here?</i>: Wind Charged, Weaving, Oozing, Infested, Trial Omen and Breath of the Nautilus,
  * through Core 1.5.0's {@code AllEffects} (Raid Omen is Village &amp; Pillage's, with the raids).</li>
@@ -48,7 +48,7 @@ public final class VanillaAdvancements {
 
     public static final ResourceLocation ALL_POTIONS = new ResourceLocation("nether/all_potions");
     /** The mobs, as {@code MonsterHunter} gets them. */
-    static final String[] MOBS = {"bogged", "breeze", "creaking", "parched", "zombie_nautilus"};
+    static final String[] MOBS = {"bogged", "breeze", "creaking", "camel_husk", "parched", "zombie_nautilus"};
     /** How Did We Get Here?'s, by today's id (also ours). */
     static final String[] ALL_EFFECTS = {"wind_charged", "weaving", "oozing", "infested", "trial_omen", "breath_of_the_nautilus"};
     /** A Furious Cocktail's: the 1.21 potions. */

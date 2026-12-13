@@ -34,6 +34,9 @@ public final class MountsClient {
             return;
         }
         RenderingRegistry.registerEntityRenderingHandler(EntityParched.class, RenderParched::new);
+        if (MountsContent.camelHusks()) {
+            CamelHuskClient.init();
+        }
         MinecraftForge.EVENT_BUS.register(new ArmorLayerInstaller());
     }
 

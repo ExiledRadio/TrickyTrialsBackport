@@ -1,5 +1,6 @@
 package com.exiledradio.trickytrialsbackport.selftest;
 
+import com.exiledradio.trickytrialsbackport.common.Content;
 import com.exiledradio.trickytrialsbackport.ModConfig;
 import com.exiledradio.trickytrialsbackport.TrickyTrialsBackport;
 import com.exiledradio.trickytrialsbackport.asm.DesertSoundsTransformer;
@@ -161,6 +162,11 @@ final class ClientScenes {
         // -Pscenes=zombiehorses: natural zombie horses (adult and baby riders) beside a spawn-egg one.
         if ("zombiehorses".equals(System.getProperty("trickytrialsbackport.scenes"))) {
             zombieHorses();
+            return;
+        }
+        // -Pscenes=camelhusk (with -PwithTrails=true): a camel husk with its riders, one saddled, and one the player rides.
+        if ("camelhusk".equals(System.getProperty("trickytrialsbackport.scenes"))) {
+            camelHusks();
             return;
         }
         // -Pscenes=chains: a trial chamber laid out here, its chains checked and photographed, and open-air chains.
@@ -500,6 +506,79 @@ final class ClientScenes {
             shot("zombie_horses.png");
             return 5;
         });
+    }
+
+    /** The natural group from the side and from the front, a saddled one alone, then the player riding the saddled one. */
+    private void camelHusks() {
+        final int[] ids = new int[3];
+        final BlockPos[] at = new BlockPos[1];
+        this.steps.add(() -> {
+            BlockPos origin = at[0] = this.base.add(40, 0, 0);
+            onServer(() -> {
+                WorldServer w = serverWorld();
+                w.setWorldTime(12600L);
+                net.minecraft.entity.monster.EntityHusk husk = new net.minecraft.entity.monster.EntityHusk(w);
+                husk.setLocationAndAngles(origin.getX() - 1.5D, origin.getY(), origin.getZ() + 6.5D, 90.0F, 0.0F);
+                w.spawnEntity(husk);
+                EntityLiving camel = com.exiledradio.trickytrialsbackport.mounts.CamelHuskTestAccess.mount(husk);
+                freeze(camel, 90.0F);
+                for (Entity rider : camel.getPassengers()) {
+                    freeze((EntityLiving) rider, 90.0F);
+                }
+                ids[0] = camel.getEntityId();
+                ids[1] = husk.getEntityId();
+                Entity e = net.minecraft.item.ItemMonsterPlacer.spawnCreature(w, Content.id("camel_husk"), origin.getX() + 3.5D, origin.getY(),
+                        origin.getZ() + 6.5D);
+                e.replaceItemInInventory(400, new ItemStack(net.minecraft.init.Items.SADDLE));
+                freeze((EntityLiving) e, 150.0F);
+                ids[2] = e.getEntityId();
+                return null;
+            });
+            look(origin, 0.0F, 5.0F);
+            return 80;
+        });
+        this.steps.add(() -> {
+            Entity camel = this.mc.world.getEntityByID(ids[0]);
+            Entity husk = this.mc.world.getEntityByID(ids[1]);
+            Entity saddled = this.mc.world.getEntityByID(ids[2]);
+            ok(camel != null && camel.getPassengers().size() == 2, "camel husk: two riders on the client");
+            ok(husk != null && husk.getRidingEntity() == camel && camel.getControllingPassenger() == husk, "camel husk: the husk in front");
+            ok(husk instanceof EntityLiving && ((EntityLiving) husk).getHeldItemMainhand().getItem() instanceof ItemSpear, "camel husk: its spear");
+            ok(saddled instanceof net.minecraft.entity.passive.AbstractHorse
+                    && ((net.minecraft.entity.passive.AbstractHorse) saddled).isHorseSaddled(), "camel husk: saddled on the client");
+            ok(model(camel) != null && model(camel).getClass().getSimpleName().equals("ModelCamel"), "camel husk: drawn with the camel's model");
+            ok("Camel Husk".equals(camel.getName()), "camel husk: named " + camel.getName());
+            shot("camel_husk_side.png");
+            look(at[0].add(-8, 0, 3), -70.0F, 5.0F);
+            return 20;
+        });
+        this.steps.add(() -> {
+            shot("camel_husk_front.png");
+            onServer(() -> {
+                EntityLiving saddled = (EntityLiving) serverEntity(ids[2]);
+                saddled.setNoAI(false);
+                saddled.setLocationAndAngles(saddled.posX, saddled.posY, saddled.posZ, 0.0F, 0.0F);
+                serverPlayer().startRiding(saddled, true);
+                return null;
+            });
+            return 20;
+        });
+        this.steps.add(() -> {
+            steer("camel husk", ids[2]);
+            return 40;
+        });
+        this.steps.add(() -> {
+            shot("camel_husk_ridden.png");
+            steered("camel husk", ids[2], 1.5D);
+            return 5;
+        });
+    }
+
+    private static void freeze(EntityLiving mob, float yaw) {
+        mob.setNoAI(true);
+        mob.setLocationAndAngles(mob.posX, mob.posY, mob.posZ, yaw, 0.0F);
+        mob.rotationYawHead = yaw;
+        mob.renderYawOffset = yaw;
     }
 
     private void spear() {

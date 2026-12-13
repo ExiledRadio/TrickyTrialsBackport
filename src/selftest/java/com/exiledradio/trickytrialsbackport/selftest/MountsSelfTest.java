@@ -393,11 +393,14 @@ public final class MountsSelfTest implements SelfTest {
         BlockPos area = c.area();
         c.world.setWorldTime(6000);
         c.world.calculateInitialSkylight();
+        for (int y = c.world.getHeight() - 1; y >= area.getY(); y--) { // a tree or hill over the spot hides the sun
+            c.world.setBlockToAir(new BlockPos(area.getX() + 8, y, area.getZ() + 8));
+        }
         EntityZombieHorse h = horse(c, area.add(8, 0, 8));
         for (int i = 0; i < 2000 && !h.isBurning(); i++) {
             MountsTestAccess.burn(h);
         }
-        c.ok(h.isBurning(), "a zombie horse burns in the sun");
+        c.ok(h.isBurning(), "a zombie horse burns in the sun: " + h.getPosition() + " day " + c.world.isDaytime() + " rain " + c.world.isRaining() + " wet " + h.isWet() + " light " + h.getBrightness() + " sky " + c.world.canSeeSky(h.getPosition()) + " alive " + h.isEntityAlive());
         h.extinguish();
         h.setHorseTamed(true);
         MountsTestAccess.chest(h).setInventorySlotContents(1, new ItemStack(Items.GOLDEN_HORSE_ARMOR));

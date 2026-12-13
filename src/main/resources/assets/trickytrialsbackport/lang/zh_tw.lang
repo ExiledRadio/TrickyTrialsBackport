@@ -87,6 +87,7 @@ config.trickytrialsbackport.mounts.enabled.tooltip=駱駝屍殼、枯骸與獄�
 config.trickytrialsbackport.mounts.zombieHorses.tooltip=如同 1.21.11 的殭屍馬：25 點生命值，透過騎乘馴服，紅色蘑菇能吸引並治療牠們，可以裝備鞍與馬鎧，沒有馬鎧時會在陽光下燃燒，未馴服時會消失。
 config.trickytrialsbackport.mounts.zombieHorseSpawn.tooltip=殭屍馬會在黑暗中的平原與莽原生成，每匹都由一隻殭屍騎乘（存在矛時，殭屍會手持鐵矛）。
 config.trickytrialsbackport.mounts.parchedSpawn.tooltip=如同 1.21.11 一樣，枯骸會在露天的沙漠中生成，佔據當地 100 次骷髏生成中的 50 次。
+config.trickytrialsbackport.mounts.camelHuskSpawn.tooltip=如同 1.21.11 一樣，自然生成的屍殼每十隻中有一隻手持鐵矛騎著駱駝屍殼，身後坐著一隻枯骸。需要新增駱駝的 Trails & Tales Backport。
 config.trickytrialsbackport.mounts.netheriteHorseArmor.tooltip=獄髓製馬鎧：19 點盔甲值、3 點盔甲強度、抗擊退；安裝獄髓模組時，可在鍛造台上由鑽石製馬鎧升級而成。
 config.trickytrialsbackport.mounts.floatWhileRidden.tooltip=馬、驢子、騾子與駱駝在被騎乘時會在深水中上浮而不是下沉（1.21.11）。
 config.trickytrialsbackport.mounts.mountedReach.tooltip=如同目前的版本，騎乘坐騎的殭屍的攻擊距離與坐騎的寬度相同。
@@ -638,7 +639,7 @@ item.trickytrialsbackport.scrape_pottery_sherd.name=刮削陶器碎片
 item.trickytrialsbackport.smithing_template.applies_to=可套用在：
 item.trickytrialsbackport.smithing_template.armor_trim.applies_to=盔甲
 item.trickytrialsbackport.smithing_template.armor_trim.ingredients=錠或晶體
-item.trickytrialsbackport.smithing_template.ingredients=原材料：
+item.trickytrialsbackport.smithing_template.ingredients=原料：
 trim_pattern.trickytrialsbackport.bolt=鑲鉚盔甲紋樣
 trim_pattern.trickytrialsbackport.flow=渦流盔甲紋樣
 
@@ -952,19 +953,6 @@ subtitles.trickytrialsbackport.item.spear.use=架矛
 subtitles.trickytrialsbackport.item.spear_wood.attack=矛戳刺聲
 subtitles.trickytrialsbackport.item.spear_wood.hit=矛擊中聲
 subtitles.trickytrialsbackport.item.spear_wood.use=架矛
-# --- mounts ---
-config.trickytrialsbackport.mounts.floatWhileRidden=坐騎騎乘時上浮
-config.trickytrialsbackport.mounts.mountedReach=騎乘生物的攻擊距離
-config.trickytrialsbackport.mounts.netheriteHorseArmor=獄髓製馬鎧
-config.trickytrialsbackport.mounts.parchedSpawn=在沙漠中生成枯骸
-config.trickytrialsbackport.mounts.zombieHorseSpawn=野外的殭屍馬
-config.trickytrialsbackport.mounts.zombieHorses=殭屍馬變更
-entity.trickytrialsbackport.parched.name=枯骸
-item.trickytrialsbackport.netherite_horse_armor.name=獄髓製馬鎧
-subtitles.trickytrialsbackport.entity.parched.ambient=枯骸喀啦聲
-subtitles.trickytrialsbackport.entity.parched.death=枯骸死亡
-subtitles.trickytrialsbackport.entity.parched.hurt=枯骸受傷
-
 # --- nautilus ---
 config.trickytrialsbackport.nautilus.chestLoot=海洋儲物箱中的鸚鵡螺鎧
 config.trickytrialsbackport.nautilus.drownedRiders=沉屍騎乘殭屍鸚鵡螺
@@ -1014,3 +1002,27 @@ subtitles.trickytrialsbackport.item.armor.equip_nautilus=裝上鸚鵡螺鎧
 subtitles.trickytrialsbackport.item.armor.unequip_nautilus=卸除鸚鵡螺鎧
 subtitles.trickytrialsbackport.item.nautilus_saddle_equip=裝上鞍
 subtitles.trickytrialsbackport.item.nautilus_saddle_underwater_equip=裝上鞍
+
+# --- mounts ---
+config.trickytrialsbackport.mounts.camelHuskSpawn=野外的駱駝屍殼
+config.trickytrialsbackport.mounts.floatWhileRidden=坐騎騎乘時上浮
+config.trickytrialsbackport.mounts.mountedReach=騎乘生物的攻擊距離
+config.trickytrialsbackport.mounts.netheriteHorseArmor=獄髓製馬鎧
+config.trickytrialsbackport.mounts.parchedSpawn=在沙漠中生成枯骸
+config.trickytrialsbackport.mounts.zombieHorseSpawn=野外的殭屍馬
+config.trickytrialsbackport.mounts.zombieHorses=殭屍馬變更
+entity.trickytrialsbackport.camel_husk.name=駱駝屍殼
+entity.trickytrialsbackport.parched.name=枯骸
+item.trickytrialsbackport.netherite_horse_armor.name=獄髓製馬鎧
+subtitles.trickytrialsbackport.entity.camel_husk.ambient=駱駝屍殼呼嚕聲
+subtitles.trickytrialsbackport.entity.camel_husk.dash=駱駝屍殼衝刺
+subtitles.trickytrialsbackport.entity.camel_husk.dash_ready=駱駝屍殼體力恢復
+subtitles.trickytrialsbackport.entity.camel_husk.death=駱駝屍殼死亡
+subtitles.trickytrialsbackport.entity.camel_husk.eat=駱駝屍殼進食
+subtitles.trickytrialsbackport.entity.camel_husk.hurt=駱駝屍殼受傷
+subtitles.trickytrialsbackport.entity.camel_husk.saddle=裝上鞍
+subtitles.trickytrialsbackport.entity.camel_husk.sit=駱駝屍殼坐下
+subtitles.trickytrialsbackport.entity.camel_husk.stand=駱駝屍殼起身
+subtitles.trickytrialsbackport.entity.parched.ambient=枯骸喀啦聲
+subtitles.trickytrialsbackport.entity.parched.death=枯骸死亡
+subtitles.trickytrialsbackport.entity.parched.hurt=枯骸受傷

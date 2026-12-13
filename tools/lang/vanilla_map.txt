@@ -26,3 +26,6 @@ tipped_arrow.effect.trickytrialsbackport.weaving = item.minecraft.tipped_arrow.e
 tipped_arrow.effect.trickytrialsbackport.wind_charged = item.minecraft.tipped_arrow.effect.wind_charged
 trim_pattern.trickytrialsbackport.bolt = trim_pattern.minecraft.bolt
 trim_pattern.trickytrialsbackport.flow = trim_pattern.minecraft.flow
+# The two newest discs: the line shown while they play.
+item.record.lava_chicken.desc = jukebox_song.minecraft.lava_chicken
+item.record.tears.desc = jukebox_song.minecraft.tears

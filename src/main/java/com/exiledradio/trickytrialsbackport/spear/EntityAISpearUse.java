@@ -1,5 +1,6 @@
 package com.exiledradio.trickytrialsbackport.spear;
 
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityCreature;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.ai.EntityAIBase;
@@ -67,6 +68,10 @@ public class EntityAISpearUse extends EntityAIBase {
     @Override
     public void resetTask() {
         this.mob.getNavigator().clearPath();
+        SteeredMount mount = mount();
+        if (mount != null) {
+            mount.stopSteering();
+        }
         aggressive(false);
         this.state = null;
         this.mob.resetActiveHand();
@@ -96,7 +101,7 @@ public class EntityAISpearUse extends EntityAIBase {
         this.mob.faceEntity(target, 30.0F, 30.0F);
         if (s.engageTime < 0) {
             if (distSq > this.approachDistanceSq) {
-                this.mob.getNavigator().tryMoveToEntityLiving(target, pace * this.repositionSpeed);
+                moveTo(target, pace * this.repositionSpeed);
                 return;
             }
             s.engageTime = useDuration();
@@ -114,8 +119,8 @@ public class EntityAISpearUse extends EntityAIBase {
             return;
         }
         if (s.away != null) {
-            this.mob.getNavigator().tryMoveToXYZ(s.away.x, s.away.y, s.away.z, pace * this.repositionSpeed);
-            if (this.mob.getNavigator().noPath()) {
+            moveTo(s.away.x, s.away.y, s.away.z, pace * this.repositionSpeed);
+            if (stopped()) {
                 if (s.fleeingTime > 0) {
                     s.done = true;
                     return;
@@ -123,12 +128,42 @@ public class EntityAISpearUse extends EntityAIBase {
                 s.away = null;
             }
         } else {
-            this.mob.getNavigator().tryMoveToEntityLiving(target, pace * this.chargeSpeed);
-            if (distSq < this.inRangeSq || this.mob.getNavigator().noPath()) {
+            moveTo(target, pace * this.chargeSpeed);
+            if (distSq < this.inRangeSq || stopped()) {
                 double dist = Math.sqrt(distSq);
                 s.away = away(target, 7 + extra - dist, 7);
             }
         }
+    }
+
+    /** The mount this mob steers by the mount's own navigation, or null: on foot, or a mount 1.12.2 copies the path to. */
+    @Nullable
+    private SteeredMount mount() {
+        Entity mount = this.mob.getRidingEntity();
+        return mount instanceof SteeredMount && ((SteeredMount) mount).isSteeredBy(this.mob) ? (SteeredMount) mount : null;
+    }
+
+    private void moveTo(EntityLivingBase target, double speed) {
+        if (mount() != null) {
+            moveTo(target.posX, target.posY, target.posZ, speed);
+        } else {
+            this.mob.getNavigator().tryMoveToEntityLiving(target, speed);
+        }
+    }
+
+    private void moveTo(double x, double y, double z, double speed) {
+        SteeredMount mount = mount();
+        if (mount != null) {
+            this.mob.getNavigator().clearPath();
+            mount.steerTo(x, y, z, speed);
+        } else {
+            this.mob.getNavigator().tryMoveToXYZ(x, y, z, speed);
+        }
+    }
+
+    private boolean stopped() {
+        SteeredMount mount = mount();
+        return mount != null ? mount.hasArrived() : this.mob.getNavigator().noPath();
     }
 
     /** 1.21.11's {@code LandRandomPos.getPosAway}; 1.12.2's generator takes whole blocks. */

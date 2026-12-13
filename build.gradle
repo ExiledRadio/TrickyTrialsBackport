@@ -36,6 +36,12 @@ dependencies {
     // SRG-named jar by file name and compile against that. The dev jar also puts Core on the
     // runServer/runClient classpath, where FML finds it as a mod.
     compile name: "BackportCore-${core_version}-dev"
+    // Trails & Tales Backport's dev jar (copied from its build/libs into deps/): the camel husk is built on its camel
+    // (mounts/CamelHusks). Compile only, and optional in the game. -PwithTrails=true puts it on the run classpath too.
+    compileOnly name: "TrailsAndTalesBackport-${trails_version}-dev"
+    if (project.findProperty('withTrails')) {
+        runtime name: "TrailsAndTalesBackport-${trails_version}-dev"
+    }
     // Fluidlogged API 3.3.3 (CurseForge 485654, file 8445863), which Backport Core 1.1.0 and later require. Core's
     // dev jar does not carry it, so the run tasks need it here too. Never bundled.
     deobfCompile 'curse.maven:fluidlogged-api-485654:8445863'

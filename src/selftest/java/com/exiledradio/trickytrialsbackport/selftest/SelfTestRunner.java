@@ -83,6 +83,7 @@ public final class SelfTestRunner {
             new ExtraGolemsSelfTest(),
             new SpearsSelfTest(),
             new MountsSelfTest(),
+            new CamelHuskSelfTest(),
             new NautilusSelfTest(),
             new SourcesSelfTest(),
             new LeadsSelfTest(),

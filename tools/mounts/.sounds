@@ -1,3 +1,14 @@
+entity.camel_husk.ambient
+entity.camel_husk.dash
+entity.camel_husk.dash_ready
+entity.camel_husk.death
+entity.camel_husk.eat
+entity.camel_husk.hurt
+entity.camel_husk.saddle
+entity.camel_husk.sit
+entity.camel_husk.stand
+entity.camel_husk.step
+entity.camel_husk.step_sand
 entity.parched.ambient
 entity.parched.death
 entity.parched.hurt

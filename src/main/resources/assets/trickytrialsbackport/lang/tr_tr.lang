@@ -87,6 +87,7 @@ config.trickytrialsbackport.mounts.enabled.tooltip=Kalıntı Deve, Kavruk ve Net
 config.trickytrialsbackport.mounts.zombieHorses.tooltip=1.21.11'deki gibi Zombi Atlar: 25 sağlık, binilerek evcilleştirilir, Kırmızı Mantarlar onları cezbeder ve iyileştirir, Eyer ve At Zırhı takılabilir, zırhsızken gün ışığında yanar ve evcil değilken kaybolur.
 config.trickytrialsbackport.mounts.zombieHorseSpawn.tooltip=Zombi Atlar Ovalarda ve Savanlarda karanlıkta doğar; her birine bir Zombi biner (Mızraklar varsa elinde Demir Mızrakla).
 config.trickytrialsbackport.mounts.parchedSpawn.tooltip=Kavruklar, 1.21.11'deki gibi Çöllerde açık gökyüzü altında doğar ve oradaki 100 İskelet doğuşunun 50'sini alır.
+config.trickytrialsbackport.mounts.camelHuskSpawn.tooltip=1.21.11'deki gibi, doğada doğan her on Kalıntıdan biri elinde Demir Mızrakla bir Kalıntı Deveye biner ve arkasında bir Kavruk oturur. Develeri ekleyen Trails & Tales Backport gerekir.
 config.trickytrialsbackport.mounts.netheriteHorseArmor.tooltip=Netherit At Zırhı: 19 zırh, 3 sertlik, savrulma direnci; bir netherit modu yüklüyse Demirci Masasında Elmas At Zırhından yapılır.
 config.trickytrialsbackport.mounts.floatWhileRidden.tooltip=Atlar, Eşekler, Katırlar ve Develer sürülürken derin suda batmak yerine yukarı yüzer (1.21.11).
 config.trickytrialsbackport.mounts.mountedReach.tooltip=Güncel sürümlerdeki gibi bir bineğe binmiş Zombinin erişimi, bineğinin genişliği kadardır.
@@ -952,19 +953,6 @@ subtitles.trickytrialsbackport.item.spear.use=Mızrak ile hücum ediyor
 subtitles.trickytrialsbackport.item.spear_wood.attack=Mızrak sapladı
 subtitles.trickytrialsbackport.item.spear_wood.hit=Mızrak isabet etti
 subtitles.trickytrialsbackport.item.spear_wood.use=Mızrak ile hücum ediyor
-# --- mounts ---
-config.trickytrialsbackport.mounts.floatWhileRidden=Binekler Sürülürken Yüzer
-config.trickytrialsbackport.mounts.mountedReach=Binekli Canlı Erişimi
-config.trickytrialsbackport.mounts.netheriteHorseArmor=Netherit At Zırhı
-config.trickytrialsbackport.mounts.parchedSpawn=Çöllerde Kavruk Doğsun
-config.trickytrialsbackport.mounts.zombieHorseSpawn=Doğada Zombi Atlar
-config.trickytrialsbackport.mounts.zombieHorses=Zombi At Değişiklikleri
-entity.trickytrialsbackport.parched.name=Kavruk
-item.trickytrialsbackport.netherite_horse_armor.name=Netherit At Zırhı
-subtitles.trickytrialsbackport.entity.parched.ambient=Kavruk çatırdıyor
-subtitles.trickytrialsbackport.entity.parched.death=Kavruk öldü
-subtitles.trickytrialsbackport.entity.parched.hurt=Kavruk hasar aldı
-
 # --- nautilus ---
 config.trickytrialsbackport.nautilus.chestLoot=Okyanus Sandıklarında Notilus Zırhı
 config.trickytrialsbackport.nautilus.drownedRiders=Boğuklar Zombi Notilusa Biner
@@ -1014,3 +1002,27 @@ subtitles.trickytrialsbackport.item.armor.equip_nautilus=Notilus Zırhı kuşan�
 subtitles.trickytrialsbackport.item.armor.unequip_nautilus=Notilus Zırhı çıkarıldı
 subtitles.trickytrialsbackport.item.nautilus_saddle_equip=Eyer kuşanıldı
 subtitles.trickytrialsbackport.item.nautilus_saddle_underwater_equip=Eyer kuşanıldı
+
+# --- mounts ---
+config.trickytrialsbackport.mounts.camelHuskSpawn=Doğada Kalıntı Develer
+config.trickytrialsbackport.mounts.floatWhileRidden=Binekler Sürülürken Yüzer
+config.trickytrialsbackport.mounts.mountedReach=Binekli Canlı Erişimi
+config.trickytrialsbackport.mounts.netheriteHorseArmor=Netherit At Zırhı
+config.trickytrialsbackport.mounts.parchedSpawn=Çöllerde Kavruk Doğsun
+config.trickytrialsbackport.mounts.zombieHorseSpawn=Doğada Zombi Atlar
+config.trickytrialsbackport.mounts.zombieHorses=Zombi At Değişiklikleri
+entity.trickytrialsbackport.camel_husk.name=Kalıntı Deve
+entity.trickytrialsbackport.parched.name=Kavruk
+item.trickytrialsbackport.netherite_horse_armor.name=Netherit At Zırhı
+subtitles.trickytrialsbackport.entity.camel_husk.ambient=Kalıntı Deve homurdanıyor
+subtitles.trickytrialsbackport.entity.camel_husk.dash=Kalıntı Deve ileriye sıçradı
+subtitles.trickytrialsbackport.entity.camel_husk.dash_ready=Kalıntı Deve toparlandı
+subtitles.trickytrialsbackport.entity.camel_husk.death=Kalıntı Deve öldü
+subtitles.trickytrialsbackport.entity.camel_husk.eat=Kalıntı Deve yiyor
+subtitles.trickytrialsbackport.entity.camel_husk.hurt=Kalıntı Deve hasar aldı
+subtitles.trickytrialsbackport.entity.camel_husk.saddle=Eyer kuşanıldı
+subtitles.trickytrialsbackport.entity.camel_husk.sit=Kalıntı Deve oturuyor
+subtitles.trickytrialsbackport.entity.camel_husk.stand=Kalıntı Deve ayağa kalktı
+subtitles.trickytrialsbackport.entity.parched.ambient=Kavruk çatırdıyor
+subtitles.trickytrialsbackport.entity.parched.death=Kavruk öldü
+subtitles.trickytrialsbackport.entity.parched.hurt=Kavruk hasar aldı

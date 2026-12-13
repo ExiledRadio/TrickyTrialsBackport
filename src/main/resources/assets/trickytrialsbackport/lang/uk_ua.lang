@@ -87,6 +87,7 @@ config.trickytrialsbackport.mounts.enabled.tooltip=Верблюд-висушен
 config.trickytrialsbackport.mounts.zombieHorses.tooltip=Зомбоконі як у 1.21.11: 25 одиниць здоров'я, приручаються їздою, червоні гриби приманюють і лікують їх, на них можна вдягти сідло та кінські обладунки, без обладунків вони горять на сонці, а неприручені зникають.
 config.trickytrialsbackport.mounts.zombieHorseSpawn.tooltip=Зомбоконі з'являються в темряві на рівнинах і в саванах, і на кожному їде зомбі (із залізним списом, якщо списи є).
 config.trickytrialsbackport.mounts.parchedSpawn.tooltip=Засушні з'являються в пустелях під відкритим небом і займають там 50 зі 100 появ скелетів, як у 1.21.11.
+config.trickytrialsbackport.mounts.camelHuskSpawn.tooltip=Кожен десятий висушень, що з'явився природно, їде на верблюді-висушні із залізним списом, а позаду нього сидить засушень, як у 1.21.11. Потрібен Trails & Tales Backport, який додає верблюдів.
 config.trickytrialsbackport.mounts.netheriteHorseArmor.tooltip=Незеритові кінські обладунки: 19 обладунків, 3 міцності, стійкість до відкидання; виготовляються з діамантових кінських обладунків на ковальському столі, якщо встановлено мод із незеритом.
 config.trickytrialsbackport.mounts.floatWhileRidden.tooltip=Коні, віслюки, мули та верблюди з вершником спливають у глибокій воді, а не тонуть (1.21.11).
 config.trickytrialsbackport.mounts.mountedReach.tooltip=Зомбі верхи дістає так далеко, наскільки широкий його скакун, як у сучасних версіях.
@@ -952,19 +953,6 @@ subtitles.trickytrialsbackport.item.spear.use=Таран списом
 subtitles.trickytrialsbackport.item.spear_wood.attack=Спис ударяє
 subtitles.trickytrialsbackport.item.spear_wood.hit=Спис влучає
 subtitles.trickytrialsbackport.item.spear_wood.use=Підготування списа
-# --- mounts ---
-config.trickytrialsbackport.mounts.floatWhileRidden=Скакуни спливають із вершником
-config.trickytrialsbackport.mounts.mountedReach=Досяжність мобів верхи
-config.trickytrialsbackport.mounts.netheriteHorseArmor=Незеритові кінські обладунки
-config.trickytrialsbackport.mounts.parchedSpawn=Засушні в пустелях
-config.trickytrialsbackport.mounts.zombieHorseSpawn=Зомбоконі в дикій природі
-config.trickytrialsbackport.mounts.zombieHorses=Зміни зомбоконей
-entity.trickytrialsbackport.parched.name=Засушень
-item.trickytrialsbackport.netherite_horse_armor.name=Незеритові кінські обладунки
-subtitles.trickytrialsbackport.entity.parched.ambient=Засушень брязкає кістками
-subtitles.trickytrialsbackport.entity.parched.death=Засушень гине
-subtitles.trickytrialsbackport.entity.parched.hurt=Засушня поранено
-
 # --- nautilus ---
 config.trickytrialsbackport.nautilus.chestLoot=Обладунки навтилуса в океанських скринях
 config.trickytrialsbackport.nautilus.drownedRiders=Потопельники на зомбонавтилусах
@@ -1014,3 +1002,27 @@ subtitles.trickytrialsbackport.item.armor.equip_nautilus=Навтилус спо
 subtitles.trickytrialsbackport.item.armor.unequip_nautilus=Обладунки навтилуса знімаються
 subtitles.trickytrialsbackport.item.nautilus_saddle_equip=Сідло споряджається
 subtitles.trickytrialsbackport.item.nautilus_saddle_underwater_equip=Сідло споряджається
+
+# --- mounts ---
+config.trickytrialsbackport.mounts.camelHuskSpawn=Верблюди-висушні в дикій природі
+config.trickytrialsbackport.mounts.floatWhileRidden=Скакуни спливають із вершником
+config.trickytrialsbackport.mounts.mountedReach=Досяжність мобів верхи
+config.trickytrialsbackport.mounts.netheriteHorseArmor=Незеритові кінські обладунки
+config.trickytrialsbackport.mounts.parchedSpawn=Засушні в пустелях
+config.trickytrialsbackport.mounts.zombieHorseSpawn=Зомбоконі в дикій природі
+config.trickytrialsbackport.mounts.zombieHorses=Зміни зомбоконей
+entity.trickytrialsbackport.camel_husk.name=Верблюд-висушень
+entity.trickytrialsbackport.parched.name=Засушень
+item.trickytrialsbackport.netherite_horse_armor.name=Незеритові кінські обладунки
+subtitles.trickytrialsbackport.entity.camel_husk.ambient=Верблюд-висушень бурчить
+subtitles.trickytrialsbackport.entity.camel_husk.dash=Верблюд-висушень перестрибує
+subtitles.trickytrialsbackport.entity.camel_husk.dash_ready=Верблюд-висушень відновлюється
+subtitles.trickytrialsbackport.entity.camel_husk.death=Верблюд-висушень гине
+subtitles.trickytrialsbackport.entity.camel_husk.eat=Верблюд-висушень їсть
+subtitles.trickytrialsbackport.entity.camel_husk.hurt=Верблюда-висушня поранено
+subtitles.trickytrialsbackport.entity.camel_husk.saddle=Сідло споряджається
+subtitles.trickytrialsbackport.entity.camel_husk.sit=Верблюд-висушень сідає
+subtitles.trickytrialsbackport.entity.camel_husk.stand=Верблюд-висушень встає
+subtitles.trickytrialsbackport.entity.parched.ambient=Засушень брязкає кістками
+subtitles.trickytrialsbackport.entity.parched.death=Засушень гине
+subtitles.trickytrialsbackport.entity.parched.hurt=Засушня поранено

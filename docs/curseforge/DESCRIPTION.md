@@ -115,7 +115,7 @@ Tame a nautilus with pufferfish and ride it underwater; its rider breathes. Zomb
 
 ![A tamed nautilus in diamond armor and a zombie nautilus on a warm reef](https://media.forgecdn.net/attachments/2250/467/18-tr-nautilus-jpg.jpg)
 
-The parched, a desert skeleton, shoots arrows of Weakness. Zombie horses spawn in plains and savannas, sometimes ridden. Horses no longer sink while you ride them.
+The parched, a desert skeleton, shoots arrows of Weakness. Zombie horses spawn in plains and savannas, sometimes ridden. Horses no longer sink while you ride them. With Trails & Tales Backport, some husks ride in on a camel husk with a parched behind.
 
 ![Parched in a desert ruin](https://media.forgecdn.net/attachments/2250/468/19-tr-parched-jpg.jpg)
 

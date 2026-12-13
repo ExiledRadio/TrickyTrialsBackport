@@ -3745,39 +3745,6 @@
     ],
     "subtitle": "subtitles.trickytrialsbackport.item.spear_wood.use"
   },
-  "entity.parched.ambient": {
-    "sounds": [
-      "trickytrialsbackport:mob/parched/ambient1",
-      "trickytrialsbackport:mob/parched/ambient2",
-      "trickytrialsbackport:mob/parched/ambient3",
-      "trickytrialsbackport:mob/parched/ambient4"
-    ],
-    "subtitle": "subtitles.trickytrialsbackport.entity.parched.ambient"
-  },
-  "entity.parched.death": {
-    "sounds": [
-      "trickytrialsbackport:mob/parched/death"
-    ],
-    "subtitle": "subtitles.trickytrialsbackport.entity.parched.death"
-  },
-  "entity.parched.hurt": {
-    "sounds": [
-      "trickytrialsbackport:mob/parched/hurt1",
-      "trickytrialsbackport:mob/parched/hurt2",
-      "trickytrialsbackport:mob/parched/hurt3",
-      "trickytrialsbackport:mob/parched/hurt4"
-    ],
-    "subtitle": "subtitles.trickytrialsbackport.entity.parched.hurt"
-  },
-  "entity.parched.step": {
-    "sounds": [
-      "trickytrialsbackport:mob/parched/step1",
-      "trickytrialsbackport:mob/parched/step2",
-      "trickytrialsbackport:mob/parched/step3",
-      "trickytrialsbackport:mob/parched/step4"
-    ],
-    "subtitle": "subtitles.block.generic.footsteps"
-  },
   "entity.nautilus.ambient": {
     "sounds": [
       "trickytrialsbackport:mob/nautilus/ambient1",
@@ -4097,5 +4064,177 @@
       "trickytrialsbackport:mob/nautilus/nautilus_saddle_underwater_equip"
     ],
     "subtitle": "subtitles.trickytrialsbackport.item.nautilus_saddle_underwater_equip"
+  },
+  "entity.parched.ambient": {
+    "sounds": [
+      "trickytrialsbackport:mob/parched/ambient1",
+      "trickytrialsbackport:mob/parched/ambient2",
+      "trickytrialsbackport:mob/parched/ambient3",
+      "trickytrialsbackport:mob/parched/ambient4"
+    ],
+    "subtitle": "subtitles.trickytrialsbackport.entity.parched.ambient"
+  },
+  "entity.parched.death": {
+    "sounds": [
+      "trickytrialsbackport:mob/parched/death"
+    ],
+    "subtitle": "subtitles.trickytrialsbackport.entity.parched.death"
+  },
+  "entity.parched.hurt": {
+    "sounds": [
+      "trickytrialsbackport:mob/parched/hurt1",
+      "trickytrialsbackport:mob/parched/hurt2",
+      "trickytrialsbackport:mob/parched/hurt3",
+      "trickytrialsbackport:mob/parched/hurt4"
+    ],
+    "subtitle": "subtitles.trickytrialsbackport.entity.parched.hurt"
+  },
+  "entity.parched.step": {
+    "sounds": [
+      "trickytrialsbackport:mob/parched/step1",
+      "trickytrialsbackport:mob/parched/step2",
+      "trickytrialsbackport:mob/parched/step3",
+      "trickytrialsbackport:mob/parched/step4"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "entity.camel_husk.ambient": {
+    "sounds": [
+      "trickytrialsbackport:mob/camel_husk/ambient1",
+      "trickytrialsbackport:mob/camel_husk/ambient2",
+      "trickytrialsbackport:mob/camel_husk/ambient3",
+      "trickytrialsbackport:mob/camel_husk/ambient4",
+      "trickytrialsbackport:mob/camel_husk/ambient5",
+      "trickytrialsbackport:mob/camel_husk/ambient6",
+      "trickytrialsbackport:mob/camel_husk/ambient7",
+      "trickytrialsbackport:mob/camel_husk/ambient8"
+    ],
+    "subtitle": "subtitles.trickytrialsbackport.entity.camel_husk.ambient"
+  },
+  "entity.camel_husk.dash": {
+    "sounds": [
+      "trickytrialsbackport:mob/camel_husk/dash1",
+      "trickytrialsbackport:mob/camel_husk/dash2",
+      "trickytrialsbackport:mob/camel_husk/dash3",
+      "trickytrialsbackport:mob/camel_husk/dash4",
+      "trickytrialsbackport:mob/camel_husk/dash5",
+      "trickytrialsbackport:mob/camel_husk/dash6"
+    ],
+    "subtitle": "subtitles.trickytrialsbackport.entity.camel_husk.dash"
+  },
+  "entity.camel_husk.dash_ready": {
+    "sounds": [
+      "trickytrialsbackport:mob/camel_husk/dash_ready"
+    ],
+    "subtitle": "subtitles.trickytrialsbackport.entity.camel_husk.dash_ready"
+  },
+  "entity.camel_husk.death": {
+    "sounds": [
+      "trickytrialsbackport:mob/camel_husk/death1",
+      "trickytrialsbackport:mob/camel_husk/death2"
+    ],
+    "subtitle": "subtitles.trickytrialsbackport.entity.camel_husk.death"
+  },
+  "entity.camel_husk.eat": {
+    "sounds": [
+      "trickytrialsbackport:mob/camel_husk/eat1",
+      "trickytrialsbackport:mob/camel_husk/eat2",
+      "trickytrialsbackport:mob/camel_husk/eat3",
+      "trickytrialsbackport:mob/camel_husk/eat4",
+      "trickytrialsbackport:mob/camel_husk/eat5"
+    ],
+    "subtitle": "subtitles.trickytrialsbackport.entity.camel_husk.eat"
+  },
+  "entity.camel_husk.hurt": {
+    "sounds": [
+      "trickytrialsbackport:mob/camel_husk/hurt1",
+      "trickytrialsbackport:mob/camel_husk/hurt2",
+      "trickytrialsbackport:mob/camel_husk/hurt3",
+      "trickytrialsbackport:mob/camel_husk/hurt4"
+    ],
+    "subtitle": "subtitles.trickytrialsbackport.entity.camel_husk.hurt"
+  },
+  "entity.camel_husk.saddle": {
+    "sounds": [
+      "trickytrialsbackport:mob/horse/leather"
+    ],
+    "subtitle": "subtitles.trickytrialsbackport.entity.camel_husk.saddle"
+  },
+  "entity.camel_husk.sit": {
+    "sounds": [
+      "trickytrialsbackport:mob/camel_husk/sit1",
+      "trickytrialsbackport:mob/camel_husk/sit2",
+      "trickytrialsbackport:mob/camel_husk/sit3",
+      "trickytrialsbackport:mob/camel_husk/sit4"
+    ],
+    "subtitle": "subtitles.trickytrialsbackport.entity.camel_husk.sit"
+  },
+  "entity.camel_husk.stand": {
+    "sounds": [
+      "trickytrialsbackport:mob/camel_husk/stand1",
+      "trickytrialsbackport:mob/camel_husk/stand2",
+      "trickytrialsbackport:mob/camel_husk/stand3",
+      "trickytrialsbackport:mob/camel_husk/stand4",
+      "trickytrialsbackport:mob/camel_husk/stand5"
+    ],
+    "subtitle": "subtitles.trickytrialsbackport.entity.camel_husk.stand"
+  },
+  "entity.camel_husk.step": {
+    "sounds": [
+      {
+        "name": "trickytrialsbackport:mob/camel_husk/step1",
+        "volume": 0.3
+      },
+      {
+        "name": "trickytrialsbackport:mob/camel_husk/step2",
+        "volume": 0.3
+      },
+      {
+        "name": "trickytrialsbackport:mob/camel_husk/step3",
+        "volume": 0.3
+      },
+      {
+        "name": "trickytrialsbackport:mob/camel_husk/step4",
+        "volume": 0.3
+      },
+      {
+        "name": "trickytrialsbackport:mob/camel_husk/step5",
+        "volume": 0.3
+      },
+      {
+        "name": "trickytrialsbackport:mob/camel_husk/step6",
+        "volume": 0.3
+      }
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "entity.camel_husk.step_sand": {
+    "sounds": [
+      {
+        "name": "trickytrialsbackport:mob/camel_husk/step_sand1",
+        "volume": 0.3
+      },
+      {
+        "name": "trickytrialsbackport:mob/camel_husk/step_sand2",
+        "volume": 0.3
+      },
+      {
+        "name": "trickytrialsbackport:mob/camel_husk/step_sand3",
+        "volume": 0.3
+      },
+      {
+        "name": "trickytrialsbackport:mob/camel_husk/step_sand4",
+        "volume": 0.3
+      },
+      {
+        "name": "trickytrialsbackport:mob/camel_husk/step_sand5",
+        "volume": 0.3
+      },
+      {
+        "name": "trickytrialsbackport:mob/camel_husk/step_sand6",
+        "volume": 0.3
+      }
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
   }
 }

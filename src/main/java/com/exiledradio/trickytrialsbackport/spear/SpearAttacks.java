@@ -99,6 +99,9 @@ public final class SpearAttacks {
                 return new Vec3d(m[3], m[4], m[5]);
             }
         }
+        if (e.ticksExisted == 0) {
+            return Vec3d.ZERO; // not ticked yet: its last position may still be 0, 0, 0, a move of thousands of blocks
+        }
         return new Vec3d(e.posX - e.lastTickPosX, e.posY - e.lastTickPosY, e.posZ - e.lastTickPosZ);
     }
 
