@@ -26,6 +26,8 @@ import java.util.Map;
  * <ol>
  *   <li>{@code config/trickytrialsbackport/trials/<namespace>/<kind>/<path>.json} - a pack's own file, which
  *       replaces ours or adds a new one (a new mob pool for trial chambers, say);</li>
+ *   <li>for spawner configs, a data pack's {@code data/<namespace>/trial_spawner/<path>.json} (a pack's loot tables
+ *       come first in Backport Core's reader already);</li>
  *   <li>a file another mod registered in code ({@link com.exiledradio.trickytrialsbackport.api.TrialChambersApi});</li>
  *   <li>this jar's {@code assets/trickytrialsbackport/trials/<namespace>/<kind>/<path>.json}, vanilla's
  *       own files copied unchanged by {@code tools/trial/generate.py}.</li>
@@ -47,7 +49,15 @@ public final class TrialData {
     /** @return the parsed file, or null when neither place has it */
     @Nullable
     public static synchronized JsonElement read(String kind, String id) {
-        ResourceLocation rl = new ResourceLocation(id);
+        ResourceLocation rl = com.exiledradio.backportcore.util.ResourceIds.of(id);
+        if ("trial_spawner".equals(kind) && packFile(kind, rl) == null) {
+            // Read each time (a spawner asks once, when it loads): a world's packs can change while it runs.
+            com.exiledradio.backportcore.datapack.PackFiles.Found found =
+                    com.exiledradio.backportcore.datapack.PackFiles.find(new String[] {kind}, rl);
+            if (found != null) {
+                return found.json;
+            }
+        }
         String key = kind + "|" + rl;
         JsonElement cached = CACHE.get(key);
         if (cached == null) {

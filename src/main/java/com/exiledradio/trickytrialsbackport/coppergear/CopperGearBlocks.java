@@ -79,7 +79,7 @@ public final class CopperGearBlocks {
     // Bars
 
     /** Copper bars: 1.12.2's iron bars (a pane) of copper, connecting to bars, panes and solid faces alike. */
-    public static final class Bars extends BlockPane {
+    public static final class Bars extends BlockPane implements com.exiledradio.backportcore.waterlog.Waterloggable {
         public Bars(SoundType sound, boolean ages) {
             super(Material.IRON, true);
             setHardness(5.0F);
@@ -107,7 +107,7 @@ public final class CopperGearBlocks {
     // Chain
 
     /** The copper chain: 1.16's chain (Nether Update's in 1.12.2) of copper: a 3x3 pole along {@code axis}. */
-    public static final class Chain extends Block {
+    public static final class Chain extends Block implements com.exiledradio.backportcore.waterlog.Waterloggable {
         public static final PropertyEnum<EnumFacing.Axis> AXIS = PropertyEnum.create("axis", EnumFacing.Axis.class);
         private static final AxisAlignedBB Y = new AxisAlignedBB(6.5D / 16, 0.0D, 6.5D / 16, 9.5D / 16, 1.0D, 9.5D / 16);
         private static final AxisAlignedBB Z = new AxisAlignedBB(6.5D / 16, 6.5D / 16, 0.0D, 9.5D / 16, 9.5D / 16, 1.0D);
@@ -203,7 +203,7 @@ public final class CopperGearBlocks {
      * holds its center, or hangs under one whose bottom does (placed against a bottom face it hangs if it can),
      * and drops when that support goes. Light 15.
      */
-    public static final class Lantern extends Block {
+    public static final class Lantern extends Block implements com.exiledradio.backportcore.waterlog.Waterloggable {
         public static final PropertyBool HANGING = PropertyBool.create("hanging");
         private static final AxisAlignedBB STANDING = new AxisAlignedBB(5.0D / 16, 0.0D, 5.0D / 16, 11.0D / 16, 9.0D / 16, 11.0D / 16);
         private static final AxisAlignedBB HUNG = new AxisAlignedBB(5.0D / 16, 1.0D / 16, 5.0D / 16, 11.0D / 16, 10.0D / 16, 11.0D / 16);

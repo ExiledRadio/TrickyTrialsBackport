@@ -636,6 +636,7 @@ public class TileEntityTrialSpawner extends TileEntity implements ITickable {
         // A cancelled join still counts: it waits for a replacement (or gives the spawn back after REPLACEMENT_WAIT).
         if (world.spawnEntity(entity)) {
             this.awaitingReplacement.remove(id);
+            data.spawnRiders(entity);
         }
         int flame = this.isOminous ? 1 : 0;
         TrialMessage.send(world, this.pos, TrialMessage.SPAWN_PARTICLES, flame);
@@ -809,7 +810,8 @@ public class TileEntityTrialSpawner extends TileEntity implements ITickable {
             SpawnerConfig named = SpawnerConfig.named(tag.getString(key));
             if (named == null) {
                 TrickyTrialsBackport.LOGGER.warn("Trial spawner config {} not found", tag.getString(key));
-                return SpawnerConfig.DEFAULT;
+                // The name is kept, so the spawner works again once the pack that has it is back.
+                return SpawnerConfig.missing(tag.getString(key));
             }
             return named;
         }

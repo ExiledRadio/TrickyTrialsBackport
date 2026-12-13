@@ -21,6 +21,11 @@ public final class SpawnerConfig {
 
     public static final SpawnerConfig DEFAULT = new SpawnerConfig(new JsonObject(), null);
 
+    /** The default config under a name no file has now. */
+    static SpawnerConfig missing(String id) {
+        return new SpawnerConfig(new JsonObject(), id);
+    }
+
     /** The registry name this config came from (stored by name), or null for one written inline. */
     @Nullable
     final String id;

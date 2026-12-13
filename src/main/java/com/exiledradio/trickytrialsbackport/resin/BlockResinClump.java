@@ -42,9 +42,9 @@ import java.util.Random;
  * outside this class goes through {@link #of(int)} and {@link #faces(IBlockState)}, which speak in one six-bit
  * face mask (bit = {@link EnumFacing#getIndex()}); all four share the item of the first.
  *
- * <p>Not waterloggable yet (Core's adapter, {@code docs/CORE_REQUESTS.md} #7): it is never placed in water.
+ * <p>Holds a water source, as 1.21.4's: placed in water it keeps it.
  */
-public class BlockResinClump extends Block {
+public class BlockResinClump extends Block implements com.exiledradio.backportcore.waterlog.Waterloggable {
 
     public static final PropertyBool NORTH = PropertyBool.create("north");
     public static final PropertyBool SOUTH = PropertyBool.create("south");
@@ -222,7 +222,7 @@ public class BlockResinClump extends Block {
     public static boolean canAdd(IBlockAccess world, BlockPos pos, EnumFacing face) {
         IBlockState s = world.getBlockState(pos);
         boolean open = s.getBlock() instanceof BlockResinClump || s.getBlock().isAir(s, world, pos)
-                || s.getBlock().isReplaceable(world, pos) && !s.getMaterial().isLiquid();
+                || s.getBlock().isReplaceable(world, pos) && s.getMaterial() != Material.LAVA;
         return open && !has(faces(s), face) && supported(world, pos, face);
     }
 
@@ -290,7 +290,7 @@ public class BlockResinClump extends Block {
     @Override
     public boolean canPlaceBlockAt(World world, BlockPos pos) {
         IBlockState s = world.getBlockState(pos);
-        if (!s.getBlock().isReplaceable(world, pos) || s.getMaterial().isLiquid()) {
+        if (!s.getBlock().isReplaceable(world, pos) || s.getMaterial() == Material.LAVA) {
             return false;
         }
         for (EnumFacing f : EnumFacing.values()) {
@@ -325,7 +325,7 @@ public class BlockResinClump extends Block {
         if (keep == 0) {
             world.destroyBlock(pos, true);
         } else {
-            world.setBlockState(pos, of(keep), 3);
+            com.exiledradio.backportcore.waterlog.Waterlogging.placeKeepingWater(world, pos, of(keep), 3);
         }
     }
 

@@ -251,7 +251,7 @@ public final class SpearsSelfTest implements SelfTest {
 
     private void lunge(Check c) {
         Enchantment l = SpearContent.lunge;
-        c.eq(Content.id("lunge"), l.getRegistryName(), "Lunge registered");
+        c.eq(new net.minecraft.util.ResourceLocation("minecraft", "lunge"), l.getRegistryName(), "Lunge registered");
         c.eq(3, l.getMaxLevel(), "Lunge III");
         c.eq(Enchantment.Rarity.UNCOMMON, l.getRarity(), "uncommon (weight 5)");
         c.ok(!l.isTreasureEnchantment(), "not treasure");

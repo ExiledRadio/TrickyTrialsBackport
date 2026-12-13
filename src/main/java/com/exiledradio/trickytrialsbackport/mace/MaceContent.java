@@ -87,7 +87,7 @@ public final class MaceContent {
      */
     @SubscribeEvent
     public static void remapEnchantments(RegistryEvent.MissingMappings<Enchantment> event) {
-        java.util.List<String> names = java.util.Arrays.asList("density", "breach", "wind_burst");
+        java.util.List<String> names = java.util.Arrays.asList("density", "breach", "wind_burst", "lunge");
         for (RegistryEvent.MissingMappings.Mapping<Enchantment> m : event.getAllMappings()) {
             if (m.key.getNamespace().equals(TrickyTrialsBackport.MOD_ID) && names.contains(m.key.getPath())) {
                 Enchantment e = net.minecraftforge.fml.common.registry.ForgeRegistries.ENCHANTMENTS

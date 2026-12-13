@@ -1,5 +1,9 @@
 # Next version
 
+*   Fixed: copper bars, copper chains, copper lanterns, pale oak leaves and resin clumps can be waterlogged.
+*   Lunge uses current Java's id, `minecraft:lunge`, as the other enchantments do. Spears in existing worlds keep it.
+*   Enchanted books show this mod in JEI, so `@tricky` finds them (needs Backport Core 1.9.0). Commands still use `minecraft:`.
+*   Fixed: trial spawners from data packs were empty. Ones already generated stay empty.
 *   **Camel husk**, with Trails & Tales Backport installed: 1 in 10 husks that spawn naturally in the desert rides one, with an iron spear and a parched archer behind. It charges at its target. Defeat the riders and the camel husk can be saddled and ridden; it eats rabbit's feet. A husk riding one can drop a rabbit's foot. Comes with a spawn egg. Turn off its spawning with `mounts.camelHuskSpawn`.
 *   The camel husk needs the Trails & Tales Backport version released with this one. Without it, or with an older one, everything else works as before.
 

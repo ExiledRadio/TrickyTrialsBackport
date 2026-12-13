@@ -44,7 +44,7 @@ import java.util.Set;
  * </ul>
  * Fancy and fast graphics follow vanilla's own leaves, which the game switches with the option.
  */
-public class BlockPaleOakLeaves extends BlockLeaves {
+public class BlockPaleOakLeaves extends BlockLeaves implements com.exiledradio.backportcore.waterlog.Waterloggable {
 
     private static final float[] SAPLING = {0.05F, 0.0625F, 0.083333336F, 0.1F};
     private static final float[] STICKS = {0.02F, 0.022222223F, 0.025F, 0.033333335F, 0.1F};
@@ -217,5 +217,11 @@ public class BlockPaleOakLeaves extends BlockLeaves {
                 com.exiledradio.trickytrialsbackport.palegarden.client.PaleGardenClient.leaf(world, pos, rand);
             }
         }
+    }
+
+    /** A full collision box: water neither runs out of waterlogged leaves nor in (26.3's canPassThroughWall). */
+    @Override
+    public Boolean waterFlowsThrough(IBlockState state, IBlockAccess world, BlockPos pos, EnumFacing side) {
+        return false;
     }
 }

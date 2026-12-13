@@ -175,9 +175,33 @@ public final class SpawnData {
         if (id == null) {
             return null;
         }
-        NBTTagCompound tag = this.entity.copy();
+        // Today's NBT in a data pack's config: items, equipment, attributes, riders.
+        NBTTagCompound tag = com.exiledradio.backportcore.mcfunction.nbt.EntityNbt.toLegacy(this.entity);
         tag.setString("id", id.toString());
         return EntityList.createEntityFromNBT(tag, world);
+    }
+
+    /** The entity's {@code Passengers}, and theirs, on the mob once it is in the world. The spawner doesn't count them. */
+    void spawnRiders(Entity mount) {
+        if (this.entity.hasKey("Passengers", 9)) {
+            ride(mount, com.exiledradio.backportcore.mcfunction.nbt.EntityNbt.toLegacy(this.entity));
+        }
+    }
+
+    private static void ride(Entity mount, NBTTagCompound legacy) {
+        net.minecraft.nbt.NBTTagList riders = legacy.getTagList("Passengers", 10);
+        for (int i = 0; i < riders.tagCount(); i++) {
+            NBTTagCompound tag = riders.getCompoundTagAt(i);
+            Entity rider = EntityList.createEntityFromNBT(tag, mount.world);
+            if (rider == null) {
+                continue;
+            }
+            rider.setLocationAndAngles(mount.posX, mount.posY, mount.posZ, mount.rotationYaw, 0.0F);
+            if (mount.world.spawnEntity(rider)) {
+                rider.startRiding(mount, true);
+                ride(rider, tag);
+            }
+        }
     }
 
     boolean lightAllows(World world, BlockPos pos) {

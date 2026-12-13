@@ -91,6 +91,7 @@ public final class TrialPacksSelfTest implements SelfTest {
             checks(c);
             api(c);
             spawner(c);
+            dataPack(c);
             ominousTable(c);
             vault(c);
             chamber(c);
@@ -188,7 +189,7 @@ public final class TrialPacksSelfTest implements SelfTest {
         tag.setString("normal_config", NS + ":broken/normal");
         tag.setString("ominous_config", NS + ":broken/ominous");
         te.readFromNBT(tag);
-        c.ok(te.normalConfig() == SpawnerConfig.DEFAULT, "a spawner naming a broken config loads with the default");
+        c.ok((NS + ":broken/normal").equals(te.writeToNBT(new NBTTagCompound()).getString("normal_config")), "a spawner naming a broken config loads, keeping the name");
         c.ok(SpawnerConfig.named(KNIGHT) != null && SpawnerConfig.named(KNIGHT_OMINOUS) != null, "the custom configs load");
     }
 
@@ -243,6 +244,64 @@ public final class TrialPacksSelfTest implements SelfTest {
             t++;
         }
         return t;
+    }
+
+    /** A data pack's own trial_spawner files, in today's NBT; and a spawner whose pack is missing keeps its name. */
+    private void dataPack(Check c) throws Exception {
+        File pack = new File(com.exiledradio.backportcore.datapack.PackRepository.globalFolder(), "trialselftest");
+        String id = "trialselftest:silverfish/normal";
+        try {
+            c.ok(SpawnerConfig.named(id) == null, "no such config before the pack");
+            com.google.common.io.Files.createParentDirs(new File(pack, "data/trialselftest/trial_spawner/silverfish/normal.json"));
+            com.google.common.io.Files.write("{\"pack\": {\"pack_format\": 94, \"min_format\": 94, \"max_format\": 200, \"description\": \"t\"}}",
+                    new File(pack, "pack.mcmeta"), StandardCharsets.UTF_8);
+            com.google.common.io.Files.write(("{'spawn_range': 3, 'total_mobs': 1, 'simultaneous_mobs': 1, 'ticks_between_spawn': 20,"
+                    + "'spawn_potentials': [{'weight': 1, 'data': {'entity': {'id': 'silverfish', 'Health': 30.0,"
+                    + "'attributes': [{'id': 'max_health', 'base': 30.0}], 'Passengers': [{'id': 'minecraft:silverfish', 'Tags': ['rider']}]}}}]}")
+                    .replace('\'', '"'), new File(pack, "data/trialselftest/trial_spawner/silverfish/normal.json"), StandardCharsets.UTF_8);
+            com.exiledradio.backportcore.structure.DataPacks.scanDropIns();
+            c.ok(SpawnerConfig.named(id) != null, "a data pack's trial_spawner file is found");
+            NBTTagCompound tag = new NBTTagCompound();
+            tag.setString("normal_config", id);
+            tag.setString("ominous_config", id);
+            BlockPos pos = c.area().add(8, 0, 20);
+            c.world.setBlockState(pos, TrialContent.trialSpawner.getDefaultState(), 3);
+            TileEntityTrialSpawner te = (TileEntityTrialSpawner) c.world.getTileEntity(pos);
+            NBTTagCompound full = te.writeToNBT(new NBTTagCompound());
+            full.merge(tag);
+            te.readFromNBT(full);
+            te.overridePeacefulAndMobSpawnRule();
+            EntityPlayerMP player = Players.real(c.world, "packtrialist2");
+            player.setPosition(pos.getX() + 3.5, pos.getY(), pos.getZ() + 0.5);
+            te.onlySelectPlayers(Collections.singletonList(player));
+            long t = 6000000L;
+            Entity mob = null;
+            for (int i = 0; i < 400 && mob == null; i++) {
+                c.world.getWorldInfo().setWorldTotalTime(++t);
+                te.update();
+                for (UUID u : te.currentMobs()) {
+                    mob = c.world.getEntityFromUuid(u);
+                }
+            }
+            c.ok(mob instanceof net.minecraft.entity.monster.EntitySilverfish, "the spawner spawns the pack's silverfish: " + mob);
+            if (mob != null) {
+                c.eq(30.0F, ((net.minecraft.entity.EntityLivingBase) mob).getMaxHealth(), "with the pack's max_health");
+                c.ok(mob.getPassengers().size() == 1 && mob.getPassengers().get(0).getTags().contains("rider"), "and its rider");
+                for (Entity rider : mob.getPassengers()) {
+                    rider.setDead();
+                }
+                mob.setDead();
+            }
+            c.world.setBlockToAir(pos);
+        } finally {
+            deleteTree(pack);
+            com.exiledradio.backportcore.structure.DataPacks.scanDropIns();
+        }
+        TileEntityTrialSpawner lost = new TileEntityTrialSpawner();
+        NBTTagCompound named = new NBTTagCompound();
+        named.setString("normal_config", id);
+        lost.readFromNBT(named);
+        c.eq(id, lost.writeToNBT(new NBTTagCompound()).getString("normal_config"), "without the pack, the spawner keeps its config's name");
     }
 
     private void spawner(Check c) {

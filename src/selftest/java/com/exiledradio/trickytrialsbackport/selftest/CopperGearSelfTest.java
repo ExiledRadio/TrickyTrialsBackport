@@ -64,6 +64,7 @@ public final class CopperGearSelfTest implements SelfTest {
         smelting(c);
         BlockPos area = c.area();
         blocks(c, area);
+        water(c, area);
         waxing(c, area);
         aging(c, area);
         mobs(c);
@@ -221,6 +222,35 @@ public final class CopperGearSelfTest implements SelfTest {
 
     private static void click(FakePlayer player, BlockPos pos) {
         MinecraftForge.EVENT_BUS.post(new PlayerInteractEvent.RightClickBlock(player, EnumHand.MAIN_HAND, pos, EnumFacing.UP, new Vec3d(pos)));
+    }
+
+    /** Every block of ours that has {@code waterlogged} in 26.3 and went without: it holds a source and keeps it. */
+    private void water(Check c, BlockPos area) {
+        BlockPos pos = area.add(18, 1, 2);
+        c.fill(pos.add(-1, -1, -1), pos.add(1, 1, 1), Blocks.GLASS.getDefaultState());
+        java.util.List<Block> wet = new java.util.ArrayList<Block>();
+        for (int stage = 0; stage < 4; stage++) {
+            for (boolean waxed : new boolean[] {false, true}) {
+                for (String shape : CopperGearContent.SHAPES) {
+                    wet.add(block(CopperGearContent.name(shape, stage, waxed)));
+                }
+            }
+        }
+        for (String name : new String[] {"pale_oak_leaves", "resin_clump", "resin_clump_up"}) {
+            wet.add(block(name));
+        }
+        for (Block b : wet) {
+            c.world.setBlockState(pos, Blocks.WATER.getDefaultState(), 2);
+            IBlockState s = b instanceof com.exiledradio.trickytrialsbackport.resin.BlockResinClump
+                    ? com.exiledradio.trickytrialsbackport.resin.BlockResinClump.of(b.getRegistryName().getPath().endsWith("up") ? 2 : 4)
+                    : b.getDefaultState();
+            com.exiledradio.backportcore.waterlog.Waterlogging.placeKeepingWater(c.world, pos, s, 3);
+            c.ok(c.world.getBlockState(pos).getBlock() == s.getBlock()
+                    && com.exiledradio.backportcore.waterlog.Waterlogging.hasWaterSource(c.world, pos), b.getRegistryName() + " holds water");
+        }
+        c.world.setBlockState(pos, Blocks.WATER.getDefaultState(), 2);
+        c.ok(com.exiledradio.trickytrialsbackport.resin.BlockResinClump.canAdd(c.world, pos, EnumFacing.DOWN), "resin can be placed in water");
+        c.fill(pos.add(-1, -1, -1), pos.add(1, 1, 1), Blocks.AIR.getDefaultState());
     }
 
     private void blocks(Check c, BlockPos area) {
