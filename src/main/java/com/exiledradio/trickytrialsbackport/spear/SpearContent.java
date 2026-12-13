@@ -156,8 +156,18 @@ public final class SpearContent {
         recipe(event, SpearTier.IRON, "ingotIron");
         recipe(event, SpearTier.GOLD, "ingotGold");
         recipe(event, SpearTier.DIAMOND, "gemDiamond");
+        nugget(SPEARS.get(SpearTier.COPPER), com.exiledradio.trickytrialsbackport.coppergear.CopperGearContent.nugget);
+        nugget(SPEARS.get(SpearTier.IRON), Items.IRON_NUGGET);
+        nugget(SPEARS.get(SpearTier.GOLD), Items.GOLD_NUGGET);
         // 1.21.11's netherite_spear_smithing; Core's table finds it when a netherite mod and a smithing table exist.
         SmithingUpgrades.add(SPEARS.get(SpearTier.DIAMOND), null, new ItemStack(SPEARS.get(SpearTier.NETHERITE)), TrickyTrialsBackport.MOD_ID);
+    }
+
+    /** 1.21.11's {@code <metal>_nugget_from_smelting}: metal gear, worn or not, smelts to one nugget (0.1 experience). */
+    public static void nugget(Item gear, Item nugget) {
+        if (gear != null && nugget != null) {
+            net.minecraftforge.fml.common.registry.GameRegistry.addSmelting(gear, new ItemStack(nugget), 0.1F);
+        }
     }
 
     /** 1.21.11's spear recipe: the material top right, two sticks down to the bottom left. */

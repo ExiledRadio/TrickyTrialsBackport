@@ -170,6 +170,9 @@ public final class NautilusSelfTest implements SelfTest {
                 c.ok(!item.isDamageable(), tier.itemName + " has no durability");
             }
         }
+        SpearsSelfTest.smelts(c, NautilusContent.ARMOR.get(NautilusArmorTier.COPPER), com.exiledradio.trickytrialsbackport.coppergear.CopperGearContent.nugget);
+        SpearsSelfTest.smelts(c, NautilusContent.ARMOR.get(NautilusArmorTier.IRON), net.minecraft.init.Items.IRON_NUGGET);
+        SpearsSelfTest.smelts(c, NautilusContent.ARMOR.get(NautilusArmorTier.GOLDEN), net.minecraft.init.Items.GOLD_NUGGET);
         c.eq(4, NautilusArmorTier.COPPER.protection, "copper 4");
         c.eq(5, NautilusArmorTier.IRON.protection, "iron 5");
         c.eq(7, NautilusArmorTier.GOLDEN.protection, "gold 7");

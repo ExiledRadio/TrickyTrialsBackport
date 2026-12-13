@@ -193,6 +193,9 @@ public final class NautilusContent {
             Entity e = world.getEntityByID(pos.getX());
             return e instanceof EntityAbstractNautilus ? new ContainerNautilus(player.inventory, (EntityAbstractNautilus) e) : null;
         });
+        com.exiledradio.trickytrialsbackport.spear.SpearContent.nugget(ARMOR.get(NautilusArmorTier.COPPER), com.exiledradio.trickytrialsbackport.coppergear.CopperGearContent.nugget);
+        com.exiledradio.trickytrialsbackport.spear.SpearContent.nugget(ARMOR.get(NautilusArmorTier.IRON), net.minecraft.init.Items.IRON_NUGGET);
+        com.exiledradio.trickytrialsbackport.spear.SpearContent.nugget(ARMOR.get(NautilusArmorTier.GOLDEN), net.minecraft.init.Items.GOLD_NUGGET);
     }
 
     /** From post-init, once every mod's biomes exist. */

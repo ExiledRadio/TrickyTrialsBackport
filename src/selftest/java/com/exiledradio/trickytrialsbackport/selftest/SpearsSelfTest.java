@@ -211,7 +211,21 @@ public final class SpearsSelfTest implements SelfTest {
                 + (ready[0] - idle[0]) / d);
     }
 
+    /** New and worn gear smelts to one nugget. */
+    static void smelts(Check c, Item gear, Item nugget) {
+        for (int damage = 0; damage < (gear.isDamageable() ? 2 : 1); damage++) {
+            ItemStack out = net.minecraft.item.crafting.FurnaceRecipes.instance().getSmeltingResult(new ItemStack(gear, 1, damage * 5));
+            c.ok(nugget != null && out.getItem() == nugget && out.getCount() == 1, gear.getRegistryName() + " smelts to a nugget, got " + out);
+        }
+    }
+
     private void recipes(Check c) {
+        smelts(c, spear(SpearTier.IRON), Items.IRON_NUGGET);
+        smelts(c, spear(SpearTier.GOLD), Items.GOLD_NUGGET);
+        smelts(c, spear(SpearTier.COPPER), com.exiledradio.trickytrialsbackport.coppergear.CopperGearContent.nugget);
+        for (SpearTier t : new SpearTier[] {SpearTier.WOOD, SpearTier.STONE, SpearTier.DIAMOND, SpearTier.NETHERITE}) {
+            c.ok(net.minecraft.item.crafting.FurnaceRecipes.instance().getSmeltingResult(new ItemStack(spear(t))).isEmpty(), t.itemName + " does not smelt");
+        }
         ItemStack e = ItemStack.EMPTY;
         ItemStack stick = new ItemStack(Items.STICK);
         Object[][] mats = {{SpearTier.WOOD, new ItemStack(Blocks.PLANKS, 1, 2)}, {SpearTier.STONE, new ItemStack(Blocks.COBBLESTONE)},
