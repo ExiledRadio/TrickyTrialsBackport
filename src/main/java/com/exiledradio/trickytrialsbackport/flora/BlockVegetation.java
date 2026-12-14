@@ -190,4 +190,13 @@ public class BlockVegetation extends BlockBush {
         }
         return list;
     }
+
+    /**
+     * 1.12.2's plants check the ground under them at random too; today's only when a neighbor changes, so what a
+     * structure put on another block (petals on a village path) stays.
+     */
+    @Override
+    public void updateTick(World world, BlockPos pos, IBlockState state, Random rand) {
+        // nothing
+    }
 }
