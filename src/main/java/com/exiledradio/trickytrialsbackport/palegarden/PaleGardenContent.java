@@ -156,7 +156,7 @@ public final class PaleGardenContent {
         if (!enabled()) {
             return;
         }
-        set = WoodSet.tree(PALE_OAK).sign(SignTile.class, SignTile::new).build(Content.WOOD);
+        set = WoodSet.tree(PALE_OAK).waterloggable().sign(SignTile.class, SignTile::new).build(Content.WOOD);
         set.registerBlocks(event.getRegistry());
         leaves = Content.block(event.getRegistry(), "pale_oak_leaves", new BlockPaleOakLeaves(), "hoe");
         Content.ignoreProperties(leaves, BlockPaleOakLeaves.CHECK_DECAY, BlockPaleOakLeaves.DECAYABLE);

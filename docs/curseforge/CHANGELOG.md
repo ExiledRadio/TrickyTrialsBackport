@@ -9,6 +9,8 @@
 *   Fixed: trial spawners from data packs were empty. Ones already generated stay empty.
 *   **Camel husk**, with Trails & Tales Backport installed: 1 in 10 husks that spawn naturally in the desert rides one, with an iron spear and a parched archer behind. It charges at its target. Defeat the riders and the camel husk can be saddled and ridden; it eats rabbit's feet. A husk riding one can drop a rabbit's foot. Comes with a spawn egg. Turn off its spawning with `mounts.camelHuskSpawn`.
 *   The camel husk needs the Trails & Tales Backport version released with this one. Without it, or with an older one, everything else works as before.
+*   Pale oak trapdoors, fences, stairs and slabs hold water.
+*   Plants that a data pack's structure puts on other blocks no longer drop as items.
 
 # 1.3.1
 
