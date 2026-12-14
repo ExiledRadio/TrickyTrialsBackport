@@ -85,7 +85,8 @@ public final class ChamberShell {
         if (terrainEncapsulates == null) {
             boolean found;
             try {
-                Class.forName("com.exiledradio.cavesandcliffsbackport.terrain.Beardifier", false, ChamberShell.class.getClassLoader())
+                // In terrain.core: looked for in terrain until 1.3.1, so the shell was built a second time, by hand.
+                Class.forName("com.exiledradio.cavesandcliffsbackport.terrain.core.Beardifier", false, ChamberShell.class.getClassLoader())
                         .getField("ENCAPSULATE");
                 found = true;
             } catch (ReflectiveOperationException | LinkageError e) {

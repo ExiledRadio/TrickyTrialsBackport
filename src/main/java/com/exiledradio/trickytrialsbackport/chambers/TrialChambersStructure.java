@@ -306,6 +306,9 @@ public final class TrialChambersStructure extends ScatteredStructure {
 
     /** @return whether the layout starting in this chunk would break through the ground even moved down ({@link #bury}) */
     public static boolean exposed(World world, int chunkX, int chunkZ) {
+        if (todaysTerrain(world)) {
+            return false;
+        }
         Random random = StructureRandoms.start(world.getSeed(), chunkX, chunkZ);
         ChamberLayout.Stub stub = ChamberLayout.stub(world.getSeed(), chunkX, chunkZ, random);
         if (stub == null) {
@@ -345,9 +348,18 @@ public final class TrialChambersStructure extends ScatteredStructure {
         }
     }
 
+    /**
+     * @return true where the ground is today's and wraps the chambers itself (a data pack's world, or Caves &amp;
+     *         Cliffs' 1.18 terrain with its whole depth): they lie where today's do, and nothing is moved or refused, as
+     *         1.21 asks the ground nothing. Asking it there took up to 0.7 s a layout on the server thread.
+     */
+    static boolean todaysTerrain(World world) {
+        return extended(world) && (com.exiledradio.backportcore.worldgen.pack.host.PackWorlds.makes(world)
+                || ChamberShell.terrainEncapsulates(world));
+    }
+
     private static int[] fit(World world, int chunkX, int chunkZ, List<ChamberPiece> pieces, int dy) {
-        if (extended(world) && com.exiledradio.backportcore.worldgen.pack.host.PackWorlds.makes(world)) {
-            // A data pack's world has today's depth and ground: the chambers lie where today's do.
+        if (todaysTerrain(world)) {
             return new int[] {0, 0};
         }
         int[] fit = FITS.cached(world, chunkX, chunkZ);

@@ -1,6 +1,7 @@
 # 1.3.1
 
 *   Copper, iron and golden spears and nautilus armor smelt to a nugget, as in 1.21.11.
+*   Trial chambers in Caves & Cliffs' 1.18 worlds and in worlds made by data packs lie where the seed puts them: their ground is sealed as 1.21 does, without moving the layout. Land not explored yet can get its chambers at another height. This also takes about half the time when new land is made.
 
 # 1.3.0
 
