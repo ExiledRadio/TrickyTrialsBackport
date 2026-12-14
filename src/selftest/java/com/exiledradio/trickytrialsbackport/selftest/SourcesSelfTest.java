@@ -24,6 +24,7 @@ import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.world.NextTickListEntry;
 import net.minecraft.world.gen.structure.StructureBoundingBox;
 import net.minecraft.world.storage.loot.LootContext;
 import net.minecraft.world.storage.loot.LootEntry;
@@ -37,6 +38,7 @@ import net.minecraft.world.storage.loot.conditions.LootCondition;
 import net.minecraft.world.storage.loot.functions.LootFunction;
 import net.minecraftforge.event.ForgeEventFactory;
 
+import java.util.List;
 import java.util.Random;
 
 /**
@@ -297,7 +299,15 @@ public final class SourcesSelfTest implements SelfTest {
         c.world.setBlockState(pos.down(), Blocks.GRASS.getDefaultState());
         PaleGardenContent.biome.plantFlower(c.world, new Random(7L), pos);
         c.eq(PaleGardenContent.closedEyeblossom, c.world.getBlockState(pos).getBlock(), "a pale garden's bone meal flower is a closed eyeblossom");
-        c.ok(c.world.isUpdateScheduled(pos, PaleGardenContent.closedEyeblossom), "with a tick scheduled, to open at night");
+        // Not isUpdateScheduled: it asks a hash set, and with this many ticks waiting Java can miss an entry that is there.
+        boolean scheduled = false;
+        List<NextTickListEntry> ticks = c.world.getPendingBlockUpdates(new StructureBoundingBox(pos, pos.add(1, 1, 1)), false);
+        if (ticks != null) {
+            for (NextTickListEntry tick : ticks) {
+                scheduled |= tick.position.equals(pos) && tick.getBlock() == PaleGardenContent.closedEyeblossom;
+            }
+        }
+        c.ok(scheduled, "with a tick scheduled, to open at night");
         c.world.setBlockToAir(pos);
     }
 }
