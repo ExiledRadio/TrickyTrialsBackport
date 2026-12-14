@@ -1,16 +1,20 @@
-# Next version
+# 1.4.0
 
-*   Fixed: copper bars, copper chains, copper lanterns, pale oak leaves and resin clumps can be waterlogged.
-*   Lunge uses current Java's id, `minecraft:lunge`, as the other enchantments do. Spears in existing worlds keep it.
-*   Enchanted books show this mod in JEI, so `@tricky` finds them (needs Backport Core 1.9.0). Commands still use `minecraft:`.
-*   Fixed: Village & Pillage's weaponsmith chests never held spears.
-*   Data packs' structures and `/place feature` can grow pale oaks with a creaking heart (`minecraft:pale_oak_creaking`).
-*   Fixed: paintings from data packs showed translation keys instead of their title and author.
-*   Fixed: trial spawners from data packs were empty. Ones already generated stay empty.
-*   **Camel husk**, with Trails & Tales Backport installed: 1 in 10 husks that spawn naturally in the desert rides one, with an iron spear and a parched archer behind. It charges at its target. Defeat the riders and the camel husk can be saddled and ridden; it eats rabbit's feet. A husk riding one can drop a rabbit's foot. Comes with a spawn egg. Turn off its spawning with `mounts.camelHuskSpawn`.
-*   The camel husk needs the Trails & Tales Backport version released with this one. Without it, or with an older one, everything else works as before.
-*   Pale oak trapdoors, fences, stairs and slabs hold water.
-*   Plants that a data pack's structure puts on other blocks no longer drop as items.
+*   **Camel husk**: 1 in 10 husks that spawn naturally in the desert rides one, with an iron spear and a parched archer behind. It charges at its target. Defeat the riders and you can saddle and ride it. It eats rabbit's feet. Comes with a spawn egg. Setting: `mounts.camelHuskSpawn` (on).
+*   The camel husk needs Trails & Tales Backport 1.3.0. Everything else works without it.
+*   Data packs can add paintings and pig, cow and chicken variants, replace trial chamber loot, set up trial spawners, and grow pale oaks with a creaking heart.
+*   Data pack advancements can test for the crafter, spears and wind charges.
+*   Copper, iron and golden spears and nautilus armor smelt to a nugget.
+*   Copper doors count as wooden doors for mobs: zombies break them on Hard, and villagers open them with Village & Pillage Backport 2.10.0.
+*   Trial chambers in Caves & Cliffs' 1.18 terrain lie where 1.21 puts them for the seed, and take about half the time to generate. New chunks only.
+*   Lunge uses current Java's id, `minecraft:lunge`. Spears in existing worlds keep it.
+*   Copper bars, chains and lanterns, resin clumps, and pale oak leaves, stairs, slabs, fences and trapdoors can be waterlogged.
+*   **Mo' Bends**: a spear in third person is held, lowered and thrust as it is without Mo' Bends. Before, the arm made an eating motion while charging.
+*   With Item My Hold - Reforged, a resource pack's 3D mace is held the way the pack sets it.
+*   Fixed: spears were missing from Village & Pillage's weaponsmith chests and Nether Update's bastion treasure.
+*   Fixed: plants that a data pack's structure put on other blocks dropped as items. New chunks only.
+*   Fixed: trial spawners in data packs' structures were empty. New chunks only: ones already generated stay empty.
+*   Needs Backport Core 1.9.0 or later.
 
 # 1.3.1
 
