@@ -3,6 +3,8 @@ package com.exiledradio.trickytrialsbackport.decor;
 import com.exiledradio.backportcore.datapack.registry.PaintingVariants;
 import com.exiledradio.trickytrialsbackport.TrickyTrialsBackport;
 
+import com.google.gson.JsonElement;
+
 import net.minecraft.util.ResourceLocation;
 
 import javax.annotation.Nullable;
@@ -36,14 +38,21 @@ public final class Paintings {
         public final int index;
         /** The picture's texture. */
         public final ResourceLocation texture;
+        /** Its title and author as its file writes them (text components), or null where it writes none. */
+        @Nullable
+        public final JsonElement title;
+        @Nullable
+        public final JsonElement author;
 
-        Variant(String id, int width, int height, int index, ResourceLocation texture) {
+        Variant(String id, int width, int height, int index, ResourceLocation texture, @Nullable JsonElement title, @Nullable JsonElement author) {
             this.id = id;
             this.name = id.startsWith("minecraft:") ? id.substring("minecraft:".length()) : id;
             this.width = width;
             this.height = height;
             this.index = index;
             this.texture = texture;
+            this.title = title;
+            this.author = author;
         }
 
         public int area() {
@@ -100,7 +109,7 @@ public final class Paintings {
                     continue;
                 }
                 PaintingVariants.Variant v = e.getValue();
-                out.add(new Variant(e.getKey(), v.width, v.height, out.size(), texture(v)));
+                out.add(new Variant(e.getKey(), v.width, v.height, out.size(), texture(v), v.title, v.author));
             }
             all = Collections.unmodifiableList(out);
         }
