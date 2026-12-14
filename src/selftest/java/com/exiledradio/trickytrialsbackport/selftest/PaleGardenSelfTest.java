@@ -677,5 +677,24 @@ public final class PaleGardenSelfTest implements SelfTest {
         c.world.setBlockState(ground, Blocks.STONE.getDefaultState(), 2);
         f.place(c.world, ground.up(), new java.util.Random(3L), new com.google.gson.JsonPrimitive(id));
         c.ok(c.world.isAirBlock(ground.up()), id + " places nothing where a sapling could not stand (stone)");
+        // Data packs' pale_oak_creaking: the tree with a creaking heart in its trunk.
+        String creaking = "minecraft:pale_oak_creaking";
+        com.exiledradio.backportcore.structure.JigsawPools.FeaturePlacer tree = com.exiledradio.backportcore.structure.JigsawPools.placer(creaking);
+        if (!c.ok(tree != null, creaking + " has a placer")) {
+            return;
+        }
+        int logs = 0, hearts = 0;
+        for (long seed = 1; seed <= 8; seed++) {
+            for (BlockPos p : BlockPos.getAllInBox(ground.add(-8, 0, -8), ground.add(8, 24, 8))) {
+                c.world.setBlockState(p, p.getY() == 80 ? Blocks.GRASS.getDefaultState() : Blocks.AIR.getDefaultState(), 2);
+            }
+            tree.place(c.world, ground.up(), new java.util.Random(seed), new com.google.gson.JsonPrimitive(creaking));
+            for (BlockPos p : BlockPos.getAllInBox(ground.add(-8, 1, -8), ground.add(8, 24, 8))) {
+                net.minecraft.block.Block b = c.world.getBlockState(p).getBlock();
+                logs += b == PaleGardenContent.set.log ? 1 : 0;
+                hearts += b == PaleGardenContent.creakingHeart ? 1 : 0;
+            }
+        }
+        c.ok(logs > 0 && hearts > 0, creaking + " grows pale oaks with creaking hearts (" + logs + " logs, " + hearts + " hearts in 8)");
     }
 }

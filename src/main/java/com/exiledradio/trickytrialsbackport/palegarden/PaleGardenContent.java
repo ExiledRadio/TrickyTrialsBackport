@@ -104,6 +104,11 @@ public final class PaleGardenContent {
                     PaleGardenFeatures.tree(world, random, pos, PaleGardenFeatures.TreeKind.PALE_OAK);
                 }
             });
+            // The configured trees by name, which data packs' pools and /place feature use: no sapling check, as today.
+            JigsawPools.feature("minecraft:pale_oak", (world, pos, random, feature) ->
+                    PaleGardenFeatures.tree(world, random, pos, PaleGardenFeatures.TreeKind.PALE_OAK));
+            JigsawPools.feature("minecraft:pale_oak_creaking", (world, pos, random, feature) ->
+                    PaleGardenFeatures.tree(world, random, pos, PaleGardenFeatures.TreeKind.CREAKING));
         }
     }
 

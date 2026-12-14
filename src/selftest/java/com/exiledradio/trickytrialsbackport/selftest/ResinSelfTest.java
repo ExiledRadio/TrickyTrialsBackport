@@ -186,12 +186,13 @@ public final class ResinSelfTest implements SelfTest {
         player.getHeldItem(EnumHand.MAIN_HAND).onItemUse(player, c.world, wall, EnumHand.MAIN_HAND, EnumFacing.SOUTH, 0.5F, 0.5F, 1.0F);
         c.eq(1 << EnumFacing.NORTH.getIndex(), BlockResinClump.faces(c.world.getBlockState(wall.south())), "clump on a wall's south side");
 
-        // Nothing to hold: no clump in mid-air, and none in water.
+        // Nothing to hold: no clump in mid-air, and one in water.
         c.ok(ItemResinClump.addTarget(c.world, area.add(20, 20, 20), EnumFacing.UP, player) == null, "no clump in mid-air");
         BlockPos pool = area.add(16, 1, 4);
         c.world.setBlockState(pool.down(), Blocks.STONE.getDefaultState());
         c.world.setBlockState(pool, Blocks.WATER.getDefaultState());
-        c.ok(ItemResinClump.addTarget(c.world, pool.down(), EnumFacing.UP, player) == null, "no clump in water (not waterloggable yet)");
+        Object[] inPool = ItemResinClump.addTarget(c.world, pool.down(), EnumFacing.UP, player);
+        c.ok(inPool != null && pool.equals(inPool[0]) && inPool[1] == EnumFacing.DOWN, "a clump goes in water, on the floor under it");
 
         // Breaking: one clump per face, by hand.
         EntityPlayerMP real = Players.real(c.world, "resin");
