@@ -107,7 +107,7 @@ public final class ChambersContent {
         MapGenStructureIO.registerStructureComponent(ChamberPiece.class, "TTB_TrialChambersPiece");
         ScatteredStructure.register(Structures.TRIAL_CHAMBERS,
                 // Never in superflat (Core gates it too; a 1.12 preset has no option for trial chambers).
-                world -> generates() && world.provider.getDimension() == 0 && FlatWorlds.structure(world, Structures.TRIAL_CHAMBERS)
+                world -> generates() && (world.provider.getDimension() == 0 || com.exiledradio.backportcore.worldgen.pack.host.PackWorlds.makes(world)) && FlatWorlds.structure(world, Structures.TRIAL_CHAMBERS)
                         ? new TrialChambersStructure() : null);
         StructureLocate.scattered("minecraft:trial_chambers", Structures.TRIAL_CHAMBERS, null, "minecraft:trial_chambers");
         ExplorerMap.init();
