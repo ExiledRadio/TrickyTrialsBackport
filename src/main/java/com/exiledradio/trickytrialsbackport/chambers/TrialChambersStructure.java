@@ -346,6 +346,10 @@ public final class TrialChambersStructure extends ScatteredStructure {
     }
 
     private static int[] fit(World world, int chunkX, int chunkZ, List<ChamberPiece> pieces, int dy) {
+        if (extended(world) && com.exiledradio.backportcore.worldgen.pack.host.PackWorlds.makes(world)) {
+            // A data pack's world has today's depth and ground: the chambers lie where today's do.
+            return new int[] {0, 0};
+        }
         int[] fit = FITS.cached(world, chunkX, chunkZ);
         if (fit == null) {
             fit = bury(world, pieces, dy);
@@ -450,7 +454,10 @@ public final class TrialChambersStructure extends ScatteredStructure {
 
         Start(World world, int chunkX, int chunkZ) {
             super(chunkX, chunkZ);
-            this.components.addAll(layout(world, chunkX, chunkZ));
+            // A data pack's world decides itself where they start; one that begins at y 0 may have no room for them there.
+            if (extended(world) || !com.exiledradio.backportcore.worldgen.pack.host.PackWorlds.makes(world) || !exposed(world, chunkX, chunkZ)) {
+                this.components.addAll(layout(world, chunkX, chunkZ));
+            }
             updateBoundingBox();
         }
 
@@ -461,9 +468,13 @@ public final class TrialChambersStructure extends ScatteredStructure {
                     box.maxX, Math.max(box.maxY, WorldHeights.maxYExclusive(world) - 1), box.maxZ);
             try (AutoCloseable full = WorldHeights.enterFullHeight()) {
                 QuietGen.run(world, () -> {
+                    // A data pack's terrain has the rock around them already.
+                    boolean wrapped = com.exiledradio.backportcore.worldgen.pack.host.PackWorlds.makes(world);
                     // 1.12.2's terrain got the shell in its primer (ChamberShell.PrimerShell); a 1.18 terrain that
                     // does not encapsulate gets it here, before the pieces.
-                    if (ChamberShell.modern(world) && !ChamberShell.terrainEncapsulates(world)) {
+                    if (wrapped) {
+                        // nothing to add
+                    } else if (ChamberShell.modern(world) && !ChamberShell.terrainEncapsulates(world)) {
                         // Under the ground only: the chambers are buried (bury), and where the terrain differs a
                         // little from its prediction the rock would stand in the sea as a bare island.
                         ChamberShell.wrap(world, this.components, chunk, true);
