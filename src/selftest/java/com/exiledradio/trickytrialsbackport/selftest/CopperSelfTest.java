@@ -336,6 +336,12 @@ public final class CopperSelfTest implements SelfTest {
         Item[] doors = {Items.OAK_DOOR, Items.IRON_DOOR, ForgeRegistries.ITEMS.getValue(Content.id("pale_oak_door")),
                 ForgeRegistries.ITEMS.getValue(Content.id("copper_door")), ForgeRegistries.ITEMS.getValue(Content.id("oxidized_copper_door")),
                 ForgeRegistries.ITEMS.getValue(Content.id("waxed_copper_door"))};
+        // P25 patches a class of Fluidlogged API that loads when water first flows; load it here, as other tests did before.
+        try {
+            Class.forName("git.jbredwards.fluidlogged_api.mod.common.fluid.util.ISpecializedFluidNeighborInfo$Vanilla");
+        } catch (ClassNotFoundException | LinkageError e) {
+            // Without Fluidlogged API the patch has nothing to do.
+        }
         c.ok(com.exiledradio.trickytrialsbackport.asm.DoorWaterTransformer.applied, "P25 applied (Fluidlogged API's flow)");
         BlockPos floor = Pools.pool(c, 2);
         FakePlayer player = c.player("water doors", floor.up());

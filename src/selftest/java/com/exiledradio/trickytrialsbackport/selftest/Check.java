@@ -95,6 +95,8 @@ public final class Check {
                 }
             }
         }
+        // The world is kept between runs: drop block ticks an earlier run left scheduled here.
+        this.world.getPendingBlockUpdates(new net.minecraft.world.gen.structure.StructureBoundingBox(x, 0, z, x + 32, 256, z + 32), true);
         return corner;
     }
 
