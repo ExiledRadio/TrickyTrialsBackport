@@ -11,7 +11,6 @@
 *   The camel husk needs the Trails & Tales Backport version released with this one. Without it, or with an older one, everything else works as before.
 *   Pale oak trapdoors, fences, stairs and slabs hold water.
 *   Plants that a data pack's structure puts on other blocks no longer drop as items.
-*   **1.21's sounds**: grass is much quieter, gravel about half as loud, and chests, pistons, sand and anvils are quieter too. Chests are heard from 12 blocks. Guardians are much louder, as in current Java, and a thrown eye of ender is louder. Rain is heard from no farther than Weather Effect Radius. Taking a lead off has a sound, Thorns is heard when it hits back, and an angry zombie horse neighs. Water and lava follow the Ambient slider. Needs Backport Core 1.9.0. Switch: Newer Sounds, in Core's Look and Feel settings (on).
 
 # 1.3.1
 
