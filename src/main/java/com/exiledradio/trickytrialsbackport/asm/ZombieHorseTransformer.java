@@ -23,7 +23,8 @@ import org.objectweb.asm.tree.VarInsnNode;
  * {@code processInteract} gets, at the head, {@code switch (MountsHooks.zombieHorseInteract(this, player, hand))}: 1
  * returns true, 2 returns false, 0 runs 1.12.2's body. A fourth new override, {@code onInitialSpawn(difficulty, data)},
  * runs {@code AbstractHorse}'s and returns {@code MountsHooks.zombieHorseInitialSpawn(this, ageBefore, result)}, which
- * undoes 1.12.2's one-in-five baby. Every hook answers 1.12.2's way while {@code mounts.zombieHorses} is off (false,
+ * undoes 1.12.2's one-in-five baby. A fifth, {@code getAngrySound()}, returns {@code tweaks.VanillaSounds.zombieHorseAngry()}
+ * (its own switch, Core's newer sounds). Every other hook answers 1.12.2's way while {@code mounts.zombieHorses} is off (false,
  * false, false, 0, the age 1.12.2 rolled).
  */
 public final class ZombieHorseTransformer implements IClassTransformer {
@@ -87,6 +88,7 @@ public final class ZombieHorseTransformer implements IClassTransformer {
         node.methods.add(simple(Opcodes.ACC_PROTECTED, dev ? "canDespawn" : "func_70692_ba", "()Z",
                 "zombieHorseCanDespawn", "(L" + SELF + ";)Z", 0));
         node.methods.add(initialSpawn(dev));
+        node.methods.add(angrySound(dev));
         applied = true;
         TrickyTrialsCore.LOG.info("P24a zombie horse: patched {}.", TARGET);
         return AsmUtil.write(node);
@@ -114,6 +116,23 @@ public final class ZombieHorseTransformer implements IClassTransformer {
         i.add(new MethodInsnNode(Opcodes.INVOKESTATIC, HOOKS, "zombieHorseInitialSpawn",
                 "(L" + SELF + ";ILnet/minecraft/entity/IEntityLivingData;)Lnet/minecraft/entity/IEntityLivingData;", false));
         i.add(new InsnNode(Opcodes.ARETURN));
+        return m;
+    }
+
+    /**
+     * {@code super.getAngrySound(); return VanillaSounds.zombieHorseAngry();} (the super call opens its mouth and makes it
+     * rear, and answers null, 1.12.2's silence).
+     */
+    private static MethodNode angrySound(boolean dev) {
+        String name = dev ? "getAngrySound" : "func_184785_dv";
+        String desc = "()Lnet/minecraft/util/SoundEvent;";
+        MethodNode m = new MethodNode(Opcodes.ACC_PROTECTED, name, desc, null, null);
+        m.instructions.add(new VarInsnNode(Opcodes.ALOAD, 0));
+        m.instructions.add(new MethodInsnNode(Opcodes.INVOKESPECIAL, "net/minecraft/entity/passive/AbstractHorse", name, desc, false));
+        m.instructions.add(new InsnNode(Opcodes.POP));
+        m.instructions.add(new MethodInsnNode(Opcodes.INVOKESTATIC, "com/exiledradio/trickytrialsbackport/tweaks/VanillaSounds", "zombieHorseAngry",
+                desc, false));
+        m.instructions.add(new InsnNode(Opcodes.ARETURN));
         return m;
     }
 

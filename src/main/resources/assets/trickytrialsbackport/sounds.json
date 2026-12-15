@@ -4236,5 +4236,27 @@
       }
     ],
     "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "item.lead.untied": {
+    "sounds": [
+      {
+        "name": "trickytrialsbackport:entity/leashknot/unleash1"
+      },
+      {
+        "name": "trickytrialsbackport:entity/leashknot/unleash2"
+      },
+      {
+        "name": "trickytrialsbackport:entity/leashknot/unleash3"
+      }
+    ],
+    "subtitle": "subtitles.trickytrialsbackport.item.lead.untied"
+  },
+  "entity.zombie_horse.angry": {
+    "sounds": [
+      {
+        "name": "trickytrialsbackport:mob/horse/zombie/angry"
+      }
+    ],
+    "subtitle": "subtitles.trickytrialsbackport.entity.zombie_horse.angry"
   }
 }
