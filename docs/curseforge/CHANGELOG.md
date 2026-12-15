@@ -14,6 +14,7 @@
 *   Fixed: spears were missing from Village & Pillage's weaponsmith chests and Nether Update's bastion treasure.
 *   Fixed: plants that a data pack's structure put on other blocks dropped as items. New chunks only.
 *   Fixed: trial spawners in data packs' structures were empty. New chunks only: ones already generated stay empty.
+*   1.21's sounds: grass is much quieter, gravel about half as loud, and chests, pistons, sand and anvils are quieter. Chests are heard from 12 blocks. Guardians and thrown eyes of ender are louder. Rain stays within Weather Effect Radius. Taking a lead off, Thorns hitting back and an angry zombie horse make a sound. Water and lava follow the Ambient slider. Setting: Core's Newer Sounds (on).
 *   Needs Backport Core 1.9.0 or later.
 
 # 1.3.1
