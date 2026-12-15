@@ -125,7 +125,15 @@ public final class FarmAnimals {
 
     private static void tell(Entity e, String id) {
         if (e.world instanceof WorldServer) {
-            ((WorldServer) e.world).getEntityTracker().sendToTracking(e,
+            WorldServer world = (WorldServer) e.world;
+            if (!world.getMinecraftServer().isCallingFromMinecraftThread()) {
+                // Population on another thread (Multi-Core's worldgen thread): FML's packet channel is not thread-safe,
+                // so the server thread sends it next tick, with the variant the animal has by then. A player who starts
+                // tracking it meanwhile gets it from AnimalsContent.startTracking.
+                world.addScheduledTask(() -> tell(e, variantId(e)));
+                return;
+            }
+            world.getEntityTracker().sendToTracking(e,
                     NetworkHandler.channel.getPacketFrom(new AnimalVariantMessage(e.getEntityId(), id)));
         }
     }

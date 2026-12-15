@@ -1,3 +1,7 @@
+# 1.4.1
+
+*   Fixed: with Multi-Core, animals spawning in new land could break the server's mod packets, and a cow, pig or chicken could fail to load and be lost.
+
 # 1.4.0
 
 *   **Camel husk**: 1 in 10 husks that spawn naturally in the desert rides one, with an iron spear and a parched archer behind. It charges at its target. Defeat the riders and you can saddle and ride it. It eats rabbit's feet. Comes with a spawn egg. Setting: `mounts.camelHuskSpawn` (on).

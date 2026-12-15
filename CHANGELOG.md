@@ -1,3 +1,7 @@
+# 1.4.1
+
+*   Fixed: with Multi-Core, a pig, cow or chicken given its variant while land was being generated could corrupt the server's mod packet channel, and an animal could then fail to load and be lost ("Loading entity NBT"). The variant is now sent from the server thread (`FarmAnimals.tell`).
+
 # 1.3.1
 
 *   Copper, iron and golden spears and nautilus armor smelt to a nugget, as in 1.21.11.
