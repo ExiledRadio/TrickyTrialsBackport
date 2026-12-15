@@ -1026,3 +1026,7 @@ subtitles.trickytrialsbackport.entity.camel_husk.stand=Camello disecado se levan
 subtitles.trickytrialsbackport.entity.parched.ambient=Momificado traquetea
 subtitles.trickytrialsbackport.entity.parched.death=Momificado muere
 subtitles.trickytrialsbackport.entity.parched.hurt=Momificado herido
+
+# --- sounds ---
+subtitles.trickytrialsbackport.entity.zombie_horse.angry=Caballo zombi relincha
+subtitles.trickytrialsbackport.item.lead.untied=Rienda desatada

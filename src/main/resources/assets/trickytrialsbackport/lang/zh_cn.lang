@@ -1026,3 +1026,7 @@ subtitles.trickytrialsbackport.entity.camel_husk.stand=骆驼尸壳：站起
 subtitles.trickytrialsbackport.entity.parched.ambient=焦骸：咯咯声
 subtitles.trickytrialsbackport.entity.parched.death=焦骸：死亡
 subtitles.trickytrialsbackport.entity.parched.hurt=焦骸：受伤
+
+# --- sounds ---
+subtitles.trickytrialsbackport.entity.zombie_horse.angry=僵尸马：嘶鸣
+subtitles.trickytrialsbackport.item.lead.untied=拴绳：被解开

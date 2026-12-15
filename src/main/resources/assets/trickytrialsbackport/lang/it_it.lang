@@ -1026,3 +1026,7 @@ subtitles.trickytrialsbackport.entity.camel_husk.stand=Mummifario si alza
 subtitles.trickytrialsbackport.entity.parched.ambient=Ossecco scricchiola
 subtitles.trickytrialsbackport.entity.parched.death=Ossecco muore
 subtitles.trickytrialsbackport.entity.parched.hurt=Ossecco ferito
+
+# --- sounds ---
+subtitles.trickytrialsbackport.entity.zombie_horse.angry=Cavallo zombi sbuffa
+subtitles.trickytrialsbackport.item.lead.untied=Guinzaglio slegato

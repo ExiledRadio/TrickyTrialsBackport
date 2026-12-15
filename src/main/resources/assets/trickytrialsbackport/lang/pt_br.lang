@@ -1026,3 +1026,7 @@ subtitles.trickytrialsbackport.entity.camel_husk.stand=Camelo-Cascoso levanta-se
 subtitles.trickytrialsbackport.entity.parched.ambient=Ressecado estala
 subtitles.trickytrialsbackport.entity.parched.death=Ressecado morre
 subtitles.trickytrialsbackport.entity.parched.hurt=Ressecado ferido
+
+# --- sounds ---
+subtitles.trickytrialsbackport.entity.zombie_horse.angry=Cavalo-Zumbi relincha
+subtitles.trickytrialsbackport.item.lead.untied=Laço desatado

@@ -64,6 +64,7 @@ public final class TrickyTrialsBackport {
         // The tweaks' sound events, made before the sound registry event (Forge loads event subscribers uninitialized).
         TrickyTrialsBackport.LOGGER.debug("Tweak sounds: {}", com.exiledradio.trickytrialsbackport.tweaks.Leads.SOUNDS.length);
         NetworkHandler.init();
+        com.exiledradio.trickytrialsbackport.tweaks.VanillaSounds.preInit();
         com.exiledradio.trickytrialsbackport.common.WindBurst.FALL_AFTER_WIND_CHARGE.register();
         com.exiledradio.trickytrialsbackport.trial.ModernLoot.preInit();
         com.exiledradio.trickytrialsbackport.chambers.ChambersContent.preInit();

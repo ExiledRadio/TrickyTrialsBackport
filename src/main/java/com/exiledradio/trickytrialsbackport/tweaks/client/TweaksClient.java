@@ -58,7 +58,7 @@ public final class TweaksClient {
     public static void onPlaySound(PlaySoundSourceEvent event) {
         ISound sound = event.getSound();
         if (sound.getAttenuationType() != ISound.AttenuationType.LINEAR || !isPiston(sound.getSoundLocation())
-                || !Tweaks.on(ModConfig.tweaks.quietPistons)) {
+                || !Tweaks.on(ModConfig.tweaks.quietPistons) || !com.exiledradio.backportcore.sound.ModernSounds.on()) {
             return;
         }
         try {
