@@ -1,6 +1,7 @@
 # 1.4.1
 
 *   Fixed: with Multi-Core, animals spawning in new land could break the server's mod packets, and a cow, pig or chicken could fail to load and be lost.
+*   Needs Backport Core 1.9.1 or later. The sounds are Mojang's files, so they are no longer in this jar: a chat message offers to download them from Mojang's servers.
 
 # 1.4.0
 

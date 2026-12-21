@@ -124,7 +124,7 @@ public final class LookfeelSelfTest implements SelfTest {
         }
         for (String t : new String[]{"below_and_above", "broken_clocks", "fireflies", "lilypad", "os_piano"}) {
             expected.add(ID + ":music/game/" + t);
-            check.ok(LookfeelSelfTest.class.getResource("/assets/" + ID + "/sounds/music/game/" + t + ".ogg") != null, t + ".ogg in the jar");
+            check.ok(soundListed(ID + "/music/game/" + t + ".ogg"), t + ".ogg is one Core downloads");
         }
         // Other installed family mods may add tracks of their own versions after 1.21.11; only ours and vanilla's here.
         List<String> mine = new ArrayList<String>();
@@ -164,13 +164,13 @@ public final class LookfeelSelfTest implements SelfTest {
                 "Core's ui.hud.bubble_pop registered");
         check.ok(ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation(ID, "ui.hud.bubble_pop")) == null, "no bubble pop of our own");
         for (int i = 1; i <= 4; i++) {
-            check.ok(LookfeelSelfTest.class.getResource("/assets/" + ID + "/sounds/block/spawner/break" + i + ".ogg") != null, "spawner break" + i);
+            check.ok(soundListed(ID + "/block/spawner/break" + i + ".ogg"), "spawner break" + i);
         }
         String caves = String.join("\n", read("/assets/minecraft/sounds.json"));
         check.ok(caves.contains("\"replace\": false"), "ambient.cave is added to, not replaced");
         for (int i = 20; i <= 23; i++) {
             check.ok(caves.contains(ID + ":ambient/cave/cave" + i), "cave" + i + " in ambient.cave");
-            check.ok(LookfeelSelfTest.class.getResource("/assets/" + ID + "/sounds/ambient/cave/cave" + i + ".ogg") != null, "cave" + i + ".ogg in the jar");
+            check.ok(soundListed(ID + "/ambient/cave/cave" + i + ".ogg"), "cave" + i + ".ogg is one Core downloads");
         }
     }
 
@@ -221,5 +221,19 @@ public final class LookfeelSelfTest implements SelfTest {
         } catch (java.io.IOException e) {
             return null;
         }
+    }
+
+    /** @return whether Backport Core downloads this file from Mojang ({@code namespace/path under sounds/}); it is in no jar since Core 1.9.1 */
+    private static boolean soundListed(String file) {
+        try (java.io.InputStream in = net.minecraftforge.fml.common.Loader.class.getClassLoader().getResourceAsStream("backportcore/mojang_sounds.txt")) {
+            for (String line : org.apache.commons.io.IOUtils.readLines(in, java.nio.charset.StandardCharsets.UTF_8)) {
+                if (line.endsWith(" " + file)) {
+                    return true;
+                }
+            }
+        } catch (java.io.IOException e) {
+            throw new IllegalStateException(e);
+        }
+        return false;
     }
 }

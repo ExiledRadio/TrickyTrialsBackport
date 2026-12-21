@@ -130,7 +130,7 @@ public final class EffectsSelfTest implements SelfTest {
         String sounds = resource("/assets/trickytrialsbackport/sounds.json");
         c.ok(sounds != null && sounds.contains("\"block.cobweb.place\"") && sounds.contains("\"entity.breeze.wind_burst\""),
                 "cobweb place and breeze burst sounds");
-        c.ok(getClass().getResource("/assets/trickytrialsbackport/sounds/block/cobweb/break1.ogg") != null, "cobweb sound file");
+        c.ok(soundListed("trickytrialsbackport/block/cobweb/break1.ogg"), "cobweb sound file");
     }
 
     private void brewing(Check c) {
@@ -587,5 +587,19 @@ public final class EffectsSelfTest implements SelfTest {
         }
         Scanner s = new Scanner(in, StandardCharsets.UTF_8.name()).useDelimiter("\\A");
         return "\n" + (s.hasNext() ? s.next() : "") + "\n";
+    }
+
+    /** @return whether Backport Core downloads this file from Mojang ({@code namespace/path under sounds/}); it is in no jar since Core 1.9.1 */
+    private static boolean soundListed(String file) {
+        try (java.io.InputStream in = net.minecraftforge.fml.common.Loader.class.getClassLoader().getResourceAsStream("backportcore/mojang_sounds.txt")) {
+            for (String line : org.apache.commons.io.IOUtils.readLines(in, java.nio.charset.StandardCharsets.UTF_8)) {
+                if (line.endsWith(" " + file)) {
+                    return true;
+                }
+            }
+        } catch (java.io.IOException e) {
+            throw new IllegalStateException(e);
+        }
+        return false;
     }
 }
