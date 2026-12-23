@@ -16,6 +16,8 @@ for mob in ("cow", "pig", "chicken"):
     for variant in ("temperate", "warm", "cold"):
         assets.texture("entity/%s/%s_%s" % (mob, variant, mob))
 
+assets.texture("entity/cow/red_mooshroom")
+
 EGGS = ("blue_egg", "brown_egg")
 for egg in EGGS:
     assets.item_generated(egg, assets.texture("item/" + egg))

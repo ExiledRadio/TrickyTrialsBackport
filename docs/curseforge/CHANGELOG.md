@@ -1,3 +1,7 @@
+# 1.4.2
+
+*   Fixed: mooshrooms had no 3D snout, unlike cows. For brown ones, Village & Pillage Backport 2.11.1 is needed too.
+
 # 1.4.1
 
 *   Fixed: with Multi-Core, animals spawning in new land could break the server's mod packets, and a cow, pig or chicken could fail to load and be lost.
