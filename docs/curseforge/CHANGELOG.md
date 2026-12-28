@@ -1,3 +1,7 @@
+# 1.4.3
+
+*   Fixed: in a world hosted from a player's own game (such as Open to LAN), friends could be disconnected when a cow, pig or chicken near them got its variant.
+
 # 1.4.2
 
 *   Fixed: mooshrooms had no 3D snout, unlike cows. For brown ones, Village & Pillage Backport 2.11.1 is needed too.

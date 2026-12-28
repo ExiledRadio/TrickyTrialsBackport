@@ -133,8 +133,9 @@ public final class FarmAnimals {
                 world.addScheduledTask(() -> tell(e, variantId(e)));
                 return;
             }
-            world.getEntityTracker().sendToTracking(e,
-                    NetworkHandler.channel.getPacketFrom(new AnimalVariantMessage(e.getEntityId(), id)));
+            // Through the channel, which gives each player a copy: one FMLProxyPacket sent to two players disconnects
+            // the second (its buffer is released by the first).
+            NetworkHandler.channel.sendToAllTracking(new AnimalVariantMessage(e.getEntityId(), id), e);
         }
     }
 
