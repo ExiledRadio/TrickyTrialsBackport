@@ -16,7 +16,7 @@ import org.apache.logging.log4j.Logger;
  * Tricky Trials Backport (working name): Minecraft 1.21 and every later 1.21 drop for 1.12.2.
  *
  * <h2>Layout</h2>
- * One package per stream of content (see {@code docs/PLAN.md}): each registers its own blocks, items,
+ * One package per stream of content: each registers its own blocks, items,
  * entities and sounds from its own {@code @Mod.EventBusSubscriber} class, behind its own config
  * category's {@code enabled} switch. {@code common} holds what several streams share. This class only
  * calls each stream's lifecycle hooks, one line per stream.
